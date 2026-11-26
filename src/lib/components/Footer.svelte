@@ -21,8 +21,8 @@
 		<!-- Brand -->
 		<div class="grid content-start gap-[calc(var(--u)*1.8)] max-[720px]:col-span-full">
 			<a href={i18n.home} class="group inline-flex w-max items-center gap-[calc(var(--u)*1.1)] font-head text-[length:max(20px,calc(var(--u)*2.4))] font-extrabold tracking-[-0.015em] text-inherit no-underline max-[720px]:text-[length:max(26px,7cqw)]">
-				<svg viewBox="34 35 442 259" class="block h-[calc(var(--u)*3)] w-[max(56px,calc(var(--u)*7))] [transform-box:fill-box] origin-[30%_55%] fill-brand transition-transform duration-[400ms] ease-[cubic-bezier(.3,1.6,.4,1)] group-hover:scale-110 group-hover:-rotate-12 motion-reduce:transition-none max-[720px]:h-[7cqw] max-[720px]:w-[16cqw]" aria-hidden="true">
-					<use href="#stellar-mark" />
+				<svg viewBox="20 0 440 330" class="block h-[max(42px,calc(var(--u)*5.25))] w-[max(56px,calc(var(--u)*7))] [transform-box:fill-box] origin-[30%_55%] transition-transform duration-[400ms] ease-[cubic-bezier(.3,1.6,.4,1)] group-hover:scale-110 group-hover:-rotate-12 motion-reduce:transition-none max-[720px]:h-[11.25cqw] max-[720px]:w-[15cqw]" aria-hidden="true">
+					<use href="#stellar-disc" />
 				</svg>
 				Stellar Team
 			</a>

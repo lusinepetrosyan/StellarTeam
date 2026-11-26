@@ -7,6 +7,11 @@
 	<defs>
 		<path id="stellar-mark" d={STAR_PATH} />
 		<clipPath id="mark-clip"><use href="#stellar-mark" /></clipPath>
+		<!-- The logo disc: the star inside a round field (colours come from the disc tokens in app.css) -->
+		<symbol id="stellar-disc" viewBox="20 0 440 330">
+			<circle cx="190" cy="165" r="150" style="fill:var(--color-disc-bg)" />
+			<use href="#stellar-mark" style="fill:var(--color-disc-fg)" transform="translate(190 165) scale(.8) translate(-174 -165)" />
+		</symbol>
 
 		<!-- Five wedges used to cut the star into pieces for the hero animation -->
 		<clipPath id="w1"><polygon points="170,165 -359,-563 170,-735 699,-563" /></clipPath>
@@ -79,6 +84,12 @@
 			<circle cx="12" cy="12" r="8" />
 			<circle cx="12" cy="12" r="3.5" />
 			<path d="M12 4v3M12 17v3M4 12h3M17 12h3" />
+		</symbol>
+		<!-- A casino chip: round edge, dashed ring of edge marks, round centre -->
+		<symbol id="i-pokerchip" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="9.5" />
+			<circle cx="12" cy="12" r="6.6" style="stroke-dasharray:2.6 2.6" />
+			<circle cx="12" cy="12" r="3.2" />
 		</symbol>
 		<symbol id="i-people" viewBox="0 0 24 24">
 			<circle cx="12" cy="8" r="3" />

@@ -144,7 +144,7 @@
 	<!-- Red haze below the horizon, running the full width and down to the bottom of the hero -->
 	<div
 		aria-hidden="true"
-		class="absolute inset-x-0 bottom-0 top-[calc((100%-var(--ah))/2+0.4378*var(--ah))] stack:top-[calc(var(--hzs)_-_var(--s)*30)] bg-[radial-gradient(ellipse_75%_75%_at_55%_100%,#E8202A,rgb(232_32_42/0))] opacity-(--haze-op)"
+		class="absolute inset-x-0 bottom-0 top-[calc((100%-var(--ah))/2+0.4378*var(--ah))] stack:top-[calc(var(--hzs)_-_var(--s)*30)] bg-[radial-gradient(ellipse_75%_75%_at_55%_100%,#E8202A,rgb(232_32_42/0))] stack:bg-[radial-gradient(ellipse_90%_100%_at_55%_100%,#E8202A,rgb(232_32_42/0))] opacity-(--haze-op)"
 	></div>
 	<!-- Horizon line -->
 	<div
@@ -166,8 +166,11 @@
 			>
 				<g transform="translate({STAR.x} {STAR.y}) scale({STAR.s})" class="[transform:translate(440px,17.4px)_scale(1.05)] stack:[transform:translate(440px,48px)_scale(1.05)]">
 					<!-- reflection below the horizon: a mirrored, fading copy of the star, fades in with the finished star -->
-					<g class="animate-whole opacity-(--refl-op) motion-reduce:animate-none">
-						<use href="#stellar-mark" fill="url(#reflect)" transform="translate(0 588) scale(1 -1)" />
+					<!-- (the outer group holds the strength, the inner one the fade-in: the fade-in animation would otherwise override the opacity) -->
+					<g class="opacity-(--refl-op)">
+						<g class="animate-whole motion-reduce:animate-none">
+							<use href="#stellar-mark" fill="url(#reflect)" transform="translate(0 588) scale(1 -1)" />
+						</g>
 					</g>
 					<g class="star-glow">
 						{#each PIECES as [clip, dx, dy], k (clip)}

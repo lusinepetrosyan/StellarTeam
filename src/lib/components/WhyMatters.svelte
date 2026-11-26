@@ -11,7 +11,7 @@
 		{ icon: 'i-key', tx: -29, rot: -12, look: 'bg-brand-field text-white' },
 		{ icon: 'i-plug', tx: -9.7, rot: -4, look: 'bg-tile text-ink border border-card-line' },
 		{ icon: 'i-chip', tx: 9.7, rot: 4, look: 'bg-card text-ink' },
-		{ icon: 'i-chart', tx: 29, rot: 12, look: 'bg-brand-tint text-ink' }
+		{ icon: 'i-chart', tx: 29, rot: 12, look: 'bg-why-c3 text-why-c3-fg' }
 	];
 	const CARDS = $derived(t.cards.map((c, k) => ({ ...c, ...LOOKS[k] })));
 

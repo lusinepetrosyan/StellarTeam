@@ -87,9 +87,9 @@
 			<path d="M0 0H100Q50 20 0 0Z" class="fill-brand-field" />
 		</svg>
 		<div
-			class="absolute top-[calc(var(--u)*1.5)] left-1/2 grid size-[calc(var(--u)*11)] -translate-x-1/2 place-items-center rounded-full bg-brand shadow-[0_0_0_calc(var(--u)*1.2)_var(--color-brand-tint),0_calc(var(--u)*1.4)_calc(var(--u)*3)_rgb(0_0_0/.25)] max-[720px]:top-0 max-[720px]:size-[20cqw] max-[720px]:shadow-[0_0_0_2cqw_var(--color-brand-tint),0_2cqw_5cqw_rgb(0_0_0/.25)]"
+			class="absolute top-[calc(var(--u)*3)] left-1/2 grid size-[calc(var(--u)*11)] -translate-x-1/2 place-items-center rounded-full bg-disc-bg shadow-[0_0_0_calc(var(--u)*1.2)_var(--color-disc-ring),0_calc(var(--u)*1.4)_calc(var(--u)*3)_rgb(0_0_0/.25)] max-[720px]:top-[2.2cqw] max-[720px]:size-[20cqw] max-[720px]:shadow-[0_0_0_2cqw_var(--color-disc-ring),0_2cqw_5cqw_rgb(0_0_0/.25)]"
 		>
-			<svg viewBox="34 35 442 259" class="h-[calc(var(--u)*4.93)] w-[calc(var(--u)*8.2)] fill-white max-[720px]:h-[9cqw] max-[720px]:w-[15cqw]"><use href="#stellar-mark" /></svg>
+			<svg viewBox="40 15 300 300" class="block size-[calc(var(--u)*11)] overflow-visible fill-disc-fg max-[720px]:size-[20cqw]"><use href="#stellar-mark" transform="translate(190 165) scale(.8) translate(-174 -165)" /></svg>
 		</div>
 	</div>
 </section>

@@ -9,7 +9,7 @@
 	const t18 = $derived(i18n.t.services);
 
 	// The six service groups. `inc` = what each group includes (also drawn around the hub in the diagram). The words come from the language files; the icons stay here.
-	const ICONS = ['i-core', 'i-wallet', 'i-chat', 'i-igame', 'i-shield', 'i-screen'];
+	const ICONS = ['i-pokerchip', 'i-wallet', 'i-chat', 'i-igame', 'i-shield', 'i-screen'];
 	const GROUPS = $derived(t18.groups.map((g, k) => ({ ...g, icon: ICONS[k] })));
 
 	// One group per slide; `current` is the slide on show (arrows, dots and swiping change it).
@@ -28,14 +28,14 @@
 		if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
 	}
 
-	// Where each tile sits around the hub (viewBox 400 x 300). The first group gets the Stellar star as its hub.
+	// Where each tile sits around the hub (viewBox 400 x 300).
 	// Phones get their own, bigger set: larger tiles and labels, so the diagram fills its box instead of leaving a wide empty margin.
-	function nodes(inc: string[], star: boolean, phone: boolean) {
+	function nodes(inc: string[], phone: boolean) {
 		const n = inc.length;
-		const rx = phone ? (star ? 124 : 112) : 124;
-		const ry = phone ? (star ? 135 : 100) : 96;
+		const rx = phone ? 112 : 124;
+		const ry = phone ? 100 : 96;
 		return inc.map((label, k) => {
-			const a = -Math.PI / 2 + k * ((Math.PI * 2) / n) + (star ? Math.PI / n : 0);
+			const a = -Math.PI / 2 + k * ((Math.PI * 2) / n);
 			const x = 200 + Math.cos(a) * rx;
 			const y = 150 + Math.sin(a) * ry;
 			const w = phone ? Math.max(92, label.length * 9 + 22) : Math.max(80, label.length * 7.2 + 24);
@@ -45,24 +45,14 @@
 </script>
 
 <!-- The diagram for one group: its items around a hub, joined by dashed lines that flow. phone = the bigger version drawn for phone cards. -->
-{#snippet diagram(g: { name: string; text: string; inc: string[]; icon: string }, star: boolean, phone: boolean)}
-		{#if star}
-			<circle cx="200" cy="150" r={phone ? 92 : 78} class="animate-breathe fill-brand opacity-[0.14] [transform-origin:200px_150px] motion-reduce:animate-none" />
-		{:else}
-			<circle cx="200" cy="150" r={phone ? 104 : 96} class="fill-brand opacity-[0.12]" />
-		{/if}
-		{#each nodes(g.inc, star, phone) as nd (nd.label)}
+{#snippet diagram(g: { name: string; text: string; inc: string[]; icon: string }, phone: boolean)}
+		<circle cx="200" cy="150" r={phone ? 104 : 96} class="fill-brand opacity-[0.12]" />
+		{#each nodes(g.inc, phone) as nd (nd.label)}
 			<line x1="200" y1="150" x2={nd.x} y2={nd.y} class="animate-flow fill-none stroke-brand stroke-[1.6] opacity-55 [stroke-dasharray:6_6] motion-reduce:animate-none" />
 			<rect x={(nd.x - nd.w / 2).toFixed(1)} y={(nd.y - nd.h / 2).toFixed(1)} width={nd.w} height={nd.h} rx="8" class="fill-sv-tile stroke-sv-chip-line" />
 			<text x={nd.x} y={nd.y + (phone ? 5.5 : 4)} text-anchor="middle" class="fill-sv-ink font-body font-semibold {phone ? 'text-[16.5px]' : 'text-[11.5px]'}">{nd.label}</text>
 		{/each}
-		{#if star}
-			{#if phone}
-				<svg x="141.7" y="94.3" width="189.4" height="111" viewBox="34 35 442 259"><use href="#stellar-mark" class="fill-brand" /></svg>
-			{:else}
-				<svg x="147.5" y="99.8" width="170.6" height="100" viewBox="34 35 442 259"><use href="#stellar-mark" class="fill-brand" /></svg>
-			{/if}
-		{:else if phone}
+		{#if phone}
 			<circle cx="200" cy="150" r="46" class="fill-brand" />
 			<svg x="174" y="124" width="52" height="52" viewBox="0 0 24 24"><use href="#{g.icon}" class="fill-none stroke-white stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]" /></svg>
 		{:else}
@@ -89,7 +79,6 @@
 	<!-- Desktop and tablets: one panel per group, text on one side and the diagram on the other (the sides alternate) -->
 	<div class="grid w-full max-w-[1180px] gap-[calc(var(--u)*2)] justify-self-center max-[720px]:hidden">
 		{#each GROUPS as g, i (g.name)}
-			{@const star = i === 0}
 			<div class="grid min-w-0 grid-cols-2 items-center gap-[calc(var(--u)*3)] rounded-[calc(var(--u)*2.4)] bg-sv-card px-[calc(var(--u)*3.4)] py-[calc(var(--u)*3.2)] text-sv-ink shadow-sv">
 				<div class="grid gap-[calc(var(--u)*1.4)] {i % 2 ? 'order-2' : ''}">
 					<h3 class="m-0 font-head text-[length:max(22px,calc(var(--u)*3.2))] leading-[1.03] font-extrabold tracking-[-0.015em]">{g.name}</h3>
@@ -114,7 +103,7 @@
 				<!-- Diagram: the items around a hub, joined by dashed lines that flow -->
 				<div class="relative aspect-[4/3] rounded-[calc(var(--u)*1.8)] bg-sv-base" aria-hidden="true">
 					<svg viewBox="0 0 400 300" class="absolute inset-0 size-full">
-						{@render diagram(g, star, false)}
+						{@render diagram(g, false)}
 					</svg>
 				</div>
 			</div>
@@ -133,7 +122,6 @@
 		<div class="overflow-hidden rounded-[calc(var(--u)*2.4)] [touch-action:pan-y] max-[720px]:rounded-[5cqw]">
 			<div class="flex transition-transform duration-[550ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none" style="transform: translateX(-{current * 100}%)">
 				{#each GROUPS as g, i (g.name)}
-					{@const star = i === 0}
 					<div
 						class="grid min-w-0 flex-[0_0_100%] grid-cols-2 items-center gap-[calc(var(--u)*2)] rounded-[calc(var(--u)*2.4)] bg-sv-card p-[calc(var(--u)*2)] text-sv-ink shadow-sv max-[720px]:grid-cols-1 max-[720px]:content-start max-[720px]:gap-[3cqw] max-[720px]:rounded-[5cqw] max-[720px]:p-[2.5cqw]"
 						role="group"
@@ -166,7 +154,7 @@
 						<!-- Diagram: the items around a hub, joined by dashed lines that flow (a bigger version for phones) -->
 						<div class="relative aspect-[4/3] rounded-[calc(var(--u)*1.8)] bg-sv-base shadow-sv-2 max-[720px]:order-first max-[720px]:rounded-[3cqw]" aria-hidden="true">
 							<svg viewBox="0 0 400 300" class="absolute inset-0 size-full">
-								{@render diagram(g, star, true)}
+								{@render diagram(g, true)}
 							</svg>
 						</div>
 					</div>

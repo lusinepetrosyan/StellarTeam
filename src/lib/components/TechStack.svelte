@@ -21,7 +21,7 @@
 		<div
 			class="grid h-[calc(var(--u)*11.5)] w-[calc(var(--u)*24)] flex-none place-items-center rounded-[calc(var(--u)*1.5)] border border-logo-line bg-logo-tile shadow-logo-tile max-[720px]:h-[22cqw] max-[720px]:w-[46cqw] max-[720px]:rounded-[3.6cqw]"
 		>
-			<img src="/logos/{file}.png" alt={copy ? '' : name} loading="lazy" class="logo-mono h-[calc(var(--u)*5.4)] w-auto max-w-[72%] object-contain max-[720px]:h-[10cqw]" />
+			<img src="/logos/{file}.png" alt={copy ? '' : name} loading="lazy" class="logo-mono h-[calc(var(--u)*5.4)] w-auto max-w-[72%] object-contain max-[720px]:h-auto max-[720px]:w-[94%] max-[720px]:max-w-none" />
 		</div>
 	{/each}
 {/snippet}

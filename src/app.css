@@ -65,6 +65,13 @@
 	--color-brand-hi: #ff6b70; /* lighter accent, glow lines */
 	--color-brand-field: #d41a23; /* buttons and full-width red bands; white text on it is 5.3:1 */
 	--color-brand-tint: light-dark(#ffe4e5, #3a1316); /* soft red wash / badge ring */
+	/* The logo disc (navbar, About badge, footer): star on a round field. Dark: white star on red. Light: red star on pale pink. */
+	--color-disc-bg: light-dark(#ffe4e5, #e8202a);
+	--color-disc-fg: light-dark(#e8202a, #ffffff);
+	--color-disc-ring: light-dark(#ffffff, #3a1316);
+	/* 4th card of "Why This Structure Matters": soft pink on the light page, a white card on the dark page (dark text on both) */
+	--color-why-c3: light-dark(#ffe4e5, #ffffff);
+	--color-why-c3-fg: #141a16;
 	--color-link: light-dark(#c4141d, #ff8a8e); /* red used as text */
 
 	/* Page */
@@ -325,7 +332,7 @@
 	--star-glow: drop-shadow(0 0 22px rgb(232 32 42 / 0.55)) drop-shadow(0 0 70px rgb(232 32 42 / 0.28));
 	--horizon-op: 0.75;
 	--haze-op: 0.45;
-	--refl-op: 0.85;
+	--refl-op: 1;
 	--sv-shadow:
 		0 1px 0 rgb(255 255 255 / 0.06) inset, 0 16px 40px rgb(0 0 0 / 0.35);
 	--sv-shadow-2:
@@ -342,7 +349,7 @@
 		--star-glow: drop-shadow(0 10px 18px rgb(232 32 42 / 0.25));
 		--horizon-op: 0.35;
 		--haze-op: 0.14;
-		--refl-op: 0.5;
+		--refl-op: 0.3; /* light mode: the mirror image is faint */
 		--sv-shadow: none;
 		--sv-shadow-2: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.06);
 		--sv-shot: linear-gradient(135deg, #ffe4e5, #f5f4f2);
@@ -354,7 +361,7 @@
 	--star-glow: drop-shadow(0 10px 18px rgb(232 32 42 / 0.25));
 	--horizon-op: 0.35;
 	--haze-op: 0.14;
-	--refl-op: 0.5;
+	--refl-op: 0.3; /* light mode: the mirror image is faint */
 	--sv-shadow: none;
 	--sv-shadow-2: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.06);
 	--sv-shot: linear-gradient(135deg, #ffe4e5, #f5f4f2);
@@ -379,4 +386,11 @@
 		color: var(--color-fg);
 		font-family: var(--font-body);
 	}
+}
+
+/* Theme switch: a gentle cross-fade between the old and the new look (see Nav.svelte). */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.5s;
+	animation-timing-function: ease-in-out;
 }
