@@ -6,6 +6,25 @@ export const tr: Dict = {
 		title: 'Stellar Team – Modüler iGaming Platformu',
 		description: 'Stellar Team, tam kaynak kod sahipliği sunan modüler bir iGaming sistemi sağlar. Bağımsız olarak veya uzman desteğiyle işletin.'
 	},
+	contact: {
+		metaTitle: 'İletişim – Stellar Team',
+		metaDescription: 'Stellar Team ile görüşün: iGaming platformunuzun sahipliği ve işletimi hakkında ücretsiz danışmanlık planlayın.',
+		kicker: 'İletişim',
+		title: 'Konuşalım - ücretsiz danışmanlık planlayın',
+		sub: 'iGaming platformunuzun tam sahipliğini bugün üstlenin.',
+		social: 'Sosyal medya profilleri',
+		firstName: 'Ad',
+		lastName: 'Soyad',
+		email: 'E-posta',
+		phone: 'Telefon',
+		company: 'Şirket',
+		message: 'Mesaj',
+		required: '* zorunlu',
+		submit: 'Gönder',
+		sent: 'Mesajınız gönderildi. En kısa sürede size dönüş yapacağız.',
+		searchCountry: 'Ülke ara',
+		countryCode: 'Ülke kodu'
+	},
 	nav: {
 		main: 'Ana menü',
 		skip: 'İçeriğe geç',

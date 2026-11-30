@@ -26,9 +26,7 @@
 		{t.sub}
 	</p>
 	<a
-		href="https://www.stellar.team/"
-		target="_blank"
-		rel="noopener"
+		href={i18n.contact}
 		class="group relative mt-[calc(var(--u)*1.4)] inline-flex min-h-11 w-max items-center gap-[calc(var(--u)*1.1)] rounded-[calc(var(--u)*1)] bg-white px-[calc(var(--u)*4)] py-[calc(var(--u)*1.8)] text-[length:max(16px,calc(var(--u)*1.9))] font-bold text-brand-field no-underline shadow-[0_0_0_calc(var(--u)*0.5)_rgb(255_255_255/.22),0_14px_40px_rgb(0_0_0/.28)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_0_calc(var(--u)*0.8)_rgb(255_255_255/.3),0_20px_50px_rgb(0_0_0/.32)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white max-[720px]:gap-[2.4cqw] max-[720px]:rounded-[2.2cqw] max-[720px]:px-[8cqw] max-[720px]:py-[4cqw] max-[720px]:text-[length:max(16px,4.2cqw)] max-[720px]:shadow-[0_0_0_1.2cqw_rgb(255_255_255/.22),0_14px_40px_rgb(0_0_0/.28)]"
 	>
 		{t.cta}

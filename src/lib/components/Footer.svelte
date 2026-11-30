@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { useI18n } from '../i18n';
 
 	const i18n = useI18n();
+	const onContact = $derived(page.route.id?.endsWith('/contact') ?? false);
 	const t = $derived(i18n.t.footer);
 	// Shared look of the links in the columns (underline grows on hover, the link nudges right)
 	const colLink =
@@ -58,8 +60,8 @@
 			<a href="mailto:info@stellar.team" class="{colLink} select-all text-[length:max(16px,calc(var(--u)*1.7))] font-extrabold max-[720px]:text-[length:max(17px,4.4cqw)]">
 				<svg class={icon} aria-hidden="true"><use href="#i-mail" /></svg>info@stellar.team
 			</a>
-			<a href={i18n.link('reach')} class={colLink}><svg class={icon} aria-hidden="true"><use href="#i-phone" /></svg><span class={placeholder}>{t.phone}</span></a>
-			<a href={i18n.link('reach')} class={colLink}><svg class={icon} aria-hidden="true"><use href="#i-pin" /></svg><span class={placeholder}>{t.address}</span></a>
+			<a href={i18n.contact} class={colLink}><svg class={icon} aria-hidden="true"><use href="#i-phone" /></svg><span class={placeholder}>{t.phone}</span></a>
+			<a href={i18n.contact} class={colLink}><svg class={icon} aria-hidden="true"><use href="#i-pin" /></svg><span class={placeholder}>{t.address}</span></a>
 		</div>
 
 		<!-- Legal -->
@@ -76,8 +78,8 @@
 	<div class="flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-[calc(var(--u)*2)] justify-self-center border-t border-field-sep pt-[calc(var(--u)*2.4)] font-body text-[length:max(13px,calc(var(--u)*1.15))] font-medium text-field-dim max-[720px]:gap-[4cqw] max-[720px]:pt-[5cqw] max-[720px]:text-[length:max(13px,3cqw)]">
 		<span>{t.copyright} <span class={placeholder}>{t.entity}</span></span>
 		<div class="inline-flex overflow-hidden rounded-full border-[1.5px] border-field-sep" aria-label={i18n.t.nav.langLabel}>
-			<a href="/" lang="en" aria-current={i18n.lang === 'en' ? 'true' : undefined} class="inline-flex min-h-11 items-center px-[calc(var(--u)*1.2)] font-body font-semibold text-inherit no-underline max-[720px]:px-[3.4cqw] aria-[current=true]:bg-brand aria-[current=true]:text-white">EN</a>
-			<a href="/tr" lang="tr" aria-current={i18n.lang === 'tr' ? 'true' : undefined} class="inline-flex min-h-11 items-center px-[calc(var(--u)*1.2)] font-body font-semibold text-inherit no-underline max-[720px]:px-[3.4cqw] aria-[current=true]:bg-brand aria-[current=true]:text-white">TR</a>
+			<a href={onContact ? '/contact' : '/'} lang="en" aria-current={i18n.lang === 'en' ? 'true' : undefined} class="inline-flex min-h-11 items-center px-[calc(var(--u)*1.2)] font-body font-semibold text-inherit no-underline max-[720px]:px-[3.4cqw] aria-[current=true]:bg-brand aria-[current=true]:text-white">EN</a>
+			<a href={onContact ? '/tr/contact' : '/tr'} lang="tr" aria-current={i18n.lang === 'tr' ? 'true' : undefined} class="inline-flex min-h-11 items-center px-[calc(var(--u)*1.2)] font-body font-semibold text-inherit no-underline max-[720px]:px-[3.4cqw] aria-[current=true]:bg-brand aria-[current=true]:text-white">TR</a>
 		</div>
 		<a href="#main" class="group inline-flex min-h-11 items-center gap-[calc(var(--u)*0.7)] font-body font-semibold text-link no-underline">
 			{t.top}

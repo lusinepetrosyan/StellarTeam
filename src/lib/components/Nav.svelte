@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 	import Flag from './Flag.svelte';
 	import { useI18n } from '../i18n';
 
@@ -43,10 +44,11 @@
 	]);
 
 	// Language menu: the two languages, each with its own flag and URL ("/" and "/tr")
-	const LANGS = [
-		{ code: 'en', short: 'EN', name: 'English', href: '/' },
-		{ code: 'tr', short: 'TR', name: 'Türkçe', href: '/tr' }
-	] as const;
+	const onContact = $derived(page.route.id?.endsWith('/contact') ?? false);
+	const LANGS = $derived([
+		{ code: 'en', short: 'EN', name: 'English', href: onContact ? '/contact' : '/' },
+		{ code: 'tr', short: 'TR', name: 'Türkçe', href: onContact ? '/tr/contact' : '/tr' }
+	] as const);
 	const current = $derived(LANGS.find((l) => l.code === i18n.lang) ?? LANGS[0]);
 	let langOpen = $state(false);
 	let langBox: HTMLElement;
@@ -121,7 +123,7 @@
 			</a>
 		{/each}
 
-		<a href={i18n.link('reach')} class="flex min-h-10 items-center rounded-full bg-brand-field px-4 text-white hover:brightness-110 hover:shadow-[0_6px_18px_rgb(232_32_42/.35)] active:scale-90 active:brightness-90 transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none max-[400px]:px-3">{t.contact}</a>
+		<a href={i18n.contact} aria-current={page.route.id?.endsWith('/contact') ? 'page' : undefined} class="flex min-h-10 items-center rounded-full bg-brand-field px-4 text-white hover:brightness-110 hover:shadow-[0_6px_18px_rgb(232_32_42/.35)] active:scale-90 active:brightness-90 transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none max-[400px]:px-3">{t.contact}</a>
 
 		<!-- Language switch (opens on click only). The current language stays where it is, as a flag and a 2-letter code. On click a white card grows around it
 		     and downward, with the other language under it, and the arrow turns up. The items are real links to real pages. -->

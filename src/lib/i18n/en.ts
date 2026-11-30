@@ -4,6 +4,25 @@ export const en = {
 		title: 'Stellar Team – Modular iGaming Platform',
 		description: 'Stellar Team provides a modular iGaming system with full source code ownership. Run it independently or with expert support.'
 	},
+	contact: {
+		metaTitle: 'Contact – Stellar Team',
+		metaDescription: 'Talk to Stellar Team: schedule a free consultation about owning and running your iGaming platform.',
+		kicker: 'Contact',
+		title: 'Let’s talk - schedule a free consultation',
+		sub: 'Take full ownership of your iGaming platform today.',
+		social: 'Social profiles',
+		firstName: 'First name',
+		lastName: 'Last name',
+		email: 'Email',
+		phone: 'Phone',
+		company: 'Company',
+		message: 'Message',
+		required: '* required',
+		submit: 'Submit',
+		sent: 'Message sent. We will get back to you shortly.',
+		searchCountry: 'Search country',
+		countryCode: 'Country code'
+	},
 	nav: {
 		main: 'Main',
 		skip: 'Skip to content',

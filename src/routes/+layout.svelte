@@ -13,6 +13,7 @@
 	// "/tr" is Turkish, everything else English. All the text comes from the dictionaries in src/lib/i18n.
 	const lang = $derived<Lang>(page.params.lang === 'tr' ? 'tr' : 'en');
 	const i18n = provideI18n(() => lang);
+	const onContact = $derived(page.route.id?.endsWith('/contact') ?? false);
 
 	// keep <html lang> right when the visitor switches language without a page reload
 	$effect(() => {
@@ -23,8 +24,8 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-	<title>{i18n.t.meta.title}</title>
-	<meta name="description" content={i18n.t.meta.description} />
+	<title>{onContact ? i18n.t.contact.metaTitle : i18n.t.meta.title}</title>
+	<meta name="description" content={onContact ? i18n.t.contact.metaDescription : i18n.t.meta.description} />
 </svelte:head>
 
 <SvgDefs />

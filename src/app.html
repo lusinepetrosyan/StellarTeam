@@ -12,8 +12,48 @@
 			} catch (e) {}
 		</script>
 		%sveltekit.head%
+		<!-- Loading skeleton: grey shapes in the layout of the first screen, shown until the fonts and the page are ready (see the script at the end of <body>) -->
+		<style>
+			.sk { --sk-bg: #0b0c11; --sk-line: #262a37; --sk-c: #1c2028; --sk-hi: rgba(255, 255, 255, 0.07); position: fixed; inset: 0; z-index: 50; background: var(--sk-bg); display: grid; grid-template-rows: 70px 1fr; transition: opacity 0.4s ease; }
+			@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .sk { --sk-bg: #f7f6f2; --sk-line: #e3e0d6; --sk-c: #e9e7e1; --sk-hi: rgba(255, 255, 255, 0.75); } }
+			html[data-theme="light"] .sk { --sk-bg: #f7f6f2; --sk-line: #e3e0d6; --sk-c: #e9e7e1; --sk-hi: rgba(255, 255, 255, 0.75); }
+			.sk.off { opacity: 0; pointer-events: none; }
+			.sk-b { display: block; background: var(--sk-c); border-radius: 999px; position: relative; overflow: hidden; }
+			.sk-b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, var(--sk-hi) 50%, transparent 80%); transform: translateX(-100%); animation: sk-shimmer 1.5s ease-in-out infinite; }
+			@keyframes sk-shimmer { to { transform: translateX(100%); } }
+			.sk-nav { display: flex; align-items: center; gap: 24px; padding: 0 24px; border-bottom: 1px solid var(--sk-line); }
+			.sk-logo { width: 36px; height: 36px; } .sk-word { width: 92px; height: 14px; margin-left: -8px; } .sk-grow { flex: 1; }
+			.sk-link { width: 64px; height: 12px; } .sk-pill { width: 112px; height: 40px; } .sk-pill.small { width: 76px; }
+			.sk-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 6%; gap: 40px; }
+			.sk-copy { display: grid; gap: 18px; justify-items: start; }
+			.sk-h { height: 56px; width: 78%; border-radius: 14px; } .sk-h.w2 { width: 92%; } .sk-h.w3 { width: 64%; }
+			.sk-l { height: 14px; width: 86%; margin-top: 10px; } .sk-l.w2 { width: 58%; margin-top: 0; }
+			.sk-ctas { display: flex; gap: 14px; margin-top: 14px; } .sk-ctas .sk-pill { width: 190px; height: 48px; } .sk-ctas .sk-pill.ghost { width: 170px; }
+			.sk-art { display: grid; place-items: center; }
+			.sk-star { width: 64%; aspect-ratio: 442 / 259; border-radius: 0; clip-path: polygon(23% 0, 31% 36%, 100% 30%, 36% 48%, 46% 100%, 23% 70%, 0 100%, 10% 48%, 0 36%, 15% 36%); }
+			@media (max-width: 720px) { .sk-link, .sk-pill.small, .sk-word { display: none; } .sk-hero { grid-template-columns: 1fr; padding: 24px 20px; gap: 24px; align-content: start; } .sk-art { order: -1; } .sk-star { width: 70%; } .sk-h { height: 34px; } .sk-ctas .sk-pill { width: 150px; height: 44px; } }
+			@media (prefers-reduced-motion: reduce) { .sk-b::after { animation: none; } }
+		</style>
+		<noscript><style>.sk { display: none; }</style></noscript>
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		<div class="sk" id="sk" aria-hidden="true">
+			<div class="sk-nav"><span class="sk-b sk-logo"></span><span class="sk-b sk-word"></span><span class="sk-grow"></span><span class="sk-b sk-link"></span><span class="sk-b sk-link"></span><span class="sk-b sk-link"></span><span class="sk-b sk-link"></span><span class="sk-b sk-pill"></span><span class="sk-b sk-pill small"></span><span class="sk-b sk-pill small"></span></div>
+			<div class="sk-hero"><div class="sk-copy"><span class="sk-b sk-h"></span><span class="sk-b sk-h w2"></span><span class="sk-b sk-h w3"></span><span class="sk-b sk-l"></span><span class="sk-b sk-l w2"></span><div class="sk-ctas"><span class="sk-b sk-pill"></span><span class="sk-b sk-pill ghost"></span></div></div><div class="sk-art"><span class="sk-b sk-star"></span></div></div>
+		</div>
+		<script>
+			// The skeleton stays until the fonts and the page have loaded (never shorter than 0.6 s so it does not flash, never longer than 6 s), then fades out.
+			(function () {
+				var sk = document.getElementById('sk'), t0 = performance.now(), gone = false;
+				function hide() { if (gone) return; gone = true; sk.classList.add('off'); setTimeout(function () { sk.remove(); }, 450); }
+				function done() { setTimeout(hide, Math.max(0, 600 - (performance.now() - t0))); }
+				var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+				Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () {
+					if (document.readyState === 'complete') done(); else addEventListener('load', done);
+				});
+				setTimeout(hide, 6000);
+			})();
+		</script>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

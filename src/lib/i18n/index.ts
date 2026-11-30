@@ -12,6 +12,8 @@ export type I18n = {
 	readonly t: Dict;
 	/** where the home page lives: "/" for English, "/tr" for Turkish */
 	readonly home: string;
+	/** the contact page of the current language: "/contact" or "/tr/contact" */
+	readonly contact: string;
 	/** a link to a place on the home page of the current language, e.g. link('services') → "/#services" or "/tr#services" */
 	link: (id: string) => string;
 };
@@ -29,6 +31,9 @@ export function provideI18n(get: () => Lang): I18n {
 		},
 		get home() {
 			return get() === 'tr' ? '/tr' : '/';
+		},
+		get contact() {
+			return get() === 'tr' ? '/tr/contact' : '/contact';
 		},
 		link(id) {
 			return (get() === 'tr' ? '/tr' : '/') + '#' + id;
