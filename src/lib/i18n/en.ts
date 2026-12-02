@@ -4,6 +4,50 @@ export const en = {
 		title: 'Stellar Team – Modular iGaming Platform',
 		description: 'Stellar Team provides a modular iGaming system with full source code ownership. Run it independently or with expert support.'
 	},
+	models: {
+		metaTitle: 'Operational Models – Stellar Team',
+		metaDescription: 'Self-managed operation or guided ownership: see which way of running the Stellar Team iGaming system fits your team.',
+		title: 'Operational Models',
+		leads: [
+			'Every operator works differently.',
+			'Some want full *internal control*.\nOthers prefer to move faster with *external guidance*.',
+			'Stellar Team’s system supports *both*.'
+		],
+		chooseTitle: 'When to Choose Each Model',
+		chooseText: 'The choice depends on your internal structure and operational priorities.',
+		self: {
+			title: '*Self-Managed* Operation',
+			name: 'Self-Managed Operation',
+			text: [
+				'Run the system entirely with your in-house team.',
+				'You take full ownership of development, infrastructure, and day-to-day operations. Every component is accessible, configurable, and controlled ~internally~.',
+				'This model gives you maximum independence and flexibility, but also requires a capable technical team and operational structure.'
+			]
+		},
+		guided: {
+			title: '*Guided* Ownership',
+			name: 'Guided Ownership',
+			text: [
+				'Operate your system independently, with structured support when needed.',
+				'You retain control over the platform while working with Stellar Team as a technical partner. Support can range from advisory to hands-on involvement, depending on your needs.',
+				'This model allows you to move faster without giving up ownership.'
+			]
+		},
+		chooseIf: (name: string) => `Choose ${name} if:`,
+		rows: [
+			{ text: 'You have an experienced in-house tech team', self: true },
+			{ text: 'You want full control over every part of the system', self: true },
+			{ text: 'You are prepared to manage infrastructure and scaling internally', self: true },
+			{ text: 'You want to reduce complexity while keeping control', self: false },
+			{ text: 'You need strategic or technical guidance', self: false },
+			{ text: 'You prefer a flexible support model that adapts over time', self: false }
+		],
+		hybridTitle: 'Adopt a Hybrid Approach',
+		hybridText: 'Start with guided support and gradually transition to full internal control as your team grows.',
+		nextTitle: 'Where to go from here?',
+		nextText: 'Understand how the system is structured or explore specific components in detail.',
+		nextCta: 'Talk to Us'
+	},
 	contact: {
 		metaTitle: 'Contact – Stellar Team',
 		metaDescription: 'Talk to Stellar Team: schedule a free consultation about owning and running your iGaming platform.',

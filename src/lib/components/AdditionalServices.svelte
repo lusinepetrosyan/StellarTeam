@@ -261,9 +261,7 @@
 							<h3 class="m-0 font-head text-[length:max(24px,calc(var(--u)*3))] leading-[1.08] font-bold tracking-[-0.01em] text-balance max-[720px]:text-[length:max(28px,7cqw)]">{s.title}</h3>
 							<p class="m-0 max-w-[46ch] text-[length:max(16px,calc(var(--u)*1.3))] leading-[1.6] text-sv-muted max-[720px]:max-w-none max-[720px]:text-[length:max(16px,4.1cqw)]">{s.text}</p>
 							<a
-								href="https://www.stellar.team/"
-								target="_blank"
-								rel="noopener"
+								href={i18n.models}
 								class="inline-flex min-h-11 w-max items-center gap-[calc(var(--u)*0.6)] rounded-full bg-brand-field px-[calc(var(--u)*1.9)] py-[var(--u)] text-[length:max(15px,calc(var(--u)*1.25))] font-semibold whitespace-nowrap text-white no-underline max-[720px]:gap-2 max-[720px]:px-[4cqw] max-[720px]:py-[2.4cqw] max-[720px]:text-[length:max(15px,3.4cqw)]"
 							>
 								{s.cta}

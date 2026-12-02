@@ -3,7 +3,7 @@
 	import { useI18n } from '../i18n';
 
 	const i18n = useI18n();
-	const onContact = $derived(page.route.id?.endsWith('/contact') ?? false);
+	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : '');
 	const t = $derived(i18n.t.footer);
 	// Shared look of the links in the columns (underline grows on hover, the link nudges right)
 	const colLink =
@@ -49,7 +49,7 @@
 			<span class={label}>{t.company}</span>
 			<a href={i18n.link('about')} class={colLink}>{t.about}</a>
 			<a href={i18n.link('services')} class={colLink}>{t.services}</a>
-			<a href={i18n.link('operate')} class={colLink}>{t.operate}</a>
+			<a href={i18n.models} class={colLink}>{t.operate}</a>
 			<a href="https://www.stellar.team/" target="_blank" rel="noopener" class={colLink}>{t.faq}</a>
 			<a href="https://www.stellar.team/" target="_blank" rel="noopener" class={colLink}>{t.resources}</a>
 		</nav>
@@ -78,8 +78,8 @@
 	<div class="flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-[calc(var(--u)*2)] justify-self-center border-t border-field-sep pt-[calc(var(--u)*2.4)] font-body text-[length:max(13px,calc(var(--u)*1.15))] font-medium text-field-dim max-[720px]:gap-[4cqw] max-[720px]:pt-[5cqw] max-[720px]:text-[length:max(13px,3cqw)]">
 		<span>{t.copyright} <span class={placeholder}>{t.entity}</span></span>
 		<div class="inline-flex overflow-hidden rounded-full border-[1.5px] border-field-sep" aria-label={i18n.t.nav.langLabel}>
-			<a href={onContact ? '/contact' : '/'} lang="en" aria-current={i18n.lang === 'en' ? 'true' : undefined} class="inline-flex min-h-11 items-center px-[calc(var(--u)*1.2)] font-body font-semibold text-inherit no-underline max-[720px]:px-[3.4cqw] aria-[current=true]:bg-brand aria-[current=true]:text-white">EN</a>
-			<a href={onContact ? '/tr/contact' : '/tr'} lang="tr" aria-current={i18n.lang === 'tr' ? 'true' : undefined} class="inline-flex min-h-11 items-center px-[calc(var(--u)*1.2)] font-body font-semibold text-inherit no-underline max-[720px]:px-[3.4cqw] aria-[current=true]:bg-brand aria-[current=true]:text-white">TR</a>
+			<a href={subPath || '/'} lang="en" aria-current={i18n.lang === 'en' ? 'true' : undefined} class="inline-flex min-h-11 items-center px-[calc(var(--u)*1.2)] font-body font-semibold text-inherit no-underline max-[720px]:px-[3.4cqw] aria-[current=true]:bg-brand aria-[current=true]:text-white">EN</a>
+			<a href={'/tr' + subPath} lang="tr" aria-current={i18n.lang === 'tr' ? 'true' : undefined} class="inline-flex min-h-11 items-center px-[calc(var(--u)*1.2)] font-body font-semibold text-inherit no-underline max-[720px]:px-[3.4cqw] aria-[current=true]:bg-brand aria-[current=true]:text-white">TR</a>
 		</div>
 		<a href="#main" class="group inline-flex min-h-11 items-center gap-[calc(var(--u)*0.7)] font-body font-semibold text-link no-underline">
 			{t.top}

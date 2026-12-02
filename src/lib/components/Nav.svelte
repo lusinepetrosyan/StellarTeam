@@ -12,6 +12,8 @@
 	let hidden = $state(false);
 	let scrolled = $state(false); // phones: the bar's bottom line only shows once the page has been scrolled
 	let focused = $state(false);
+	// the Models page starts with a red band, so on phones the bar keeps its own background there from the top
+	const solid = $derived(page.route.id?.endsWith('/models') ?? false);
 
 	onMount(() => {
 		let lastY = scrollY;
@@ -38,16 +40,17 @@
 
 	const links = $derived([
 		{ href: i18n.link('services'), label: t.services },
-		{ href: i18n.link('operate'), label: t.models },
+		{ href: i18n.models, label: t.models },
 		{ href: 'https://www.stellar.team/', label: t.resources, external: true },
 		{ href: i18n.link('about'), label: t.about }
 	]);
 
 	// Language menu: the two languages, each with its own flag and URL ("/" and "/tr")
-	const onContact = $derived(page.route.id?.endsWith('/contact') ?? false);
+	// the language switch stays on the page you are on (home, contact or models)
+	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : '');
 	const LANGS = $derived([
-		{ code: 'en', short: 'EN', name: 'English', href: onContact ? '/contact' : '/' },
-		{ code: 'tr', short: 'TR', name: 'Türkçe', href: onContact ? '/tr/contact' : '/tr' }
+		{ code: 'en', short: 'EN', name: 'English', href: subPath || '/' },
+		{ code: 'tr', short: 'TR', name: 'Türkçe', href: '/tr' + subPath }
 	] as const);
 	const current = $derived(LANGS.find((l) => l.code === i18n.lang) ?? LANGS[0]);
 	let langOpen = $state(false);
@@ -99,7 +102,7 @@
 	aria-label={t.main}
 	onfocusin={() => (focused = true)}
 	onfocusout={() => (focused = false)}
-	data-scrolled={scrolled}
+	data-scrolled={scrolled || solid}
 	class="fixed inset-x-0 top-0 z-10 flex transition-transform duration-300 ease-out motion-reduce:transition-none {hidden && !focused ? '-translate-y-full' : 'translate-y-0'} items-center justify-between gap-4 border-b border-line transition-[transform,border-color,background-color] max-[720px]:border-transparent max-[720px]:data-[scrolled=true]:border-line bg-nav max-[720px]:bg-transparent max-[720px]:data-[scrolled=true]:bg-nav py-3 pr-[max(1.5rem,env(safe-area-inset-right))] pl-[max(1.5rem,env(safe-area-inset-left))] max-[400px]:pr-4 max-[400px]:pl-4 font-head text-sm font-semibold text-fg backdrop-blur-md max-[720px]:backdrop-blur-none max-[720px]:data-[scrolled=true]:backdrop-blur-md"
 >
 	<!-- Logo and name as one lockup on every screen size: the star, then STELLAR (normal text colour) over TEAM (the star's red) in spaced capitals -->

@@ -6,6 +6,50 @@ export const tr: Dict = {
 		title: 'Stellar Team – Modüler iGaming Platformu',
 		description: 'Stellar Team, tam kaynak kod sahipliği sunan modüler bir iGaming sistemi sağlar. Bağımsız olarak veya uzman desteğiyle işletin.'
 	},
+	models: {
+		metaTitle: 'Operasyon Modelleri – Stellar Team',
+		metaDescription: 'Kendi yönetiminiz veya yönlendirmeli sahiplik: Stellar Team iGaming sistemini işletmenin hangi yolunun ekibinize uygun olduğunu görün.',
+		title: 'Operasyon Modelleri',
+		leads: [
+			'Her operatör farklı çalışır.',
+			'Kimi *iç kontrol* ister.\nKimi *dış rehberlikle* daha hızlı ilerlemeyi tercih eder.',
+			'Stellar Team sistemi *ikisini de* destekler.'
+		],
+		chooseTitle: 'Hangi Model Ne Zaman Seçilmeli?',
+		chooseText: 'Seçim, iç yapınıza ve operasyonel önceliklerinize bağlıdır.',
+		self: {
+			title: '*Kendi Yönetiminiz*',
+			name: 'Kendi Yönetiminiz',
+			text: [
+				'Sistemi tamamen kendi ekibinizle işletin.',
+				'Geliştirme, altyapı ve günlük operasyonların tam sahipliğini üstlenirsiniz. Her bileşene erişilebilir, yapılandırılabilir ve ~dahili olarak~ kontrol edilebilir.',
+				'Bu model size azami bağımsızlık ve esneklik sağlar; ancak yetkin bir teknik ekip ve operasyonel yapı da gerektirir.'
+			]
+		},
+		guided: {
+			title: '*Yönlendirmeli* Sahiplik',
+			name: 'Yönlendirmeli Sahiplik',
+			text: [
+				'Sisteminizi bağımsız olarak, ihtiyaç duyduğunuzda yapılandırılmış destekle işletin.',
+				'Platform üzerindeki kontrolü elinizde tutarken Stellar Team ile teknik ortak olarak çalışırsınız. Destek, danışmanlıktan doğrudan uygulamalı katılıma kadar ihtiyacınıza göre değişebilir.',
+				'Bu model, sahiplikten vazgeçmeden daha hızlı ilerlemenizi sağlar.'
+			]
+		},
+		chooseIf: (name: string) => `${name} modelini seçin, eğer:`,
+		rows: [
+			{ text: 'Deneyimli bir iç teknik ekibiniz var', self: true },
+			{ text: 'Sistemin her bölümü üzerinde tam kontrol istiyorsunuz', self: true },
+			{ text: 'Altyapıyı ve ölçeklemeyi kendi içinizde yönetmeye hazırsınız', self: true },
+			{ text: 'Kontrolü korurken karmaşıklığı azaltmak istiyorsunuz', self: false },
+			{ text: 'Stratejik veya teknik rehberliğe ihtiyacınız var', self: false },
+			{ text: 'Zamanla uyum sağlayan esnek bir destek modelini tercih ediyorsunuz', self: false }
+		],
+		hybridTitle: 'Hibrit Yaklaşım Benimseyin',
+		hybridText: 'Yönlendirmeli destekle başlayın, ekibiniz büyüdükçe kademeli olarak tam iç kontrole geçin.',
+		nextTitle: 'Buradan sonra nereye?',
+		nextText: 'Sistemin nasıl yapılandırıldığını anlayın veya belirli bileşenleri ayrıntılı olarak keşfedin.',
+		nextCta: 'Bizimle Konuşun'
+	},
 	contact: {
 		metaTitle: 'İletişim – Stellar Team',
 		metaDescription: 'Stellar Team ile görüşün: iGaming platformunuzun sahipliği ve işletimi hakkında ücretsiz danışmanlık planlayın.',

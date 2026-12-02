@@ -90,9 +90,7 @@
 						{/each}
 					</div>
 					<a
-						href="https://www.stellar.team/"
-						target="_blank"
-						rel="noopener"
+						href={i18n.models}
 						class="mt-[calc(var(--u)*0.3)] inline-flex min-h-11 w-max items-center gap-[calc(var(--u)*0.6)] rounded-full bg-brand-field px-[calc(var(--u)*1.9)] py-[var(--u)] text-[length:max(15px,calc(var(--u)*1.25))] font-semibold whitespace-nowrap text-white no-underline"
 					>
 						{t18.cta}
@@ -141,9 +139,7 @@
 								{/each}
 							</div>
 							<a
-								href="https://www.stellar.team/"
-								target="_blank"
-								rel="noopener"
+								href={i18n.models}
 								class="mt-[calc(var(--u)*0.3)] inline-flex min-h-11 w-max items-center gap-[calc(var(--u)*0.6)] rounded-full bg-brand-field px-[calc(var(--u)*1.9)] py-[var(--u)] text-[length:max(15px,calc(var(--u)*1.25))] font-semibold whitespace-nowrap text-white no-underline max-[720px]:gap-2 max-[720px]:px-[4cqw] max-[720px]:py-[2.4cqw] max-[720px]:text-[length:max(15px,3.4cqw)]"
 							>
 								{t18.cta}
