@@ -222,18 +222,14 @@
 		</p>
 		<div class="flex flex-wrap gap-[calc(var(--u)*1)] stack:mt-[calc(var(--s)*5)] stack:flex-nowrap stack:gap-[calc(var(--s)*2)]">
 			<a
-				href="https://www.stellar.team/"
-				target="_blank"
-				rel="noopener"
+				href={i18n.link('services')}
 				class="inline-flex min-h-11 items-center gap-[calc(var(--u)*0.6)] rounded-full bg-brand-field px-[calc(var(--u)*1.9)] py-[calc(var(--u)*1)] font-body text-[length:max(15px,calc(var(--u)*1.25))] font-semibold whitespace-nowrap text-white no-underline stack:grow stack:justify-center stack:gap-2 stack:px-[max(8px,calc(var(--s)*2.6))] stack:py-[calc(var(--s)*2.4)] stack:min-w-0 stack:text-[length:clamp(11px,3.8cqw,16px)]"
 			>
 				{t.primary}
 				<svg class="size-4 stack:hidden" aria-hidden="true"><use href="#i-arrow" /></svg>
 			</a>
 			<a
-				href="https://www.stellar.team/"
-				target="_blank"
-				rel="noopener"
+				href={i18n.contact}
 				class="inline-flex min-h-11 items-center rounded-full border border-line bg-tile px-[calc(var(--u)*1.9)] py-[calc(var(--u)*1)] font-body text-[length:max(15px,calc(var(--u)*1.25))] font-semibold whitespace-nowrap text-ink no-underline stack:grow stack:justify-center stack:px-[max(8px,calc(var(--s)*2.6))] stack:py-[calc(var(--s)*2.4)] stack:min-w-0 stack:text-[length:clamp(11px,3.8cqw,16px)]"
 			>
 				{t.secondary}
