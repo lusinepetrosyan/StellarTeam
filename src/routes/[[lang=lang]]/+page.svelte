@@ -4,6 +4,7 @@
 	import AdditionalServices from '#lib/components/AdditionalServices.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import HowYouOperate from '#lib/components/HowYouOperate.svelte';
+	import Resources from '#lib/components/Resources.svelte';
 	import ReachOut from '#lib/components/ReachOut.svelte';
 	import TechStack from '#lib/components/TechStack.svelte';
 	import Services from '#lib/components/Services.svelte';
@@ -25,4 +26,5 @@
 <HowYouOperate />
 <WhyMatters />
 <TechStack />
+<Resources />
 <ReachOut />

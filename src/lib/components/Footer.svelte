@@ -3,7 +3,7 @@
 	import { useI18n } from '../i18n';
 
 	const i18n = useI18n();
-	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : '');
+	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : page.route.id?.endsWith('/resources') ? '/resources' : '');
 	const t = $derived(i18n.t.footer);
 	// Shared look of the links in the columns (underline grows on hover, the link nudges right)
 	const colLink =
@@ -51,7 +51,7 @@
 			<a href={i18n.link('services')} class={colLink}>{t.services}</a>
 			<a href={i18n.models} class={colLink}>{t.operate}</a>
 			<a href="https://www.stellar.team/" target="_blank" rel="noopener" class={colLink}>{t.faq}</a>
-			<a href="https://www.stellar.team/" target="_blank" rel="noopener" class={colLink}>{t.resources}</a>
+			<a href={i18n.resources} class={colLink}>{t.resources}</a>
 		</nav>
 
 		<!-- Contact -->

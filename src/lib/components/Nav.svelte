@@ -41,13 +41,13 @@
 	const links = $derived([
 		{ href: i18n.link('services'), label: t.services },
 		{ href: i18n.models, label: t.models },
-		{ href: 'https://www.stellar.team/', label: t.resources, external: true },
+		{ href: i18n.resources, label: t.resources },
 		{ href: i18n.link('about'), label: t.about }
 	]);
 
 	// Language menu: the two languages, each with its own flag and URL ("/" and "/tr")
 	// the language switch stays on the page you are on (home, contact or models)
-	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : '');
+	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : page.route.id?.endsWith('/resources') ? '/resources' : '');
 	const LANGS = $derived([
 		{ code: 'en', short: 'EN', name: 'English', href: subPath || '/' },
 		{ code: 'tr', short: 'TR', name: 'Türkçe', href: '/tr' + subPath }
@@ -119,8 +119,6 @@
 			<a
 				href={link.href}
 				class="relative flex min-h-11 items-center after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand after:transition-transform after:duration-200 hover:after:scale-x-100 active:scale-95 active:opacity-70 transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none max-[720px]:hidden"
-				target={link.external ? '_blank' : undefined}
-				rel={link.external ? 'noopener' : undefined}
 			>
 				{link.label}
 			</a>

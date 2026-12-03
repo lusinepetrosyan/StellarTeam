@@ -56,7 +56,7 @@
 	</div>
 
 	<!-- The two models -->
-	<div class="{sec} bg-card">
+	<div class="{sec} bg-surface">
 		<div class={shead}>
 			<span class="inline-grid size-[calc(var(--u)*3)] place-items-center rounded-full bg-brand-tint max-[720px]:size-[10cqw]" aria-hidden="true">
 				<svg viewBox="34 35 442 259" class="h-auto w-[64%] overflow-visible fill-brand"><use href="#stellar-mark" /></svg>
@@ -88,7 +88,7 @@
 					<h4 class="m-0 pt-[calc(var(--u)*1.2)] pb-[calc(var(--u)*0.4)] font-head text-[length:max(13px,calc(var(--u)*1.2))] leading-[1.3] font-bold tracking-[0.06em] text-link uppercase first:pt-0 max-[720px]:pt-[4cqw] max-[720px]:pb-[1cqw] max-[720px]:text-[length:max(13px,3.6cqw)]">{t.chooseIf(m.name)}</h4>
 					<ul class="m-0 grid list-none gap-[calc(var(--u)*0.8)] p-0 max-[720px]:gap-[3cqw]">
 						{#each rows as r (r.text)}
-							<li class="grid grid-cols-[auto_1fr_auto] items-center gap-[calc(var(--u)*1.1)] rounded-[calc(var(--u)*0.9)] bg-card py-[calc(var(--u)*1.1)] pr-[calc(var(--u)*1.1)] pl-[calc(var(--u)*1.4)] text-[length:max(15px,calc(var(--u)*1.2))] leading-[1.4] font-semibold text-ink transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgb(0_0_0/.07)] motion-reduce:transition-none max-[720px]:gap-[3cqw] max-[720px]:rounded-[3cqw] max-[720px]:py-[4cqw] max-[720px]:pr-[3.5cqw] max-[720px]:pl-[4.5cqw] max-[720px]:text-[length:max(15px,3.9cqw)]">
+							<li class="grid grid-cols-[auto_1fr_auto] items-center gap-[calc(var(--u)*1.1)] rounded-[calc(var(--u)*0.9)] bg-surface py-[calc(var(--u)*1.1)] pr-[calc(var(--u)*1.1)] pl-[calc(var(--u)*1.4)] text-[length:max(15px,calc(var(--u)*1.2))] leading-[1.4] font-semibold text-ink transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgb(0_0_0/.07)] motion-reduce:transition-none max-[720px]:gap-[3cqw] max-[720px]:rounded-[3cqw] max-[720px]:py-[4cqw] max-[720px]:pr-[3.5cqw] max-[720px]:pl-[4.5cqw] max-[720px]:text-[length:max(15px,3.9cqw)]">
 								<svg class="size-[calc(var(--u)*1.5)] fill-none stroke-brand stroke-[2.6] [stroke-linecap:round] [stroke-linejoin:round] max-[720px]:size-[4.6cqw]" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" /></svg>
 								<span>{r.text}</span>
 								<span class="inline-grid size-[calc(var(--u)*2.6)] place-items-center rounded-[calc(var(--u)*0.7)] bg-tile max-[720px]:size-[8cqw] max-[720px]:rounded-[2.2cqw]" aria-hidden="true">

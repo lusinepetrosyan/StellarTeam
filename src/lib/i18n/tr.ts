@@ -50,6 +50,14 @@ export const tr: Dict = {
 		nextText: 'Sistemin nasıl yapılandırıldığını anlayın veya belirli bileşenleri ayrıntılı olarak keşfedin.',
 		nextCta: 'Bizimle Konuşun'
 	},
+	resources: {
+		metaTitle: 'Kaynaklar – Stellar Team',
+		metaDescription: 'iGaming platformlarının nasıl çalıştığı, operatörlerin neye sahip olduğu ve doğru operasyon modelinin nasıl seçileceği üzerine yazılar.',
+		title: 'Kaynaklar',
+		lead: 'Bir platformu özellikleri değil, ne kadar iyi anlaşılabildiği, kontrol edilebildiği ve uyarlanabildiği tanımlar.',
+		readMore: 'Devamı',
+		filter: 'Yazıları aya göre filtrele'
+	},
 	contact: {
 		metaTitle: 'İletişim – Stellar Team',
 		metaDescription: 'Stellar Team ile görüşün: iGaming platformunuzun sahipliği ve işletimi hakkında ücretsiz danışmanlık planlayın.',

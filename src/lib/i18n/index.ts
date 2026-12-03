@@ -16,6 +16,8 @@ export type I18n = {
 	readonly contact: string;
 	/** the models page of the current language: "/models" or "/tr/models" */
 	readonly models: string;
+	/** the resources page of the current language: "/resources" or "/tr/resources" */
+	readonly resources: string;
 	/** a link to a place on the home page of the current language, e.g. link('services') → "/#services" or "/tr#services" */
 	link: (id: string) => string;
 };
@@ -39,6 +41,9 @@ export function provideI18n(get: () => Lang): I18n {
 		},
 		get models() {
 			return get() === 'tr' ? '/tr/models' : '/models';
+		},
+		get resources() {
+			return get() === 'tr' ? '/tr/resources' : '/resources';
 		},
 		link(id) {
 			return (get() === 'tr' ? '/tr' : '/') + '#' + id;

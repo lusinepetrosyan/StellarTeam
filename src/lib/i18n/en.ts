@@ -48,6 +48,14 @@ export const en = {
 		nextText: 'Understand how the system is structured or explore specific components in detail.',
 		nextCta: 'Talk to Us'
 	},
+	resources: {
+		metaTitle: 'Resources – Stellar Team',
+		metaDescription: 'Articles on how iGaming platforms work, what operators own, and how to choose an operating model.',
+		title: 'Resources',
+		lead: 'A platform is not defined by its features, but by how well it can be understood, controlled, and adapted.',
+		readMore: 'Read More',
+		filter: 'Filter articles by month'
+	},
 	contact: {
 		metaTitle: 'Contact – Stellar Team',
 		metaDescription: 'Talk to Stellar Team: schedule a free consultation about owning and running your iGaming platform.',
