@@ -4,6 +4,8 @@
 
 	const i18n = useI18n();
 	const t = $derived(i18n.t.resources);
+	// posts that have their own page here open on this site; the others open the stellar.team post in a new tab
+	const href = (p: Post) => (p.slug ? i18n.post(p.slug) : p.url);
 
 	// The newest article is the big one, the next three sit in a row, and the rest can be filtered by month.
 	const feat = POSTS[0];
@@ -48,7 +50,7 @@
 {/snippet}
 
 {#snippet card(p: Post, k: number, key: string)}
-	<a class="rscard" class:k1={k % 2 === 1} class:in={seen[key]} use:deal={key} href={p.url} target="_blank" rel="noopener">
+	<a class="rscard" class:k1={k % 2 === 1} class:in={seen[key]} use:deal={key} href={href(p)} target={p.slug ? undefined : '_blank'} rel={p.slug ? undefined : 'noopener'}>
 		{@render cover(p)}
 		<span class="b">
 			<span class="rsmeta"><time>{formatDay(i18n.lang, p.month, p.day)}</time></span>
@@ -64,7 +66,7 @@
 		<p class="lead">{t.lead}</p>
 	</div>
 	<div class="rswrap">
-		<a class="rsfeat" href={feat.url} target="_blank" rel="noopener">
+		<a class="rsfeat" href={href(feat)} target={feat.slug ? undefined : '_blank'} rel={feat.slug ? undefined : 'noopener'}>
 			{@render cover(feat)}
 			<span class="txt">
 				<span class="rsmeta"><time>{formatDay(i18n.lang, feat.month, feat.day)}</time></span>

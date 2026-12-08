@@ -45,7 +45,7 @@
 		<div class="rsxin">
 			<div class="lobby">
 				{#each LOBBY as p, i (p.url)}
-					<a class="gt" class:in={seen[i]} use:deal={i} href={p.url} target="_blank" rel="noopener">
+					<a class="gt" class:in={seen[i]} use:deal={i} href={p.slug ? i18n.post(p.slug) : p.url} target={p.slug ? undefined : '_blank'} rel={p.slug ? undefined : 'noopener'}>
 						<span class="gem"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#{p.gem}" /></svg></span>
 						<h3>{p.title}</h3>
 						<span class="more">{t.readMore} <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>

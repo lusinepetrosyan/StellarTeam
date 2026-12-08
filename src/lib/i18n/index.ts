@@ -18,6 +18,8 @@ export type I18n = {
 	readonly models: string;
 	/** the resources page of the current language: "/resources" or "/tr/resources" */
 	readonly resources: string;
+	/** a post that has its own page here (see src/lib/articles.ts): "/post/<slug>" or "/tr/post/<slug>" */
+	post: (slug: string) => string;
 	/** a link to a place on the home page of the current language, e.g. link('services') → "/#services" or "/tr#services" */
 	link: (id: string) => string;
 };
@@ -44,6 +46,9 @@ export function provideI18n(get: () => Lang): I18n {
 		},
 		get resources() {
 			return get() === 'tr' ? '/tr/resources' : '/resources';
+		},
+		post(slug) {
+			return (get() === 'tr' ? '/tr' : '') + '/post/' + slug;
 		},
 		link(id) {
 			return (get() === 'tr' ? '/tr' : '/') + '#' + id;
