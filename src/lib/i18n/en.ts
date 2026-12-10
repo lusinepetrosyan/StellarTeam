@@ -54,6 +54,7 @@ export const en = {
 		title: 'Resources',
 		lead: 'A platform is not defined by its features, but by how well it can be understood, controlled, and adapted.',
 		readMore: 'Read More',
+		loadMore: 'Load More',
 		filter: 'Filter articles by month'
 	},
 	contact: {

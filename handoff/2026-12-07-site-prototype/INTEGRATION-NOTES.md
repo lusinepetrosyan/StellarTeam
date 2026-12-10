@@ -13,6 +13,40 @@ These notes accompany the static HTML prototype in this folder. The prototype is
 2. **Cover pictures, light and dark**, in `images/`: `<slug>.png` (light) and `<slug>-dark.png` (dark, transparent PNG). See "Covers" below.
 3. **Link wiring** on `index.html` and `resources.html`: the five post links now point to the local post pages; "Book a consultation" and "Get in touch" go to `contact.html`; the "Explore model" pills go to `models.html`. The nine Resources posts that have no local page still link to stellar.team.
 
+## Update 2026-12-08: all 14 posts are local
+
+Nine more post pages were added, same anatomy and CSS as the first five (one file per slug):
+
+- `third-party-integrations-what-operators-own-and-what-they-still-depend-on.html`
+- `knowledge-transfer-in-igaming-why-great-software-alone-isn-t-enough.html`
+- `choosing-the-right-payment-strategy-for-your-igaming-platform.html`
+- `how-to-evaluate-an-igaming-platform-before-you-buy.html`
+- `migrating-an-igaming-platform-without-losing-players-balances-or-history.html`
+- `microservices-in-igaming-what-modularity-means-for-operators.html`
+- `architecture-explained-how-an-igaming-platform-works-behind-the-scenes.html`
+- `source-code-ownership-vs-provider-dependency-choosing-the-right-operating-model.html`
+- `how-igaming-platforms-actually-work.html`
+
+Differences from the first five:
+
+- All nine have an FAQ section (`section.pofaq`).
+- Body items can be `h3` sub-heads and bold paragraphs (`b`), as in post 3.
+- Covers are 1920x1080 (`images/<slug>.png` light, `images/<slug>-dark.png` dark transparent), made in the red card style of the Resources page, not cropped from stellar.team.
+- Related Posts = the four most recent other posts (by date, newest first), so they can point at any of the 14 posts.
+- Views are copied from the live posts; comments are "0 comments".
+
+`resources.html`: all 14 cards now link to the local post pages; none goes to stellar.team any more. `images/cards/` holds the current (red) card pictures.
+
+## Update 2026-12-10: Resources card style (option C)
+
+- `resources.html` section is now `<section class="rs nx">`; all new rules are in the CSS block "Cards (NuxGame-style)".
+- Each card: red date pill, then title, then "Read More", then the picture at the bottom (rounded top corners). Done with flex `order`, markup unchanged.
+- Featured card is shorter: text left, picture right (2:1, inset, rounded). Title sizes smaller (featured 1.85cqw, cards 1.12cqw).
+- Background: whole Resources section is light grey (`--card`), cards white; the month band is transparent with a top hairline.
+- Picture panel: soft red radial gradient + faint confetti (inline SVG data URI); light pictures use `mix-blend-mode: multiply` so their white melts into the tint. Dark: deep red-to-graphite gradient.
+- Building + Full Source card pictures were zoomed to fill the frame (images/cards/*).
+- The white-clay pictures were tried and rejected; the previous red 3D pictures stay.
+
 ## Rules that must survive integration
 
 - **Copy is sacred.** Every string on the post pages is copied verbatim from the live stellar.team post (title, writer, date, article, FAQ, share labels, "N views", "0 comments", "Like post", "Related Posts", "See All", "Comments", "Write a comment..."). Do not add, reword, number or shorten anything. No "read time".

@@ -95,7 +95,7 @@
 
 			{#if post.faq.length}
 				<section class="pofaq">
-					<h2>FAQ</h2>
+					<h2>{post.faqTitle}</h2>
 					<div class="poqs">
 						{#each post.faq as q, i (q.q)}
 							<details class="poq" open={i === 0}>

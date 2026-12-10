@@ -56,6 +56,7 @@ export const tr: Dict = {
 		title: 'Kaynaklar',
 		lead: 'Bir platformu özellikleri değil, ne kadar iyi anlaşılabildiği, kontrol edilebildiği ve uyarlanabildiği tanımlar.',
 		readMore: 'Devamı',
+		loadMore: 'Daha Fazla Yükle',
 		filter: 'Yazıları aya göre filtrele'
 	},
 	contact: {
