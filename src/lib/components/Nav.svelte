@@ -47,7 +47,7 @@
 
 	// Language menu: the two languages, each with its own flag and URL ("/" and "/tr")
 	// the language switch stays on the page you are on (home, contact or models)
-	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : page.route.id?.endsWith('/resources') ? '/resources' : page.route.id?.includes('/post/') ? '/post/' + page.params.slug : '');
+	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : page.route.id?.endsWith('/resources') ? '/resources' : page.route.id?.endsWith('/privacy-policy') ? '/privacy-policy' : page.route.id?.includes('/post/') ? '/post/' + page.params.slug : '');
 	const LANGS = $derived([
 		{ code: 'en', short: 'EN', name: 'English', href: subPath || '/' },
 		{ code: 'tr', short: 'TR', name: 'Türkçe', href: '/tr' + subPath }

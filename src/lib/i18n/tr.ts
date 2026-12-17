@@ -59,6 +59,10 @@ export const tr: Dict = {
 		loadMore: 'Daha Fazla Yükle',
 		filter: 'Yazıları aya göre filtrele'
 	},
+	privacy: {
+		metaTitle: 'Gizlilik Politikası – Stellar Team',
+		metaDescription: 'Stellar Team web sitesinin gizlilik politikası.'
+	},
 	contact: {
 		metaTitle: 'İletişim – Stellar Team',
 		metaDescription: 'Stellar Team ile görüşün: iGaming platformunuzun sahipliği ve işletimi hakkında ücretsiz danışmanlık planlayın.',

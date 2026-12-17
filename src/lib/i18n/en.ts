@@ -57,6 +57,10 @@ export const en = {
 		loadMore: 'Load More',
 		filter: 'Filter articles by month'
 	},
+	privacy: {
+		metaTitle: 'Privacy Policy – Stellar Team',
+		metaDescription: 'The privacy policy of the Stellar Team website.'
+	},
 	contact: {
 		metaTitle: 'Contact – Stellar Team',
 		metaDescription: 'Talk to Stellar Team: schedule a free consultation about owning and running your iGaming platform.',

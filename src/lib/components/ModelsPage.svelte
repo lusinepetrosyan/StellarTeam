@@ -38,7 +38,7 @@
 <section id="models" class="@container overflow-hidden bg-surface text-ink [--u:min(1cqw,16px)]">
 	<!-- Red hero: slow rings and a big faded star behind the title -->
 	<div
-		class="on-brand relative isolate overflow-hidden bg-brand-field px-[5cqw] pt-[calc(var(--u)*8)] pb-[15cqw] text-center text-white max-[720px]:px-[6cqw] max-[720px]:pt-[calc(env(safe-area-inset-top)+26cqw)] max-[720px]:pb-[34cqw]"
+		class="on-brand relative isolate overflow-hidden bg-brand-field px-[5cqw] pt-[calc(var(--u)*8)] pb-[8cqw] text-center text-white max-[720px]:px-[6cqw] max-[720px]:pt-[calc(env(safe-area-inset-top)+26cqw)] max-[720px]:pb-[20cqw]"
 	>
 		<svg class="rings pointer-events-none absolute top-[82%] left-1/2 z-0 size-[120cqw] -translate-x-1/2 -translate-y-1/2 overflow-visible max-[720px]:top-[60%] max-[720px]:size-[210cqw]" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
 			<g class="rip"><circle r="70" /><circle r="70" /><circle r="70" /><circle r="70" /><circle r="70" /><circle r="70" /></g>
@@ -58,9 +58,6 @@
 	<!-- The two models -->
 	<div class="{sec} bg-surface">
 		<div class={shead}>
-			<span class="inline-grid size-[calc(var(--u)*3)] place-items-center rounded-full bg-brand-tint max-[720px]:size-[10cqw]" aria-hidden="true">
-				<svg viewBox="34 35 442 259" class="h-auto w-[64%] overflow-visible fill-brand"><use href="#stellar-mark" /></svg>
-			</span>
 			<h2 class={h2}>{@render rich(t.leads[2])}</h2>
 		</div>
 		<div class="{cards} grid-cols-2">

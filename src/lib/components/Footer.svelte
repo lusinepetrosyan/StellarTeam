@@ -3,11 +3,11 @@
 	import { useI18n } from '../i18n';
 
 	const i18n = useI18n();
-	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : page.route.id?.endsWith('/resources') ? '/resources' : page.route.id?.includes('/post/') ? '/post/' + page.params.slug : '');
+	const subPath = $derived(page.route.id?.endsWith('/contact') ? '/contact' : page.route.id?.endsWith('/models') ? '/models' : page.route.id?.endsWith('/resources') ? '/resources' : page.route.id?.endsWith('/privacy-policy') ? '/privacy-policy' : page.route.id?.includes('/post/') ? '/post/' + page.params.slug : '');
 	const t = $derived(i18n.t.footer);
-	// Shared look of the links in the columns (underline grows on hover, the link nudges right)
+	// Shared look of the links in the columns (the underline grows on hover; the link itself must not move, or the pointer slips off it and the hover flickers)
 	const colLink =
-		"relative inline-flex min-h-11 w-max items-center gap-[calc(var(--u)*0.7)] font-head text-[length:max(15px,calc(var(--u)*1.4))] font-semibold text-inherit no-underline transition duration-[250ms] after:absolute after:bottom-[calc(var(--u)*0.35)] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:content-[''] hover:translate-x-[0.5cqw] hover:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none max-[720px]:text-[length:max(16px,4cqw)]";
+		"relative inline-flex min-h-11 w-max items-center gap-[calc(var(--u)*0.7)] font-head text-[length:max(15px,calc(var(--u)*1.4))] font-semibold text-inherit no-underline transition duration-[250ms] after:absolute after:bottom-[calc(var(--u)*0.35)] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:content-[''] hover:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none max-[720px]:text-[length:max(16px,4cqw)]";
 	const icon = 'size-[max(16px,calc(var(--u)*1.3))] flex-none fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] max-[720px]:size-[max(16px,3.6cqw)]';
 	// Text still to be filled in with real details
 	const placeholder =
@@ -36,9 +36,12 @@
 						target="_blank"
 						rel="noopener"
 						aria-label={name}
-						class="inline-grid size-12 min-h-12 place-items-center rounded-full border-[1.5px] border-field-sep p-0 text-inherit transition duration-300 ease-[cubic-bezier(.3,1.6,.4,1)] hover:-translate-y-1 hover:-rotate-[8deg] hover:border-brand hover:bg-brand hover:text-white motion-reduce:transition-none"
+						class="group inline-grid size-12 min-h-12 place-items-center p-0 text-inherit"
 					>
-						<svg class="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#{glyph}" /></svg>
+						<!-- the link itself stays still; only the circle inside lifts, so the pointer never slips off it and flickers -->
+						<span class="inline-grid size-12 place-items-center rounded-full border-[1.5px] border-field-sep transition duration-300 ease-out group-hover:-translate-y-1 group-hover:-rotate-[8deg] group-hover:border-brand group-hover:bg-brand group-hover:text-white motion-reduce:transition-none">
+							<svg class="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#{glyph}" /></svg>
+						</span>
 					</a>
 				{/each}
 			</div>
@@ -67,7 +70,7 @@
 		<!-- Legal -->
 		<div class="grid content-start gap-[calc(var(--u)*0.7)] max-[720px]:gap-[1cqw]">
 			<span class={label}>{t.legal}</span>
-			<a href="https://www.stellar.team/privacy-policy" target="_blank" rel="noopener" class={colLink}>{t.privacy}</a>
+			<a href={i18n.privacy} class={colLink}>{t.privacy}</a>
 			<a href="#footer" class={colLink}><span class={placeholder}>{t.terms}</span></a>
 			<a href="#footer" class={colLink}><span class={placeholder}>{t.cookies}</span></a>
 			<a href="https://www.stellar.team/accessibility-statement" target="_blank" rel="noopener" class={colLink}>{t.accessibility}</a>
