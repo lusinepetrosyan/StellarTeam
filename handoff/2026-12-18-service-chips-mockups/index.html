@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Service Groups – 10 chip designs for the "Includes" tags</title>
+<style>
+@font-face{font-family:Figtree;src:url(../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900}
+@font-face{font-family:Inter;src:url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#1a1c22;color:#f3f4f6;font:15px/1.5 Inter,system-ui,sans-serif;padding:40px 32px 80px}
+h1{font:800 34px/1.1 Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:#aab0bb;margin:0 0 36px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));gap:40px 32px;max-width:1340px}
+figure{margin:0}
+figcaption{margin:12px 2px 0;font-size:14px;color:#c9ccd3;max-width:640px}
+figcaption b{color:#fff;font:700 16px Figtree,sans-serif;display:block;margin-bottom:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border-radius:22px;padding:30px 30px 28px;display:grid;gap:14px;align-content:start;min-height:300px;--ink:#f3f4f6;--muted:#b4b9c4;--tile:#2d333d;--line:transparent;--base:#2a303a;background:#22272f;color:var(--ink)}
+.card.lt{--ink:#141a16;--muted:#5b6168;--tile:#fff;--line:#e6e4df;--base:#fff;background:#f5f4f2;box-shadow:0 1px 2px rgb(0 0 0/.04),0 12px 32px rgb(0 0 0/.06)}
+.pair{background:#0f1114;padding:14px;border-radius:30px}
+.pair:has(.lt:nth-child(2)){background:linear-gradient(90deg,#0f1114 50%,#fffefc 50%)}
+h3{margin:0;font:800 26px/1.03 Figtree,sans-serif;letter-spacing:-.015em}
+.tx{margin:0;color:var(--muted);font-size:15px}
+.lab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:7px;font-size:14px;font-weight:500;background:var(--tile);border:1px solid var(--line);color:var(--ink);line-height:1.2}
+.btn{margin-top:4px;display:inline-flex;align-items:center;gap:8px;width:max-content;border-radius:999px;background:#d41a23;color:#fff;padding:12px 24px;font-weight:600;font-size:15px}
+/* 1 red outline */
+.v1 .chip{background:transparent;border:1.5px solid #e8202a;color:#e8202a;border-radius:999px;font-weight:600}
+.v1 .lt .chip{border-color:#e8202a}
+/* 2 red tint */
+.v2 .chip{background:rgba(232,32,42,.16);border-color:transparent;color:#ff6b70;border-radius:999px;font-weight:600}
+.v2 .lt .chip{background:#ffe4e5;color:#c8102e}
+/* 3 solid red */
+.v3 .chip{background:#e8202a;border-color:transparent;color:#fff;border-radius:999px;font-weight:600}
+.v3 .btn{background:transparent;border:1.5px solid currentColor;color:var(--ink)}
+/* 4 red dot */
+.v4 .chip{background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px}
+.v4 .lt .chip{border-color:#e6e4df}
+.v4 .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#e8202a;box-shadow:0 0 8px #e8202a}
+/* 5 checklist */
+.v5 .chips{gap:8px 20px}
+.v5 .chip{background:none;border:0;padding:2px 0;font-weight:500;font-size:15px}
+.v5 .chip::before{content:"";width:18px;height:18px;border-radius:50%;background:#e8202a;flex:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23000'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23000'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.v5 .lt .chip::before{background:#e8202a}
+/* 6 numbered */
+.v6 .chip{background:none;border:0;padding:2px 0;font-weight:600;font-size:15px;gap:9px}
+.v6 .chip i{font:800 11px/1 Figtree,sans-serif;color:#fff;background:#e8202a;border-radius:6px;padding:4px 5px;font-style:normal;letter-spacing:.02em}
+.v6 .chips{gap:10px 22px}
+/* 7 glass */
+.v7 .chip{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.v7 .lt .chip{background:linear-gradient(180deg,#fff,#f7f6f2);border-color:#e6e4df;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.06)}
+/* 8 poker-chip edge */
+.v8 .chip{border-radius:999px;border:0;padding:8px 16px;background:var(--tile);box-shadow:0 0 0 2px #e8202a,0 0 0 4px var(--tile);position:relative;margin:4px}
+.v8 .chip::before{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px dashed #fff;opacity:.9;pointer-events:none}
+.v8 .lt .chip::before{border-color:#f5f4f2}
+.v8 .lt .chip{--tile:#fff;box-shadow:0 0 0 2px #e8202a,0 0 0 4px #fff}
+/* 9 ticket stub */
+.v9 .chip{border-radius:6px;border:0;background:#e8202a;color:#fff;font-weight:600;padding:8px 16px 8px 22px;position:relative;-webkit-mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.5px),radial-gradient(circle at 100% 50%,transparent 6px,#000 6.5px);-webkit-mask-composite:source-in;mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.5px),radial-gradient(circle at 100% 50%,transparent 6px,#000 6.5px);mask-composite:intersect}
+.v9 .chip::before{content:"";position:absolute;left:13px;top:6px;bottom:6px;border-left:2px dashed rgba(255,255,255,.6)}
+/* 10 neon */
+.v10 .chip{background:#12151b;border:1px solid #ff3b45;border-radius:999px;color:#fff;box-shadow:0 0 10px rgba(232,32,42,.55),inset 0 0 10px rgba(232,32,42,.25)}
+.v10 .lt .chip{background:#fff;color:#141a16;border-color:#e8202a;box-shadow:0 0 10px rgba(232,32,42,.35),inset 0 0 8px rgba(232,32,42,.12)}
+</style></head><body>
+<h1>“Includes” tags in Service Groups – 10 chip designs</h1>
+<p class="lead">The grey boxes under each service group, shown here on the “Betting and Gaming Operations” card in dark and light mode. Only the chips change; title, text, label and button stay. Words are the current copy.</p>
+<div class="grid" id="grid"></div>
+<script>
+const ITEMS=['Tickets','Sports Bets','Casino Control','Winners'];
+const V=[
+ {t:'1 · Red outline pills',d:'Transparent pills with a thin brand-red outline and red text. Light and airy, the red ties them to the heading.'},
+ {t:'2 · Red tint pills',d:'Soft red-tinted pills with red text, the same tint the site uses elsewhere. Warmer than grey, still quiet.'},
+ {t:'3 · Solid red pills',d:'Filled brand-red pills with white text. Strongest version; the Explore button becomes an outline so there is no red on red.'},
+ {t:'4 · Red dot tags',d:'Hairline pills with a small glowing red dot before each word, like a live status tag.'},
+ {t:'5 · Checklist',d:'No boxes: each item gets a red check circle and sits in a wrapped list. Reads as “what you get”.'},
+ {t:'6 · Numbered tokens',d:'No boxes: a small red number badge before each item (01, 02, …). Feels like modules of a system.'},
+ {t:'7 · Glass pills',d:'Frosted pills with a light inner highlight and a translucent edge. Premium, close to today’s look but less flat.'},
+ {t:'8 · Poker chip edge',d:'Each tag framed like a casino chip: a red ring with a dashed white edge. The most iGaming of the set.'},
+ {t:'9 · Ticket stubs',d:'Red ticket stubs with notched sides and a perforation line. Playful, matches “Tickets” and betting slips.'},
+ {t:'10 · Neon tags',d:'Dark pills with a glowing red neon edge, like a casino sign. Pairs with the neon-style ideas from the card sheets.'},
+];
+const card=(cls,v)=>`<div class="card ${cls}"><h3>Betting and Gaming Operations</h3><p class="tx">Sportsbook and casino logic.</p><span class="lab">Includes</span><div class="chips">${ITEMS.map((s,i)=>`<span class="chip">${v===6?`<i>0${i+1}</i>`:''}${s}</span>`).join('')}</div><span class="btn">Explore model <span>→</span></span></div>`;
+const g=document.getElementById('grid');
+V.forEach((v,i)=>{const n=i+1;const f=document.createElement('figure');f.className='v'+n;f.innerHTML=`<div class="pair">${card('',n)}${card('lt',n)}</div><figcaption><b>${v.t}</b>${v.d}</figcaption>`;g.appendChild(f);});
+</script>
+</body></html>

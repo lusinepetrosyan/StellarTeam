@@ -84,9 +84,12 @@
 					<h3 class="m-0 font-head text-[length:max(22px,calc(var(--u)*3.2))] leading-[1.03] font-extrabold tracking-[-0.015em]">{g.name}</h3>
 					<p class="m-0 max-w-[36ch] text-[length:max(15px,calc(var(--u)*1.6))] leading-normal text-sv-muted">{g.text}</p>
 					<span class="text-[length:max(11px,calc(var(--u)*1.05))] font-bold tracking-[0.14em] text-sv-muted uppercase">{t18.includes}</span>
-					<div class="flex flex-wrap gap-[calc(var(--u)*0.6)]">
+					<div class="grid grid-cols-2 gap-[calc(var(--u)*0.8)_calc(var(--u)*1.2)]">
 						{#each g.inc as item (item)}
-							<span class="rounded-[7px] border border-sv-chip-line bg-sv-tile px-[calc(var(--u)*1)] py-[calc(var(--u)*0.55)] text-[length:max(13px,calc(var(--u)*1.25))] font-medium text-sv-ink">{item}</span>
+							<span class="flex items-center gap-[calc(var(--u)*0.7)] text-[length:max(14px,calc(var(--u)*1.3))] leading-[1.3] font-medium text-sv-ink">
+								<svg class="size-[max(18px,calc(var(--u)*1.5))] flex-none rounded-full bg-brand-field fill-none stroke-white stroke-[2.6] p-[3px] [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-check" /></svg>
+								{item}
+							</span>
 						{/each}
 					</div>
 					<a
@@ -131,11 +134,12 @@
 							<h3 class="m-0 font-head text-[length:max(24px,calc(var(--u)*3))] leading-[1.05] font-extrabold tracking-[-0.015em] text-balance max-[720px]:text-[length:max(28px,7.2cqw)]">{g.name}</h3>
 							<p class="m-0 max-w-[46ch] text-[length:max(16px,calc(var(--u)*1.4))] leading-normal text-sv-muted max-[720px]:max-w-none max-[720px]:text-[length:max(16px,4cqw)]">{g.text}</p>
 							<span class="text-[length:max(11px,calc(var(--u)*1.05))] font-bold tracking-[0.14em] text-sv-muted uppercase max-[720px]:text-[length:max(11px,2.6cqw)]">{t18.includes}</span>
-							<div class="flex flex-wrap gap-[calc(var(--u)*0.6)] max-[720px]:gap-[1.6cqw]">
+							<div class="grid grid-cols-2 gap-[calc(var(--u)*0.8)_calc(var(--u)*1.2)] max-[720px]:gap-[2.4cqw_3cqw]">
 								{#each g.inc as item (item)}
-									<span
-										class="rounded-[7px] border border-sv-chip-line bg-sv-tile px-[calc(var(--u)*1)] py-[calc(var(--u)*0.55)] text-[length:max(13px,calc(var(--u)*1.25))] font-medium text-sv-ink max-[720px]:px-[2.4cqw] max-[720px]:py-[1.4cqw] max-[720px]:text-[length:max(13px,3.2cqw)]"
-									>{item}</span>
+									<span class="flex items-center gap-[calc(var(--u)*0.7)] text-[length:max(14px,calc(var(--u)*1.3))] leading-[1.3] font-medium text-sv-ink max-[720px]:gap-[2cqw] max-[720px]:text-[length:max(14px,3.6cqw)]">
+										<svg class="size-[max(18px,calc(var(--u)*1.5))] flex-none rounded-full bg-brand-field fill-none stroke-white stroke-[2.6] p-[3px] [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-check" /></svg>
+										{item}
+									</span>
 								{/each}
 							</div>
 							<a

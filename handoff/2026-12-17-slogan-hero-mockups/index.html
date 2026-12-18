@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Slogan in the hero – 8 mockups</title>
+<style>
+@font-face{font-family:Figtree;src:url(../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900}
+@font-face{font-family:Inter;src:url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#1a1c22;color:#f3f4f6;font:15px/1.5 Inter,system-ui,sans-serif;padding:40px 32px 80px}
+h1{font:800 34px/1.1 Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:#aab0bb;margin:0 0 36px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:40px 32px;max-width:1300px}
+figure{margin:0}
+figcaption{margin:12px 2px 0;font-size:14px;color:#c9ccd3}
+figcaption b{color:#fff;font:700 16px Figtree,sans-serif;display:block;margin-bottom:2px}
+figcaption i{color:#ff6b70;font-style:normal}
+/* ---------- the hero frame (a 1200x620 replica, scaled to fit) ---------- */
+.frame{width:1200px;height:620px;position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(#06070b,#150d12);zoom:.5;box-shadow:0 20px 60px rgba(0,0,0,.5);font-family:Inter,sans-serif;color:#f3f4f6}
+.frame.light{background:linear-gradient(#f7f6f2,#fff0f0);color:#141a16}
+.nav{position:absolute;inset:0 0 auto 0;height:84px;display:flex;align-items:center;padding:0 48px;gap:40px}
+.logo{font:800 15px/1.1 Figtree,sans-serif;letter-spacing:.12em;display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:30px}
+.links{margin-left:auto;display:flex;gap:30px;font-size:16px;font-weight:500;color:#e6e8ec}
+.light .links{color:#2a2f36}
+.pill{background:#d41a23;color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;font-size:16px}
+.chip{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600}
+.light .chip{border-color:rgba(0,0,0,.18)}
+.horizon{position:absolute;left:0;right:0;top:372px;height:2px;background:linear-gradient(90deg,transparent,#e8202a 12%,#ff6b70 50%,#e8202a 88%,transparent);box-shadow:0 0 18px 2px rgba(232,32,42,.55)}
+.starbox{position:absolute;right:-20px;top:30px;width:760px;height:600px}
+.starbox svg{width:100%;height:100%;overflow:visible}
+.copy{position:absolute;left:72px;top:150px;width:640px}
+.h{font:800 58px/1.02 Figtree,sans-serif;letter-spacing:-.015em;margin:0;text-shadow:0 0 20px #06070b,0 0 6px #06070b}
+.light .h{text-shadow:none}
+.sub{font-size:19px;line-height:1.5;color:#c9ccd3;margin:0;max-width:520px}
+.light .sub{color:#3f454e}
+.below{position:absolute;left:72px;top:404px;width:620px;display:grid;gap:22px}
+.btns{display:flex;gap:14px}
+.b1{background:#d41a23;color:#fff;border-radius:999px;padding:15px 26px;font-weight:600;font-size:17px}
+.b2{background:#1c1f27;color:#f3f4f6;border-radius:999px;padding:15px 26px;font-weight:600;font-size:17px;border:1px solid rgba(255,255,255,.1)}
+.light .b2{background:#fff;color:#141a16;border-color:rgba(0,0,0,.1)}
+/* ---------- slogan treatments ---------- */
+.kicker{display:flex;align-items:center;gap:14px;font:600 15px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ff6b70;margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:2px;background:#e8202a}
+.slog-sub{font:500 24px/1.3 Figtree,sans-serif;color:#f3f4f6;margin:0 0 6px}
+.slog-sub em{font-style:normal;color:#ff6b70}
+.tiny{font-size:15px;color:#8a909b;max-width:520px;margin:0}
+.wm{position:absolute;left:40px;top:160px;font:900 196px/.9 Figtree,sans-serif;letter-spacing:-.04em;color:#fff;opacity:.045;white-space:nowrap;pointer-events:none;clip-path:inset(0 0 calc(100% - 212px) 0)}
+.wm2{position:absolute;left:40px;top:160px;font:900 196px/.9 Figtree,sans-serif;letter-spacing:-.04em;color:#fff;opacity:.045;white-space:nowrap;pointer-events:none}
+.glow{position:relative;font:700 30px/1.2 Figtree,sans-serif;margin:0 0 20px;color:#fff}
+.glow span{position:absolute;inset:0;color:#e8202a;filter:blur(14px);opacity:.9;z-index:-1}
+.online{position:absolute;left:72px;top:360px;background:linear-gradient(#0b0a10,#0b0a10);padding:0 18px 0 0;font:600 15px/26px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.online b{color:#ff6b70;margin-right:12px;font-weight:700}
+.badge{position:absolute;right:64px;top:410px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,107,112,.35);background:rgba(232,32,42,.08);backdrop-filter:blur(6px);border-radius:999px;padding:10px 18px 10px 14px;font:600 16px Inter,sans-serif;color:rgba(255,255,255,.75)}
+.badge svg{width:18px;height:16px}
+.foot{display:flex;align-items:center;gap:12px;font:500 16px Inter,sans-serif;color:rgba(243,244,246,.45)}
+.foot svg{width:16px;height:14px;opacity:.6}
+.outline{position:absolute;left:56px;top:470px;font:900 150px/1 Figtree,sans-serif;letter-spacing:-.03em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(232,32,42,.5);mask-image:linear-gradient(90deg,#000 55%,transparent 95%);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 95%)}
+.light .outline{-webkit-text-stroke-color:rgba(232,32,42,.4)}
+.vert{position:absolute;right:28px;top:120px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 14px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.light .vert{color:rgba(20,26,22,.4)}
+.light .kicker{color:#d41a23}
+.light .wm2{color:#e8202a;opacity:.06}
+.light .foot{color:rgba(20,26,22,.5)}
+</style></head><body>
+<h1>“Launch your brand into orbit.” in the hero</h1>
+<p class="lead">Eight placements on a replica of the current hero. The headline and sub-line stay as they are today unless a caption says otherwise. Mockups 3, 5, 7 and 8 are the faded or blurred treatments.</p>
+<svg width="0" height="0" style="position:absolute"><defs>
+<path id="mark" d="M170 35C172.41 37.41 172.87 39.19 173.9 42.43L175.02 45.88L176.22 49.67Q176.85 51.64 177.48 53.61A4305 4305 0 0 1 180.83 64.07Q182.46 69.2 184.11 74.33A8250 8250 0 0 1 188.02 86.57A3257 3257 0 0 0 194.89 107.86L196.29 112.18Q197.31 115.29 198.33 118.4A1917 1917 0 0 1 200.18 124.08L201.25 127.33C202 130 202 130 202 133L476 112L188 154C185.33 147.51 182.93 141 180.8 134.31A4297 4297 0 0 1 177.31 123.44Q175.98 119.27 174.64 115.11Q173.81 112.54 172.99 109.96C172.03 106.18 172.03 106.18 170 103L169.4 104.85A36407 36407 0 0 1 163.22 123.83L160.91 130.92Q159.26 136 157.6 141.09L156.55 144.3L155.58 147.28L154.73 149.9C154 152 154 152 153 154L149.03 153.98Q141.68 153.96 134.32 153.95A3628 3628 0 0 1 127.98 153.93Q123.4 153.91 118.82 153.9L115.99 153.89C109.94 153.89 104.01 154.28 98 155L108.31 162.45Q114.61 167 120.92 171.55L123.31 173.27L127.81 176.51A800 800 0 0 1 142 187C139.55 196.75 136.39 206.26 133.27 215.81Q131.91 219.97 130.56 224.14L128.84 229.44L128.02 231.96C126.12 237.77 126.12 237.77 125 240A1446 1446 0 0 0 156.66 217.23L158.85 215.62A105 105 0 0 0 163.16 212.18C165.06 210.62 166.86 209.2 169 208C173.82 208.48 177.87 212.95 181.5 216Q183.65 217.78 185.81 219.56L187.96 221.33C190.8 223.66 193.7 225.9 196.63 228.13C201.59 231.91 206.51 235.75 211.41 239.61A1897 1897 0 0 0 223.84 249.3Q227.31 252 230.77 254.71A300 300 0 0 0 238.45 260.54C244.91 265.42 247.86 269.22 250 277Q250.66 279.21 251.34 281.41A753 753 0 0 1 255 294C250.74 292.55 247.75 290.43 244.25 287.62C239.23 283.67 234.11 279.91 228.88 276.25C221.9 271.37 215.02 266.36 208.18 261.3A1516 1516 0 0 0 189.24 247.5C185.99 245.17 182.76 242.84 179.61 240.38L176.69 238.13L174.26 236.2C172.08 234.82 172.08 234.82 169.66 234.98C165.86 236.44 162.99 238.74 159.81 241.25A2608 2608 0 0 1 155.51 244.55L153.26 246.28C149.6 249.07 145.86 251.75 142.13 254.44L139.86 256.07L135.28 259.36C131.52 262.07 127.76 264.78 124 267.5L119.53 270.73Q114.87 274.09 110.22 277.46C102.52 283.03 94.82 288.6 87 294C85.67 290.02 86.66 288.29 87.98 284.32L88.65 282.28C89.4 280.03 90.15 277.79 90.91 275.55Q91.69 273.18 92.47 270.81Q94.55 264.55 96.65 258.29C98.85 251.7 101.04 245.11 103.23 238.51L104.83 233.71C109.1 220.87 113.17 207.98 117 195L115.45 193.88L94.43 178.7L92.21 177.1L87.75 173.88Q82.15 169.83 76.54 165.79A2370 2370 0 0 1 50.59 146.84C45.64 143.18 40.65 139.63 35.52 136.23L34 135L34 133L138 133L141 122A420 420 0 0 1 143.37 114.58L144.03 112.58Q145.09 109.38 146.15 106.18L147.65 101.63Q149.61 95.68 151.58 89.73Q154.71 80.24 157.84 70.74Q158.92 67.47 160 64.2L161.37 60.07L162.03 58.06A775 775 0 0 0 167.41 40.94C168.89 36.11 168.89 36.11 170 35"/>
+<radialGradient id="juice" gradientUnits="userSpaceOnUse" cx="140" cy="120" r="190"><stop offset="0" stop-color="#ff7a7e"/><stop offset=".45" stop-color="#E8202A"/><stop offset="1" stop-color="#7a0a12"/></radialGradient>
+<linearGradient id="reflect" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8202a" stop-opacity="0"/><stop offset="1" stop-color="#e8202a" stop-opacity=".45"/></linearGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+<div class="grid" id="grid"></div>
+<template id="hero">
+<div class="frame">
+ <div class="nav"><div class="logo"><svg viewBox="0 0 520 420"><use href="#mark" fill="#e8202a"/></svg><span>STELLAR<br>TEAM</span></div>
+  <div class="links"><span>Services</span><span>Models</span><span>Resources</span><span>About</span></div><span class="pill">Contact</span><span class="chip">🇬🇧 EN ⌄</span><span class="chip">Light</span></div>
+ <div class="starbox"><svg viewBox="0 0 960 540"><g transform="translate(440 48) scale(1.18)"><use href="#mark" fill="url(#reflect)" transform="translate(0 588) scale(1 -1)"/><g filter="url(#glow)" opacity=".55"><use href="#mark" fill="#e8202a"/></g><use href="#mark" fill="url(#juice)"/><use href="#mark" fill="none" stroke="#ffb3b6" stroke-width="1.4" opacity=".5"/></g></svg></div>
+ <div class="horizon"></div>
+ <div class="copy"><div class="pre"></div><h2 class="h">Understand Your<br>Platform. Then<br>Decide How to Run It.</h2></div>
+ <div class="below"><div class="mid"></div><p class="sub">Full source code ownership. Modular architecture. Operate independently or with expert support.</p><div class="btns"><span class="b1">Explore our services →</span><span class="b2">Book a consultation</span></div><div class="post"></div></div>
+ <div class="extra"></div>
+</div>
+</template>
+<script>
+const S = 'Launch your brand into orbit.';
+const star = '<svg viewBox="0 0 520 420"><use href="#mark" fill="#e8202a"/></svg>';
+const V = [
+ {t:'1 · Kicker above the headline', d:'A small red label with a short dash, letter-spaced caps. The quietest way in; the headline keeps the stage.', pre:`<div class="kicker">${S}</div>`, fix:f=>{f.querySelector('.copy').style.top='126px'}},
+ {t:'2 · Second line under the headline', d:'The slogan in Figtree, medium weight, with “orbit” in the light red. The current sub-line shrinks to a small grey note.', mid:`<p class="slog-sub">Launch your brand into <em>orbit.</em></p>`, fix:f=>{f.querySelector('.sub').className='tiny'}},
+ {t:'3 · Faded watermark  <i>faded</i>', d:'Giant 900-weight letters at 4–5% white behind the headline and star, cut off by the horizon line, so it reads as sky texture.', extra:`<div class="wm">${S}</div>`},
+ {t:'4 · Red glow line  <i>blurred</i>', d:'The slogan sits above the headline with a blurred red copy behind it, the same halo the star has. White on top stays crisp.', pre:`<p class="glow">${S}<span aria-hidden="true">${S}</span></p>`, fix:f=>{f.querySelector('.copy').style.top='118px'}},
+ {t:'5 · Label on the horizon line  <i>faded</i>', d:'The slogan breaks the red horizon line like a caption on a map, in small spaced caps at 55% white with a red star in front.', extra:`<div class="online"><b>★</b>${S}</div>`},
+ {t:'6 · Badge at the star’s base', d:'A frosted pill with a thin red ring, placed where the star meets its reflection. Feels like a mission patch.', extra:`<div class="badge">${star}${S}</div>`},
+ {t:'7 · Quiet line under the buttons  <i>faded</i>', d:'A small star glyph and the slogan at 45% opacity, the last thing read before scrolling. Nothing else moves.', post:`<div class="foot">${star}${S}</div>`},
+ {t:'8 · Outlined ghost text  <i>faded</i>', d:'The slogan as outlined red letters, 150px, running off to the right under the buttons and fading out. Light-mode shown to prove it also works there.', extra:`<div class="outline">${S}</div>`, light:true},
+];
+const g = document.getElementById('grid'), tpl = document.getElementById('hero');
+for (const v of V) {
+  const fig = document.createElement('figure'); const f = tpl.content.firstElementChild.cloneNode(true);
+  if (v.light) { f.classList.add('light'); f.querySelector('.chip:last-child').textContent = 'Dark'; }
+  f.querySelector('.pre').innerHTML = v.pre || ''; f.querySelector('.mid').innerHTML = v.mid || ''; f.querySelector('.post').innerHTML = v.post || ''; f.querySelector('.extra').innerHTML = v.extra || '';
+  if (!v.mid) f.querySelector('.mid').remove(); if (!v.post) f.querySelector('.post').remove();
+  if (v.fix) v.fix(f);
+  fig.appendChild(f); const c = document.createElement('figcaption'); c.innerHTML = `<b>${v.t}</b>${v.d}`; fig.appendChild(c); g.appendChild(fig);
+}
+</script>
+</body></html>

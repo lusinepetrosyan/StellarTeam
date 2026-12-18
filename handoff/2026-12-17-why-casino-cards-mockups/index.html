@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Why This Structure Matters – 10 casino playing-card mockups</title>
+<style>
+@font-face{font-family:Figtree;src:url(../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900}
+@font-face{font-family:Inter;src:url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#1a1c22;color:#f3f4f6;font:15px/1.5 Inter,system-ui,sans-serif;padding:40px 32px 80px}
+h1{font:800 34px/1.1 Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:#aab0bb;margin:0 0 36px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(600px,1fr));gap:44px 32px;max-width:1340px}
+figure{margin:0}
+figcaption{margin:12px 2px 0;font-size:14px;color:#c9ccd3;max-width:620px}
+figcaption b{color:#fff;font:700 16px Figtree,sans-serif;display:block;margin-bottom:2px}
+figcaption i{color:#ff6b70;font-style:normal}
+.frame{width:1180px;height:700px;position:relative;overflow:hidden;border-radius:14px;background:#0f1114;zoom:.53;box-shadow:0 20px 60px rgba(0,0,0,.5);color:#f3f4f6}
+.head{text-align:center;padding-top:40px;position:relative;z-index:2}
+.k{font:800 52px/1 Figtree,sans-serif;color:#e8202a;margin:0 0 14px}
+.t{font:700 26px/1.15 Figtree,sans-serif;margin:0 auto;max-width:30ch;letter-spacing:-.01em}
+.hand{position:absolute;left:50%;bottom:40px;width:0;height:0}
+.card{position:absolute;bottom:0;left:-150px;width:300px;height:432px;border-radius:18px;transform-origin:50% 100%;transform:translateX(var(--tx)) rotate(var(--rot));box-shadow:0 26px 64px rgba(0,0,0,.35);padding:0;overflow:hidden;font-family:Inter,sans-serif;background:#fff;color:#141a16}
+.red{--suit:#e8202a}.blk{--suit:#141a16}
+.card h3{margin:0;font:800 38px/.98 Figtree,sans-serif;letter-spacing:-.03em}
+.card p{margin:0;font-size:16px;line-height:1.45;color:#5b6168}
+.body{position:absolute;left:34px;right:34px;top:50%;transform:translateY(-50%);display:grid;gap:12px;text-align:center;z-index:1}
+.ix{position:absolute;display:grid;justify-items:center;gap:2px;color:var(--suit);font:800 34px/1 Figtree,sans-serif;z-index:1}
+.ix svg{width:22px;height:22px;fill:currentColor}
+.ix.tl{top:14px;left:14px}.ix.br{right:14px;bottom:14px;transform:rotate(180deg)}
+.wm{position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-50%);fill:var(--suit);opacity:.07}
+.light .wm{opacity:.08}
+/* v2 all hearts */
+.v2 .card{--suit:#e8202a}
+.v2 .wm{opacity:.09}
+/* v3 jumbo index */
+.v3 .ix{font-size:96px;gap:0}.v3 .ix svg{width:44px;height:44px}
+.v3 .ix.br{display:none}
+.v3 .body{top:auto;bottom:30px;transform:none;text-align:left;left:28px;right:28px}
+.v3 .wm{display:none}
+.v3 .sw{position:absolute;right:22px;top:22px;width:40px;height:40px;fill:var(--suit)}
+/* v4 black & gold */
+.v4 .card{background:#0b0c11;color:#fff;border:1px solid #3a3426;box-shadow:0 0 0 1px #0b0c11,0 26px 64px rgba(0,0,0,.5)}
+.v4 .card::before{content:"";position:absolute;inset:9px;border:1px solid #c9a44c;border-radius:12px;pointer-events:none}
+.v4 .card{--suit:#d4af37}
+.v4 .card p{color:#a3a9b3}
+.v4 .wm{opacity:.16}
+/* v5 red backs */
+.v5 .back{position:absolute;inset:0;background:#fff}
+.v5 .back::before{content:"";position:absolute;inset:12px;border-radius:10px;background:#d41a23;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 1.5px,transparent 1.5px 10px),repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 1.5px,transparent 1.5px 10px);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #d41a23}
+.v5 .back::after{content:"";position:absolute;left:50%;top:50%;width:140px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:#d41a23;box-shadow:0 0 0 3px #fff,0 0 0 6px #d41a23}
+.v5 .back svg{position:absolute;left:50%;top:50%;width:96px;height:74px;transform:translate(-50%,-50%);fill:#fff;z-index:1}
+/* v6 ace */
+.v6 .big{position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-56%);fill:var(--suit)}
+.v6 .big2{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-56%);fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.v6 .body{top:auto;bottom:34px;transform:none;gap:6px}
+.v6 .body h3{font-size:28px}.v6 .body p{font-size:14px}
+.v6 .wm{display:none}
+/* v7 court */
+.v7 .fr{position:absolute;inset:44px 30px;border:1.5px solid var(--suit);border-radius:6px;overflow:hidden}
+.v7 .fr::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--suit);opacity:.5}
+.v7 .fr .ic{position:absolute;left:50%;top:25%;width:84px;height:84px;transform:translate(-50%,-50%);fill:none;stroke:var(--suit);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.v7 .fr .ic.m{top:75%;transform:translate(-50%,-50%) rotate(180deg);opacity:.35}
+.v7 .body{top:50%;left:46px;right:46px;background:#fff;padding:10px 0;gap:6px}
+.v7 .body h3{font-size:26px}.v7 .body p{font-size:13px}
+.v7 .wm{display:none}
+/* v8 felt table */
+.v8.frame{background:radial-gradient(80% 70% at 50% 60%,#0f5a3c,#083a27 70%,#062a1d)}
+.v8 .chips{position:absolute;left:84px;bottom:70px;display:grid;gap:0}
+.v8 .chip{width:74px;height:74px;border-radius:50%;background:#d41a23;margin-top:-62px;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px #d41a23,0 3px 0 #7a0a12,0 8px 16px rgba(0,0,0,.4);position:relative}
+.v8 .chip::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#fff 0 15deg,transparent 15deg 60deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.v8 .chip.b{background:#141a16;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px #141a16,0 3px 0 #000,0 8px 16px rgba(0,0,0,.4)}
+.v8 .chip svg{position:absolute;left:50%;top:50%;width:28px;height:22px;transform:translate(-50%,-50%);fill:#fff}
+/* v9 neon */
+.v9 .card{background:#0b0c11;color:#fff;border:1px solid #2a1013;--suit:#ff3b45}
+.v9 .ix{text-shadow:0 0 10px #e8202a,0 0 24px #e8202a}
+.v9 .ix svg{filter:drop-shadow(0 0 6px #e8202a) drop-shadow(0 0 16px #e8202a)}
+.v9 .wm{opacity:.9;fill:none;stroke:#ff3b45;stroke-width:1.2;filter:drop-shadow(0 0 8px #e8202a) drop-shadow(0 0 22px #e8202a);width:200px;height:200px}
+.v9 .card p{color:#a3a9b3}
+.v9 .body{background:rgba(11,12,17,.75);border-radius:10px;padding:10px 6px}
+/* v10 vintage */
+.v10 .card{background:#f6f1e4;border-radius:12px}
+.v10 .card::before{content:"";position:absolute;inset:8px;border:1px solid #141a16;border-radius:8px;pointer-events:none}
+.v10 .card::after{content:"";position:absolute;inset:13px;border:1px solid var(--suit);border-radius:6px;pointer-events:none;opacity:.6}
+.v10 .ix{font-weight:700}
+.v10 .card h3{font-weight:700;letter-spacing:0}
+.v10 .orn{position:absolute;left:50%;top:50%;width:110px;height:1px;background:var(--suit);transform:translate(-50%,42px)}
+.v10 .wm{opacity:.1}
+</style></head><body>
+<h1>“Why This Structure Matters” as casino playing cards</h1>
+<p class="lead">Ten decks for the four cards. The hand (fan, tilt, dealing animation) stays as it is today; only the cards change. Titles and texts are the current copy. Every deck shows suits and rank indices (A K Q J), which are new characters on the page; two also use gold, which is not in the site palette.</p>
+<svg width="0" height="0" style="position:absolute"><defs>
+<path id="mark" d="M170 35C172.41 37.41 172.87 39.19 173.9 42.43L175.02 45.88L176.22 49.67Q176.85 51.64 177.48 53.61A4305 4305 0 0 1 180.83 64.07Q182.46 69.2 184.11 74.33A8250 8250 0 0 1 188.02 86.57A3257 3257 0 0 0 194.89 107.86L196.29 112.18Q197.31 115.29 198.33 118.4A1917 1917 0 0 1 200.18 124.08L201.25 127.33C202 130 202 130 202 133L476 112L188 154C185.33 147.51 182.93 141 180.8 134.31A4297 4297 0 0 1 177.31 123.44Q175.98 119.27 174.64 115.11Q173.81 112.54 172.99 109.96C172.03 106.18 172.03 106.18 170 103L169.4 104.85A36407 36407 0 0 1 163.22 123.83L160.91 130.92Q159.26 136 157.6 141.09L156.55 144.3L155.58 147.28L154.73 149.9C154 152 154 152 153 154L149.03 153.98Q141.68 153.96 134.32 153.95A3628 3628 0 0 1 127.98 153.93Q123.4 153.91 118.82 153.9L115.99 153.89C109.94 153.89 104.01 154.28 98 155L108.31 162.45Q114.61 167 120.92 171.55L123.31 173.27L127.81 176.51A800 800 0 0 1 142 187C139.55 196.75 136.39 206.26 133.27 215.81Q131.91 219.97 130.56 224.14L128.84 229.44L128.02 231.96C126.12 237.77 126.12 237.77 125 240A1446 1446 0 0 0 156.66 217.23L158.85 215.62A105 105 0 0 0 163.16 212.18C165.06 210.62 166.86 209.2 169 208C173.82 208.48 177.87 212.95 181.5 216Q183.65 217.78 185.81 219.56L187.96 221.33C190.8 223.66 193.7 225.9 196.63 228.13C201.59 231.91 206.51 235.75 211.41 239.61A1897 1897 0 0 0 223.84 249.3Q227.31 252 230.77 254.71A300 300 0 0 0 238.45 260.54C244.91 265.42 247.86 269.22 250 277Q250.66 279.21 251.34 281.41A753 753 0 0 1 255 294C250.74 292.55 247.75 290.43 244.25 287.62C239.23 283.67 234.11 279.91 228.88 276.25C221.9 271.37 215.02 266.36 208.18 261.3A1516 1516 0 0 0 189.24 247.5C185.99 245.17 182.76 242.84 179.61 240.38L176.69 238.13L174.26 236.2C172.08 234.82 172.08 234.82 169.66 234.98C165.86 236.44 162.99 238.74 159.81 241.25A2608 2608 0 0 1 155.51 244.55L153.26 246.28C149.6 249.07 145.86 251.75 142.13 254.44L139.86 256.07L135.28 259.36C131.52 262.07 127.76 264.78 124 267.5L119.53 270.73Q114.87 274.09 110.22 277.46C102.52 283.03 94.82 288.6 87 294C85.67 290.02 86.66 288.29 87.98 284.32L88.65 282.28C89.4 280.03 90.15 277.79 90.91 275.55Q91.69 273.18 92.47 270.81Q94.55 264.55 96.65 258.29C98.85 251.7 101.04 245.11 103.23 238.51L104.83 233.71C109.1 220.87 113.17 207.98 117 195L115.45 193.88L94.43 178.7L92.21 177.1L87.75 173.88Q82.15 169.83 76.54 165.79A2370 2370 0 0 1 50.59 146.84C45.64 143.18 40.65 139.63 35.52 136.23L34 135L34 133L138 133L141 122A420 420 0 0 1 143.37 114.58L144.03 112.58Q145.09 109.38 146.15 106.18L147.65 101.63Q149.61 95.68 151.58 89.73Q154.71 80.24 157.84 70.74Q158.92 67.47 160 64.2L161.37 60.07L162.03 58.06A775 775 0 0 0 167.41 40.94C168.89 36.11 168.89 36.11 170 35"/>
+<symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21.5S2.5 15.5 2.5 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9.5 2.3c0 6.7-9.5 12.7-9.5 12.7z"/></symbol>
+<symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 1.5 20.5 12 12 22.5 3.5 12z"/></symbol>
+<symbol id="s-spade" viewBox="0 0 24 24"><path d="M12 1.5C9.5 6 3 8.6 3 13.4a4.3 4.3 0 0 0 8 2.2c-.2 2.4-1.2 4.3-3.4 6.4h8.8c-2.2-2.1-3.2-4-3.4-6.4a4.3 4.3 0 0 0 8-2.2C21 8.6 14.5 6 12 1.5z"/></symbol>
+<symbol id="s-club" viewBox="0 0 24 24"><path d="M12 1.8a4.2 4.2 0 0 0-3.4 6.7 4.2 4.2 0 1 0 2.4 7.3c-.2 2.4-1.2 4.2-3.4 6.2h8.8c-2.2-2-3.2-3.8-3.4-6.2a4.2 4.2 0 1 0 2.4-7.3A4.2 4.2 0 0 0 12 1.8z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v3"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v5M14 2v5M10 17v5M14 17v5M2 10h5M2 14h5M17 10h5M17 14h5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 18l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></symbol>
+</defs></svg>
+<div class="grid" id="grid"></div>
+<script>
+const CARDS = [
+ {t:'Full Control', p:'You define how the system works.', i:'i-key', tx:-290, rot:-12, r:'A', s:'s-spade', c:'blk'},
+ {t:'No Dependency', p:'You are not locked into a provider.', i:'i-plug', tx:-97, rot:-4, r:'K', s:'s-heart', c:'red'},
+ {t:'Modular Growth', p:'Components evolve independently.', i:'i-chip', tx:97, rot:4, r:'Q', s:'s-club', c:'blk'},
+ {t:'Performance', p:'Handles real-time load and traffic spikes.', i:'i-chart', tx:290, rot:12, r:'J', s:'s-diamond', c:'red'},
+];
+const sv = (id, cls='') => `<svg class="${cls}" viewBox="0 0 24 24"><use href="#${id}"/></svg>`;
+const ix = (c, suit) => `<span class="ix tl">${c.r}${sv(suit||c.s)}</span><span class="ix br">${c.r}${sv(suit||c.s)}</span>`;
+const body = c => `<div class="body"><h3>${c.t}</h3><p>${c.p}</p></div>`;
+const V = [
+ {n:1, t:'1 · Classic poker deck', d:'White cards, A♠ K♥ Q♦ J♣ in the corners (black and red suits alternate), a faint suit watermark behind the centred title and text. The standard casino deck.', body:c=>`${ix(c)}${sv(c.s,'wm')}${body(c)}`},
+ {n:2, t:'2 · Royal hearts', d:'All four cards are hearts in the brand red: A K Q J of one suit, like the top of a royal flush. The most “Stellar” colouring.', body:c=>`${ix(c,'s-heart')}${sv('s-heart','wm')}${body(c)}`, cls:'red'},
+ {n:3, t:'3 · Jumbo index', d:'Casino jumbo-index cards: a very large rank letter with its suit in the top-left, a small suit top-right, title and text low. Reads from across the table.', body:c=>`${ix(c)}${sv(c.s,'sw')}${body(c)}`},
+ {n:4, t:'4 · Black and gold  <i>gold</i>', d:'Black cards with a gold inner frame, gold suits and indices, white titles. VIP-room deck. Gold is not in the site palette.', body:c=>`${ix(c)}${sv(c.s,'wm')}${body(c)}`},
+ {n:5, t:'5 · Dealt face down', d:'The classic casino red back: white border, red lattice, central oval with the star. Three cards are face down and the last is turned; in the section each card would flip as it is dealt or on hover.', body:(c,k)=>k<3?`<div class="back"><svg viewBox="20 0 440 330"><use href="#mark"/></svg></div>`:`${ix(c)}${sv(c.s,'wm')}${body(c)}`},
+ {n:6, t:'6 · Ace of each suit', d:'A big solid suit in the middle with the card’s icon drawn inside it in white, “A” indices, title and text at the bottom. Four aces.', body:c=>`${ix({...c,r:'A'})}${sv(c.s,'big')}${sv(c.i,'big2')}<div class="body"><h3>${c.t}</h3><p>${c.p}</p></div>`},
+ {n:7, t:'7 · Court cards', d:'The framed two-headed face of a king or queen, with the icon as the portrait mirrored top and bottom. The title and text sit in the middle band.', body:c=>`${ix(c)}<div class="fr">${sv(c.i,'ic')}${sv(c.i,'ic m')}</div>${body(c)}`},
+ {n:8, t:'8 · On the felt  <i>green</i>', d:'The classic deck from mockup 1 on a green felt table, a stack of red and black chips beside the hand. The section background becomes felt green, a colour the site does not use yet.', body:c=>`${ix(c)}${sv(c.s,'wm')}${body(c)}`, extra:`<div class="chips"><div class="chip"><svg viewBox="20 0 440 330"><use href="#mark"/></svg></div><div class="chip b"><svg viewBox="20 0 440 330"><use href="#mark"/></svg></div><div class="chip"><svg viewBox="20 0 440 330"><use href="#mark"/></svg></div><div class="chip b"><svg viewBox="20 0 440 330"><use href="#mark"/></svg></div></div>`},
+ {n:9, t:'9 · Neon night', d:'Black cards with the suit as a glowing red neon outline and glowing indices, like a casino sign. Title white, text grey.', body:c=>`${ix(c)}${sv(c.s,'wm')}${body(c)}`},
+ {n:10, t:'10 · Vintage casino', d:'Cream stock, a double hairline border (black outside, suit colour inside), lighter title weight and a short rule under the text. An old-casino deck.', body:c=>`${ix(c)}${sv(c.s,'wm')}${body(c)}<div class="orn"></div>`},
+];
+const g = document.getElementById('grid');
+for (const v of V) {
+  const fig = document.createElement('figure');
+  const f = document.createElement('div'); f.className = 'frame v' + v.n;
+  f.innerHTML = `<div class="head"><p class="k">Why This Structure Matters</p><p class="t">A platform is not defined by its features, but by how well it can be understood, controlled, and adapted.</p></div>${v.extra||''}<div class="hand">${CARDS.map((c,k)=>`<div class="card ${v.cls||c.c}" style="--tx:${c.tx}px;--rot:${c.rot}deg">${v.body(c,k)}</div>`).join('')}</div>`;
+  fig.appendChild(f); const cap = document.createElement('figcaption'); cap.innerHTML = `<b>${v.t}</b>${v.d}`; fig.appendChild(cap); g.appendChild(fig);
+}
+</script>
+</body></html>

@@ -112,7 +112,7 @@
 
 <section
 	id="contact"
-	class="@container relative grid grid-cols-2 items-start gap-[calc(var(--u)*6)] overflow-hidden bg-surface pt-[calc(env(safe-area-inset-top)+var(--u)*9)] pr-[max(calc(var(--u)*5),env(safe-area-inset-right))] pb-[calc(var(--u)*7)] pl-[max(calc(var(--u)*5),env(safe-area-inset-left))] text-ink [--u:min(1cqw,16px)] max-[720px]:grid-cols-1 max-[720px]:gap-[10cqw] max-[720px]:pt-[calc(env(safe-area-inset-top)+24cqw)] max-[720px]:pr-[5cqw] max-[720px]:pb-[14cqw] max-[720px]:pl-[5cqw]"
+	class="@container relative grid grid-cols-2 items-start gap-[calc(var(--u)*6)] overflow-hidden bg-surface pt-[calc(env(safe-area-inset-top)+var(--u)*9)] pr-[max(calc(var(--u)*5),env(safe-area-inset-right),var(--hg))] pb-[calc(var(--u)*7)] pl-[max(calc(var(--u)*5),env(safe-area-inset-left),var(--hg))] text-ink [--u:min(1cqw,16px)] max-[720px]:grid-cols-1 max-[720px]:gap-[10cqw] max-[720px]:pt-[calc(env(safe-area-inset-top)+24cqw)] max-[720px]:pr-[5cqw] max-[720px]:pb-[14cqw] max-[720px]:pl-[5cqw]"
 >
 	<!-- big faint star in the corner -->
 	<svg viewBox="34 35 442 259" class="pointer-events-none absolute -bottom-[6cqw] -left-[8cqw] h-auto w-[60cqw] fill-brand opacity-[0.07] max-[720px]:-bottom-[10cqw] max-[720px]:-left-[30cqw] max-[720px]:w-[120cqw]" aria-hidden="true">

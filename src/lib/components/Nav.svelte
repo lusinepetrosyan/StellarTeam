@@ -103,18 +103,18 @@
 	onfocusin={() => (focused = true)}
 	onfocusout={() => (focused = false)}
 	data-scrolled={scrolled || solid}
-	class="fixed inset-x-0 top-0 z-10 flex transition-transform duration-300 ease-out motion-reduce:transition-none {hidden && !focused ? '-translate-y-full' : 'translate-y-0'} items-center justify-between gap-4 border-b border-line transition-[transform,border-color,background-color] max-[720px]:border-transparent max-[720px]:data-[scrolled=true]:border-line bg-nav max-[720px]:bg-transparent max-[720px]:data-[scrolled=true]:bg-nav py-3 pr-[max(1.5rem,env(safe-area-inset-right))] pl-[max(1.5rem,env(safe-area-inset-left))] max-[400px]:pr-4 max-[400px]:pl-4 font-head text-sm font-semibold text-fg backdrop-blur-md max-[720px]:backdrop-blur-none max-[720px]:data-[scrolled=true]:backdrop-blur-md"
+	class="fixed inset-x-0 top-0 z-10 flex transition-transform duration-300 ease-out motion-reduce:transition-none {hidden && !focused ? '-translate-y-full' : 'translate-y-0'} items-center justify-between gap-4 border-b border-line transition-[transform,border-color,background-color] max-[720px]:border-transparent max-[720px]:data-[scrolled=true]:border-line bg-nav max-[720px]:bg-transparent max-[720px]:data-[scrolled=true]:bg-nav py-3 pr-[max(1.5rem,env(safe-area-inset-right),var(--hg))] pl-[max(1.5rem,env(safe-area-inset-left),var(--hg))] max-[400px]:pr-4 max-[400px]:pl-4 font-head text-sm font-semibold text-fg min-[1280px]:py-4 min-[1280px]:text-[17px] backdrop-blur-md max-[720px]:backdrop-blur-none max-[720px]:data-[scrolled=true]:backdrop-blur-md"
 >
 	<!-- Logo and name as one lockup on every screen size: the star, then STELLAR (normal text colour) over TEAM (the star's red) in spaced capitals -->
 	<a href={i18n.home} class="flex min-h-11 items-center whitespace-nowrap text-fg origin-left active:scale-95 transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none" aria-label={t.home}>
-		<svg viewBox="20 0 440 330" width="50" height="37" class="block h-[37px] w-[50px] flex-none" aria-hidden="true"><use href="#stellar-disc" /></svg>
-		<span class="relative z-[1] -ml-[8px] grid font-head text-[14.5px] leading-[1.15] font-extrabold tracking-[0.12em] uppercase min-[721px]:text-[16px] max-[384px]:sr-only">
+		<svg viewBox="20 0 440 330" width="50" height="37" class="block h-[37px] w-[50px] flex-none min-[1280px]:h-[44px] min-[1280px]:w-[60px]" aria-hidden="true"><use href="#stellar-disc" /></svg>
+		<span class="relative z-[1] -ml-[8px] grid font-head text-[14.5px] leading-[1.15] font-extrabold tracking-[0.12em] uppercase min-[721px]:text-[16px] min-[1280px]:text-[18px] max-[384px]:sr-only">
 			<span>Stellar</span>
 			<span class="text-brand">Team</span>
 		</span>
 	</a>
 
-	<div class="flex items-center gap-6 max-[720px]:gap-2 max-[400px]:gap-1.5">
+	<div class="flex items-center gap-6 max-[720px]:gap-2 max-[400px]:gap-1.5 min-[1280px]:gap-8">
 		{#each links as link (link.href)}
 			<a
 				href={link.href}
@@ -124,7 +124,7 @@
 			</a>
 		{/each}
 
-		<a href={i18n.contact} aria-current={page.route.id?.endsWith('/contact') ? 'page' : undefined} class="flex min-h-10 items-center rounded-full bg-brand-field px-4 text-white hover:brightness-110 hover:shadow-[0_6px_18px_rgb(232_32_42/.35)] active:scale-90 active:brightness-90 transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none max-[400px]:px-3">{t.contact}</a>
+		<a href={i18n.contact} aria-current={page.route.id?.endsWith('/contact') ? 'page' : undefined} class="flex min-h-10 items-center rounded-full bg-brand-field px-4 text-white min-[1280px]:min-h-11 min-[1280px]:px-6 hover:brightness-110 hover:shadow-[0_6px_18px_rgb(232_32_42/.35)] active:scale-90 active:brightness-90 transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none max-[400px]:px-3">{t.contact}</a>
 
 		<!-- Language switch (opens on click only). The current language stays where it is, as a flag and a 2-letter code. On click a white card grows around it
 		     and downward, with the other language under it, and the arrow turns up. The items are real links to real pages. -->
@@ -138,7 +138,7 @@
 					? 'visible opacity-100'
 					: 'invisible opacity-0'}"
 			>
-				<div class="h-12" aria-hidden="true"></div>
+				<div class="h-12 min-[1280px]:h-[52px]" aria-hidden="true"></div>
 				<div class="grid transition-[grid-template-rows] duration-[400ms] ease-out motion-reduce:transition-none {langOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}">
 					<div class="overflow-hidden">
 						{#each LANGS.filter((l) => l.code !== current.code) as l (l.code)}
@@ -148,7 +148,7 @@
 								hreflang={l.code}
 								aria-label={l.name}
 								onclick={() => (langOpen = false)}
-								class="flex h-11 items-center gap-1.5 pl-[19px] font-head text-[13px] font-bold tracking-[0.04em] text-ink no-underline transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:bg-card active:bg-card motion-reduce:transition-none"
+								class="flex h-11 items-center gap-1.5 pl-[19px] font-head text-[13px] font-bold tracking-[0.04em] text-ink min-[1280px]:h-12 min-[1280px]:gap-2 min-[1280px]:pl-[21px] min-[1280px]:text-[15px] no-underline transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:bg-card active:bg-card motion-reduce:transition-none"
 							>
 								<Flag code={l.code} />
 								<span>{l.short}</span>
@@ -166,12 +166,12 @@
 				aria-expanded={langOpen}
 				aria-label="{t.langLabel}: {current.name}"
 				onclick={() => (langOpen = !langOpen)}
-				class="relative z-[1] inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border bg-transparent pr-2 pl-2.5 font-[inherit] text-fg active:scale-90 transition duration-[400ms] ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none {langOpen
+				class="relative z-[1] inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border bg-transparent pr-2 pl-2.5 min-[1280px]:min-h-11 min-[1280px]:gap-2 min-[1280px]:pr-2.5 min-[1280px]:pl-3 font-[inherit] text-fg active:scale-90 transition duration-[400ms] ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none {langOpen
 					? 'border-transparent'
 					: 'border-line hover:bg-card active:bg-card'}"
 			>
 				<Flag code={current.code} />
-				<span class="font-head text-[13px] font-bold tracking-[0.04em]">{current.short}</span>
+				<span class="font-head text-[13px] font-bold tracking-[0.04em] min-[1280px]:text-[15px]">{current.short}</span>
 				<svg class="size-3.5 fill-none stroke-current stroke-2 transition-transform duration-[400ms] ease-out motion-reduce:transition-none {langOpen ? 'rotate-180' : ''}" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
 			</button>
 		</div>
@@ -180,7 +180,7 @@
 			type="button"
 			onclick={toggleTheme}
 			aria-label={t.themeLabel}
-			class="min-h-10 cursor-pointer rounded-full border border-line bg-transparent px-3.5 font-[inherit] text-fg hover:bg-card active:scale-90 active:bg-card transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none max-[720px]:grid max-[720px]:size-10 max-[720px]:place-items-center max-[720px]:p-0"
+			class="min-h-10 cursor-pointer rounded-full border border-line bg-transparent px-3.5 font-[inherit] text-fg min-[1280px]:min-h-11 min-[1280px]:px-5 hover:bg-card active:scale-90 active:bg-card transition duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-reduce:transition-none max-[720px]:grid max-[720px]:size-10 max-[720px]:place-items-center max-[720px]:p-0"
 		>
 			<!-- Desktop: the words Dark / Light. Phones: a moon / sun, to save room in the bar. -->
 			<span class="max-[720px]:hidden dark:hidden">{t.dark}</span>

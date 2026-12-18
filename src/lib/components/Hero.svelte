@@ -139,7 +139,7 @@
 -->
 <section
 	id="hero"
-	class="@container relative h-svh min-h-[320px] overflow-hidden stack:flex stack:h-auto stack:min-h-svh stack:flex-col bg-[radial-gradient(70%_60%_at_62%_62%,var(--color-hero-2)_0%,var(--color-hero)_65%)] text-fg [--ah:min(100%,56.25cqw)] [--u:min(1cqw,1.778svh)] [--s:min(1cqw,0.45svh)] [--k:calc(var(--s)*0.195)] [--px:calc(min(1cqw,16px)*5)] [--ox:calc((100cqw_-_var(--s)*100)/2)] [--ex:max(0px,calc(100svh_-_var(--s)*200))] [--hzs:max(calc(var(--s)*69_+_var(--ex)*0.25),calc(var(--k)*272.25_+_78px))] [--cps:calc(var(--hzs)_+_var(--s)*6_+_var(--ex)*0.15)]"
+	class="@container relative h-[min(100svh,calc(min(56.25svw,720px)+8rem))] min-h-[320px] overflow-hidden px-[max(0px,var(--hg))] stack:flex stack:h-auto stack:min-h-svh stack:flex-col bg-[radial-gradient(70%_60%_at_62%_62%,var(--color-hero-2)_0%,var(--color-hero)_65%)] text-fg [--ah:min(100%,56.25cqw)] [--u:min(1cqw,1.778svh,16px)] [--s:min(1cqw,0.45svh)] [--k:calc(var(--s)*0.195)] [--px:calc(min(1cqw,16px)*5)] [--ox:calc((100cqw_-_var(--s)*100)/2)] [--ex:max(0px,calc(100svh_-_var(--s)*200))] [--hzs:max(calc(var(--s)*69_+_var(--ex)*0.25),calc(var(--k)*272.25_+_78px))] [--cps:calc(var(--hzs)_+_var(--s)*6_+_var(--ex)*0.15)]"
 >
 	<!-- Red haze below the horizon, running the full width and down to the bottom of the hero -->
 	<div
@@ -154,7 +154,7 @@
 
 	<!-- The star: five pieces fly in and flash once, then the finished star stays (only the network inside keeps moving) -->
 	<div
-		class="absolute top-[calc((100%-var(--ah))/2)] right-0 aspect-video h-(--ah) stack:inset-0 stack:aspect-auto stack:h-auto"
+		class="absolute top-[calc((100%-var(--ah))/2)] right-[max(0px,var(--hg))] aspect-video h-(--ah) stack:inset-0 stack:aspect-auto stack:h-auto"
 	>
 		<div class="absolute inset-0">
 			<svg
@@ -210,7 +210,7 @@
 
 	<!-- Copy: the red horizon line runs between the headline (above it) and the text and buttons (below it), with a gap on both sides. On phones all of it sits below the line. -->
 	<div
-		class="absolute top-[calc((100%-var(--ah))/2+0.2278*var(--ah))] left-[max(4cqw,env(safe-area-inset-left))] z-[3] grid w-[calc(var(--u)*46)] gap-[calc(var(--u)*1.6)] short:w-[calc(var(--u)*80)] stack:relative stack:top-auto stack:left-auto stack:ml-(--px) stack:mt-(--cps) stack:w-[calc(100cqw_-_var(--px)*2)] stack:gap-[calc(var(--s)*3)]"
+		class="absolute top-[calc((100%-var(--ah))/2+0.2278*var(--ah))] left-[max(var(--hg),4cqw,env(safe-area-inset-left))] z-[3] grid w-[calc(var(--u)*46)] gap-[calc(var(--u)*1.6)] short:w-[calc(var(--u)*80)] stack:relative stack:top-auto stack:left-auto stack:ml-(--px) stack:mt-(--cps) stack:w-[calc(100cqw_-_var(--px)*2)] stack:gap-[calc(var(--s)*3)]"
 	>
 		<h1
 			class="m-0 short:max-w-[calc(var(--u)*46)] font-head text-[length:calc(var(--u)*4.8)] leading-[1.02] font-bold tracking-[-0.015em] [text-shadow:0_0_20px_var(--color-hero),0_0_6px_var(--color-hero)] text-balance stack:text-[length:min(max(calc(var(--s)*9.3),min(9cqw,2.4rem)),8.9cqw)]"
@@ -239,7 +239,7 @@
 
 	<!-- Service areas along the bottom. On phones they become a small labelled group of tags that fills the lower part of the screen. -->
 	<div
-		class="absolute inset-x-[4cqw] bottom-[calc(var(--u)*2.6)] z-[3] flex justify-between font-head text-[length:max(13px,calc(var(--u)*1.05))] font-semibold text-fg-muted short:hidden stack:@container stack:relative stack:inset-auto stack:ml-(--px) stack:mt-auto stack:w-[calc(100cqw_-_var(--px)*2)] stack:pt-[calc(var(--s)*4)] stack:pb-[calc(var(--s)*3)] stack:grid stack:grid-cols-3 stack:gap-[6px] stack:max-[340px]:grid-cols-2"
+		class="absolute inset-x-[max(var(--hg),4cqw)] bottom-[calc(var(--u)*2.6)] z-[3] flex justify-between font-head text-[length:max(13px,calc(var(--u)*1.05))] font-semibold text-fg-muted short:hidden stack:@container stack:relative stack:inset-auto stack:ml-(--px) stack:mt-auto stack:w-[calc(100cqw_-_var(--px)*2)] stack:pt-[calc(var(--s)*4)] stack:pb-[calc(var(--s)*3)] stack:grid stack:grid-cols-3 stack:gap-[6px] stack:max-[340px]:grid-cols-2"
 	>
 		<p class="m-0 hidden w-full text-center text-[length:max(11px,min(3.4cqw,14px))] font-bold tracking-[0.12em] uppercase stack:col-span-3 stack:mb-1 stack:block">{t.areasTitle}</p>
 		{#each t.areas as area (area)}

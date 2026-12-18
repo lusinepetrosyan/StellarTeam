@@ -20,6 +20,8 @@
 /* ---- Which scheme is active ------------------------------------------------ */
 :root {
 	color-scheme: dark;
+	/* Side space that keeps the content of the nav, hero, contact and reach-out sections at most 1280px wide on big screens (the other sections already stop at 1180 to 1280px). Use it as the last value of a max() for padding or an offset (a percentage of the container's width). */
+	--hg: calc((100% - 1280px) / 2);
 }
 @media (prefers-color-scheme: light) {
 	:root:not([data-theme='dark']) {

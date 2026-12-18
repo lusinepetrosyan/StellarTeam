@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Service Groups – 10 more treatments for the "Includes" list</title>
+<style>
+@font-face{font-family:Figtree;src:url(../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900}
+@font-face{font-family:Inter;src:url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#1a1c22;color:#f3f4f6;font:15px/1.5 Inter,system-ui,sans-serif;padding:40px 32px 80px}
+h1{font:800 34px/1.1 Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:#aab0bb;margin:0 0 36px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));gap:40px 32px;max-width:1340px}
+figure{margin:0}
+figcaption{margin:12px 2px 0;font-size:14px;color:#c9ccd3;max-width:640px}
+figcaption b{color:#fff;font:700 16px Figtree,sans-serif;display:block;margin-bottom:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:linear-gradient(90deg,#0f1114 50%,#fffefc 50%);padding:14px;border-radius:30px}
+.card{border-radius:22px;padding:30px 30px 28px;display:grid;gap:14px;align-content:start;min-height:320px;--ink:#f3f4f6;--muted:#b4b9c4;--tile:#2d333d;--line:rgba(255,255,255,.14);--base:#2a303a;background:#22272f;color:var(--ink)}
+.card.lt{--ink:#141a16;--muted:#5b6168;--tile:#fff;--line:#e6e4df;--base:#fff;background:#f5f4f2;box-shadow:0 1px 2px rgb(0 0 0/.04),0 12px 32px rgb(0 0 0/.06)}
+h3{margin:0;font:800 26px/1.03 Figtree,sans-serif;letter-spacing:-.015em}
+.tx{margin:0;color:var(--muted);font-size:15px}
+.lab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.inc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;font-weight:500}
+.it{display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.btn{margin-top:4px;display:inline-flex;align-items:center;gap:8px;width:max-content;border-radius:999px;background:#d41a23;color:#fff;padding:12px 24px;font-weight:600;font-size:15px}
+/* 1 inline with red dots */
+.v1 .inc{gap:0 6px;font-size:16px}
+.v1 .it+.it::before{content:"";width:5px;height:5px;border-radius:50%;background:#e8202a;margin-right:6px}
+/* 2 two columns, red square bullets */
+.v2 .inc{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.v2 .it::before{content:"";width:9px;height:9px;background:#e8202a;border-radius:2px;flex:none}
+/* 3 red underline */
+.v3 .inc{gap:6px 18px;font-size:16px;font-weight:600}
+.v3 .it{padding-bottom:5px;border-bottom:2px solid #e8202a}
+/* 4 flow arrows */
+.v4 .inc{gap:4px 0;font-weight:600}
+.v4 .it{padding:7px 12px;background:var(--tile);border:1px solid var(--line);border-radius:8px}
+.v4 .it+.it::before{content:"→";color:#e8202a;margin:0 8px 0 0;font-weight:700;margin-left:-2px}
+.v4 .it+.it{margin-left:8px}
+/* 5 left red bar rows */
+.v5 .inc{display:grid;gap:8px}
+.v5 .it{padding:4px 0 4px 12px;border-left:3px solid #e8202a;font-weight:500;font-size:15px}
+/* 6 segmented bar */
+.v6 .inc{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--tile)}
+.v6 .it{padding:9px 14px;font-weight:600;font-size:14px}
+.v6 .it+.it{border-left:1px solid var(--line)}
+/* 7 keycaps */
+.v7 .it{padding:7px 13px;border-radius:9px;background:var(--tile);border:1px solid var(--line);box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);font-weight:600;font-size:14px}
+.lt.v7c .it,.v7 .lt .it{box-shadow:0 3px 0 #d9d6cf,inset 0 1px 0 #fff}
+/* 8 editorial numbered rows */
+.v8 .inc{display:grid;gap:0;width:100%}
+.v8 .it{display:grid;grid-template-columns:34px 1fr;gap:0;padding:9px 0;border-top:1px solid var(--line);font-weight:500;font-size:15px}
+.v8 .it:last-child{border-bottom:1px solid var(--line)}
+.v8 .it i{font:800 12px/1.5 Figtree,sans-serif;color:#e8202a;font-style:normal;letter-spacing:.06em}
+/* 9 corner-tag squares */
+.v9 .it{position:relative;padding:8px 14px 8px 16px;background:var(--tile);border:1px solid var(--line);border-radius:4px;overflow:hidden;font-weight:600;font-size:14px}
+.v9 .it::before{content:"";position:absolute;left:0;top:0;border-style:solid;border-width:12px 12px 0 0;border-color:#e8202a transparent transparent transparent}
+/* 10 ribbon tabs */
+.v10 .it{padding:8px 18px 8px 14px;background:#e8202a;color:#fff;font-weight:600;font-size:14px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)}
+.v10 .lt .it{background:#d41a23}
+.v10 .btn{background:transparent;border:1.5px solid currentColor;color:var(--ink)}
+</style></head><body>
+<h1>“Includes” in Service Groups – 10 more treatments</h1>
+<p class="lead">Ten new ways to show the list under each service group, on the Platform Core card in dark and light. Most of these drop the pill shape altogether. Title, text, label and button stay; words are the current copy.</p>
+<div class="grid" id="grid"></div>
+<script>
+const ITEMS=['Authentication','Configuration','Localisation','System logic'];
+const V=[
+ {t:'1 · Inline with red dots',d:'No boxes at all: the items run as one line of text separated by small red dots. The quietest option, reads like a sentence.'},
+ {t:'2 · Two columns, red square bullets',d:'A tidy two-column list with small red square bullets. Calm and structured, like a spec sheet.'},
+ {t:'3 · Red underline',d:'Each word underlined by a short red rule, no box. Light and typographic.'},
+ {t:'4 · Flow arrows',d:'Soft tiles joined by red arrows, so the list reads as a chain of modules in a system.'},
+ {t:'5 · Red bar rows',d:'Stacked rows, each with a thin red bar on the left. Vertical, editorial, matches the red bar language of headings.'},
+ {t:'6 · Segmented bar',d:'One connected bar divided by hairlines, like a segmented control. Compact and very “product UI”.'},
+ {t:'7 · Keycaps',d:'Tiles with a hard bottom shadow like keyboard keys. Tactile, slightly playful, no red.'},
+ {t:'8 · Numbered rows',d:'A numbered list with hairlines between rows, red numbers 01 to 04. Magazine-style, scales to six items.'},
+ {t:'9 · Corner-tag squares',d:'Square tags with a small red triangle folded into the top-left corner. Subtle red accent on a neutral tile.'},
+ {t:'10 · Ribbon tabs',d:'Red ribbons with a pointed right end, like labels. Strong; the Explore button turns into an outline to avoid red on red.'},
+];
+const item=(s,i,n)=> n===8?`<span class="it"><i>0${i+1}</i>${s}</span>`:`<span class="it">${s}</span>`;
+const card=(cls,n)=>`<div class="card ${cls}"><h3>Platform Core</h3><p class="tx">Authentication, configuration, localisation, and system logic.</p><span class="lab">Includes</span><div class="inc">${ITEMS.map((s,i)=>item(s,i,n)).join('')}</div><span class="btn">Explore model <span>→</span></span></div>`;
+const g=document.getElementById('grid');
+V.forEach((v,i)=>{const n=i+1;const f=document.createElement('figure');f.className='v'+n;f.innerHTML=`<div class="pair">${card('',n)}${card('lt',n)}</div><figcaption><b>${v.t}</b>${v.d}</figcaption>`;g.appendChild(f);});
+</script>
+</body></html>

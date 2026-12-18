@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Service Groups – "Includes" in the NuxGame and EveryMatrix styles</title>
+<style>
+@font-face{font-family:Figtree;src:url(../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900}
+@font-face{font-family:Inter;src:url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#1a1c22;color:#f3f4f6;font:15px/1.5 Inter,system-ui,sans-serif;padding:40px 32px 80px}
+h1{font:800 34px/1.1 Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:800 22px/1.1 Figtree,sans-serif;margin:40px 0 16px;color:#ff6b70}
+.lead{color:#aab0bb;margin:0 0 20px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));gap:40px 32px;max-width:1340px}
+figure{margin:0}
+figcaption{margin:12px 2px 0;font-size:14px;color:#c9ccd3;max-width:640px}
+figcaption b{color:#fff;font:700 16px Figtree,sans-serif;display:block;margin-bottom:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:linear-gradient(90deg,#0f1114 50%,#fffefc 50%);padding:14px;border-radius:30px}
+.card{border-radius:22px;padding:30px 30px 28px;display:grid;gap:14px;align-content:start;min-height:330px;--ink:#f3f4f6;--muted:#b4b9c4;--tile:#2d333d;--line:rgba(255,255,255,.14);--tint:#3a1316;--tintfg:#ff8a8e;background:#22272f;color:var(--ink)}
+.card.lt{--ink:#141a16;--muted:#5b6168;--tile:#fff;--line:#e6e4df;--tint:#ffe4e5;--tintfg:#c4141d;background:#f5f4f2;box-shadow:0 1px 2px rgb(0 0 0/.04),0 12px 32px rgb(0 0 0/.06)}
+h3{margin:0;font:800 26px/1.03 Figtree,sans-serif;letter-spacing:-.015em}
+.tx{margin:0;color:var(--muted);font-size:15px}
+.lab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.inc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.it{display:inline-flex;align-items:center;gap:8px;line-height:1.25}
+.btn{margin-top:4px;display:inline-flex;align-items:center;gap:8px;width:max-content;border-radius:999px;background:#d41a23;color:#fff;padding:12px 24px;font-weight:600;font-size:15px}
+svg.i{width:16px;height:16px;flex:none}
+/* N1 triangle bullets, two columns, hairline */
+.v1 .inc{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding-top:16px;border-top:1px solid var(--line);font-weight:700;font-size:14px}
+.v1 .it::before,.v2 .it::before,.v3 .it::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #e8202a;flex:none}
+/* N2 badge title + triangles */
+.v2 h3{display:inline-block;width:max-content;background:#d41a23;color:#fff;font-size:20px;padding:10px 18px;border-radius:10px}
+.v2 .inc{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-weight:700;font-size:14px}
+.v2 .lab{display:none}
+/* N3 triangles inline */
+.v3 .inc{gap:10px 22px;font-weight:700;font-size:14px}
+/* N4 triangle + hairline rows (one column) */
+.v4 .inc{display:grid;gap:0;font-weight:700;font-size:14px}
+.v4 .it{padding:10px 0;border-top:1px solid var(--line)}
+.v4 .it:last-child{border-bottom:1px solid var(--line)}
+.v4 .it::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #e8202a;flex:none}
+/* E5 icon tiles */
+.v5 .inc{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-weight:500;font-size:14px}
+.v5 .it{background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:10px 12px;gap:10px}
+.v5 .ib{width:32px;height:32px;border-radius:8px;background:var(--tint);display:grid;place-items:center;flex:none}
+.v5 .ib svg{width:16px;height:16px;stroke:var(--tintfg)}
+/* E6 tiny uppercase pills */
+.v6 .inc{gap:6px}
+.v6 .it{background:var(--tile);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* E7 eyebrow pill with icon */
+.v7 .inc{gap:8px}
+.v7 .it{background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;gap:6px}
+.v7 .it svg{width:14px;height:14px;stroke:#e8202a}
+/* E8 node tiles */
+.v8 .inc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px;font-weight:600;text-align:center}
+.v8 .it{display:grid;justify-items:center;gap:8px;background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+.v8 .ib{width:38px;height:38px;border-radius:10px;background:#d41a23;display:grid;place-items:center}
+.v8 .ib svg{width:18px;height:18px;stroke:#fff}
+/* E9 check list two columns */
+.v9 .inc{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-weight:500;font-size:15px}
+.v9 .it svg{width:18px;height:18px;stroke:#fff;background:#e8202a;border-radius:50%;padding:3px;box-sizing:border-box;flex:none}
+/* E10 tinted tiles */
+.v10 .inc{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-weight:600;font-size:14px}
+.v10 .it{background:var(--tint);color:var(--tintfg);border-radius:10px;padding:10px 12px;justify-content:space-between}
+.v10 .it svg{width:14px;height:14px;stroke:currentColor}
+</style></head><body>
+<h1>“Includes” in the NuxGame and EveryMatrix styles</h1>
+<p class="lead">Ten treatments for the list under each service group, taken from how nuxgame.com and everymatrix.com present feature lists, recoloured to Stellar red. Shown on the Platform Core card in dark and light. Words are the current copy.</p>
+<h2>From NuxGame</h2>
+<p class="lead">NuxGame’s product cards list features as bold text with small purple triangle bullets in two columns, under a hairline. Section titles sit in a filled purple badge.</p>
+<div class="grid" id="g1"></div>
+<h2>From EveryMatrix</h2>
+<p class="lead">EveryMatrix uses bordered white tiles with a tinted square icon box, tiny grey uppercase pills, and a grid of icon node tiles.</p>
+<div class="grid" id="g2"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="md" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke-width="1.8"/></symbol>
+<symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="st" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<script>
+const ITEMS=['Authentication','Configuration','Localisation','System logic'];
+const ic=id=>`<svg class="i"><use href="#${id}"/></svg>`;
+const N=[
+ {t:'1 · Triangle bullets, two columns',d:'NuxGame’s list as is: bold items in two columns with small red triangles, separated from the text above by a hairline.'},
+ {t:'2 · Badge title + triangles',d:'The group title moves into a filled red badge like NuxGame’s product names, and the items follow as a triangle list. Changes the whole card, not just the chips.'},
+ {t:'3 · Triangle bullets, inline',d:'The same triangles but the items run in one wrapped line. Lighter than two columns.'},
+ {t:'4 · Triangle rows',d:'One triangle item per row with hairlines between them. Calm, scales to six items.'},
+];
+const E=[
+ {t:'5 · Icon tiles',d:'EveryMatrix’s feature tiles: a white bordered tile per item with a red-tinted square holding a small icon. Two columns.',item:s=>`<span class="it"><span class="ib">${ic('ck')}</span>${s}</span>`},
+ {t:'6 · Tiny uppercase pills',d:'The little grey “PRESS RELEASE” style pills: small uppercase, letter-spaced, very quiet.'},
+ {t:'7 · Eyebrow pills with icon',d:'EveryMatrix’s “TIER-1 TURNKEY” eyebrow: a rounded pill with a small red icon in front of uppercase text.',item:s=>`<span class="it">${ic('st')}${s}</span>`},
+ {t:'8 · Node tiles',d:'Like EveryMatrix’s capability grid: a row of square tiles, each with a red icon block on top and the name beneath.',item:s=>`<span class="it"><span class="ib">${ic('md')}</span>${s}</span>`},
+ {t:'9 · Check list, two columns',d:'Red circle checks before each item in two columns, as on EveryMatrix product pages.',item:s=>`<span class="it">${ic('ck')}${s}</span>`},
+ {t:'10 · Tinted tiles',d:'Soft red-tinted tiles with red text and a small arrow at the right, like EveryMatrix’s green CTA card but quiet.',item:s=>`<span class="it">${s}${ic('ar')}</span>`},
+];
+const card=(cls,v)=>`<div class="card ${cls}"><h3>Platform Core</h3><p class="tx">Authentication, configuration, localisation, and system logic.</p><span class="lab">Includes</span><div class="inc">${ITEMS.map(s=>v.item?v.item(s):`<span class="it">${s}</span>`).join('')}</div><span class="btn">Explore model <span>→</span></span></div>`;
+function fill(id,list,off){const g=document.getElementById(id);list.forEach((v,i)=>{const n=i+1+off;const f=document.createElement('figure');f.className='v'+n;f.innerHTML=`<div class="pair">${card('',v)}${card('lt',v)}</div><figcaption><b>${v.t}</b>${v.d}</figcaption>`;g.appendChild(f);});}
+fill('g1',N,0);fill('g2',E,4);
+</script>
+</body></html>

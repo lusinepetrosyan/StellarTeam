@@ -58,11 +58,12 @@
 
 <style>
 /* ---------- Resources: game lobby tiles (five posts, dealt in on scroll) ---------- */
-	.rsx { container-type: inline-size; background: var(--color-surface); color: var(--color-ink); padding-bottom: 7cqw; }
-	.rsx .head { text-align: center; padding-block: 6cqw 4cqw; padding-left: max(5cqw, env(safe-area-inset-left, 0px)); padding-right: max(5cqw, env(safe-area-inset-right, 0px)); }
-	.rsx .head .k { text-decoration: none; color: var(--color-brand); display: inline-block; font: 800 max(40px, 5.4cqw)/1.05 var(--font-head); letter-spacing: -.025em; margin-bottom: 1.6cqw; transition: transform .3s; } .rsx .head .k:hover { transform: translateY(-2px); }
-	.rsx .head h2 { font-size: max(20px, 2.9cqw); font-weight: 600; line-height: 1.5; max-width: 60cqw; margin: 0 auto; color: var(--color-ink-muted); }
-	.rsx .rsxwrap { max-width: 1180px; margin: 0 auto; padding: 0 max(5cqw, env(safe-area-inset-right, 0px)) 0 max(5cqw, env(safe-area-inset-left, 0px)); box-sizing: content-box; }
+	/* --c is 1% of the width, but never more than 16px, so the heading stops growing on big screens (like --u elsewhere) */
+	.rsx { container-type: inline-size; --c: min(1cqw, 16px); background: var(--color-surface); color: var(--color-ink); padding-bottom: calc(var(--c) * 7); }
+	.rsx .head { text-align: center; padding-block: calc(var(--c) * 6) calc(var(--c) * 4); padding-left: max(calc(var(--c) * 5), env(safe-area-inset-left, 0px)); padding-right: max(calc(var(--c) * 5), env(safe-area-inset-right, 0px)); }
+	.rsx .head .k { text-decoration: none; color: var(--color-brand); display: inline-block; font: 800 max(40px, calc(var(--c) * 5.4))/1.05 var(--font-head); letter-spacing: -.025em; margin-bottom: calc(var(--c) * 1.6); transition: transform .3s; } .rsx .head .k:hover { transform: translateY(-2px); }
+	.rsx .head h2 { font-size: max(20px, calc(var(--c) * 2.9)); font-weight: 600; line-height: 1.5; max-width: calc(var(--c) * 60); margin: 0 auto; color: var(--color-ink-muted); }
+	.rsx .rsxwrap { max-width: 1180px; margin: 0 auto; padding: 0 max(calc(var(--c) * 5), env(safe-area-inset-right, 0px)) 0 max(calc(var(--c) * 5), env(safe-area-inset-left, 0px)); box-sizing: content-box; }
 	.rsx .rsxin { container-type: inline-size; }
 	.rsx a { color: inherit; text-decoration: none; }
 	.rsx h3 { margin: 0; }
@@ -79,11 +80,12 @@
 	@keyframes rsxshine { 0%, 72% { transform: translateX(-70%) } 100% { transform: translateX(70%) } }
 	.rsx .gt > * { position: relative; }
 	.rsx .gt .gem { position: absolute; left: 50%; top: 25%; width: 44%; translate: -50% -50%; color: #fff; filter: drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.35)); animation: rsxfloat 5s ease-in-out infinite; animation-delay: calc(var(--d) * 3); }
-	.rsx .gt:nth-child(2n) .gem { color: var(--color-brand); filter: drop-shadow(0 1cqw 1.6cqw rgba(232,32,42,.3)); }
-	.rsx .gt .gem svg { width: 100%; height: auto; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+	.rsx .gt:nth-child(2n) .gem { color: var(--color-brand); --gem-pip: #fff; filter: drop-shadow(0 1cqw 1.6cqw rgba(232,32,42,.3)); }
+	.rsx .gt .gem svg { width: 100%; height: auto; display: block; overflow: visible; shape-rendering: geometricPrecision; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 	.rsx .gt:hover .gem svg { transform: translateY(-8%) scale(1.08) rotate(-6deg); }
 	@keyframes rsxfloat { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6%) } }
-	.rsx .gt h3 { font: 700 1.4cqw/1.3 var(--font-head); letter-spacing: -.012em; color: #fff; }
+	/* every title gets a four-line box, so the titles all start on the same line whether they run to three lines or four */
+	.rsx .gt h3 { font: 700 1.4cqw/1.3 var(--font-head); letter-spacing: -.012em; color: #fff; min-height: 5.2em; }
 	.rsx .gt:nth-child(2n) h3 { color: #141a16; }
 	.rsx .more { white-space: nowrap; display: inline-flex; align-items: center; gap: .6cqw; font: 600 1.15cqw var(--font-body); background: #fff; color: var(--color-brand); border-radius: 999px; padding: .65cqw 1.2cqw; margin-top: .5cqw; justify-self: start; transition: transform .25s, box-shadow .25s; }
 	.rsx .gt:nth-child(2n) .more { background: var(--color-brand); color: #fff; }
@@ -102,7 +104,9 @@
 	  .rsx .gt { border-radius: 5.5cqw; padding: 40cqw 5cqw 5cqw; gap: 2.2cqw; aspect-ratio: auto; }
 	  .rsx .gt:first-child { grid-column: 1 / -1; padding-top: 44cqw; }
 	  .rsx .gt .gem { top: 20cqw; width: 24.5cqw; } .rsx .gt:first-child .gem { width: 28cqw; top: 22cqw; }
-	  .rsx .gt h3 { font-size: 4.7cqw; }
+	  /* phone: titles wrap to anywhere from two to six lines, so instead of a fixed box the title is pinned to the top of the text area and the button to the bottom */
+	  .rsx .gt { align-content: start; grid-template-rows: 1fr auto; }
+	  .rsx .gt h3 { font-size: 4.7cqw; min-height: 0; }
 	  .rsx .more { font-size: 3.8cqw; padding: 2.2cqw 4.4cqw; gap: 1.6cqw; } .rsx .more svg { width: 3.8cqw; height: 3.8cqw; }
 	  @keyframes rsxdeal { from { opacity: 0; transform: translateY(18cqw) rotate(-5deg) scale(.9) } 55% { opacity: 1 } to { opacity: 1; transform: none } }
 	}
