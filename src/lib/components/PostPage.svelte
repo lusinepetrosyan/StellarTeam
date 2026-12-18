@@ -138,7 +138,8 @@
 			</div>
 		</div>
 
-		<!-- Related Posts: roulette pockets (odd tiles red); the ball rolls in on hover -->
+		<!-- Related Posts: each card shows the post's card picture (static/images/cards/<slug>.png, with a -dark twin for dark mode,
+		     the same pictures as on the Resources page), then the title and an arrow -->
 		<section class="ponext list popocks">
 			<div class="pohrow">
 				<h2>Related Posts</h2>
@@ -147,9 +148,14 @@
 			<div class="popock">
 				{#each related as r (r.slug)}
 					<a class="popk" href={i18n.post(r.slug)}>
-						<i class="ball" aria-hidden="true"></i>
-						<h3>{r.title}</h3>
-						<svg aria-hidden="true"><use href="#i-arrow" /></svg>
+						<span class="pic">
+							<img class="polt" src="/images/cards/{r.slug}.png" alt="" width="960" height="720" loading="lazy" />
+							<img class="podk" src="/images/cards/{r.slug}-dark.png" alt="" width="960" height="720" loading="lazy" />
+						</span>
+						<div class="txt">
+							<h3>{r.title}</h3>
+							<svg aria-hidden="true"><use href="#i-arrow" /></svg>
+						</div>
 					</a>
 				{/each}
 			</div>
@@ -265,17 +271,27 @@
 	.po-10 .posec:nth-child(even) h2 { border-color: var(--ink); }
 	.po-10 .popocks .pohrow { margin-bottom: 24px; }
 	.po-10 .popock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-	.po-10 .popk { position: relative; display: grid; align-content: end; min-height: 280px; padding: 30px 24px 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--card-line); color: var(--ink); text-decoration: none; font: 800 clamp(18px, 1.55cqw, 22px)/1.25 var(--font-head); letter-spacing: -.01em; overflow: hidden; transition: transform .3s, box-shadow .3s; }
-	.po-10 .popk::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--brand); }
-	.po-10 .popk:nth-child(odd) { background: var(--brand); border-color: var(--brand); color: #fff; }
-	.po-10 .popk:nth-child(odd)::before { background: #2a1b1d; }
+	.po-10 .popk { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: 22px; background: var(--card); border: 1px solid var(--card-line); color: var(--ink); text-decoration: none; font: 800 clamp(17px, 1.45cqw, 20px)/1.25 var(--font-head); letter-spacing: -.01em; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+	/* the picture: 4:3 like the Resources page cards, on the same confetti backdrop; the light picture multiplies onto it, dark mode swaps in the dark twin */
+	.po-10 .popk .pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: url('/images/cards/confetti.svg') center / cover no-repeat, radial-gradient(120% 95% at 72% 0%, #ffffff 0%, #fff8f8 45%, #ffeff0 100%); }
+	.po-10 .popk .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+	.po-10 .popk .pic .polt { mix-blend-mode: multiply; }
+	.po-10 .popk .pic .podk { display: none; }
+	:global(:root[data-theme='dark']) .po-10 .popk .pic { background: url('/images/cards/confetti-dark.svg') center / cover no-repeat, radial-gradient(120% 95% at 72% 0%, #3d1519 0%, #2a1c20 45%, #1d2026 100%); }
+	:global(:root[data-theme='dark']) .po-10 .popk .pic .polt { display: none; }
+	:global(:root[data-theme='dark']) .po-10 .popk .pic .podk { display: block; }
+	@media not (prefers-color-scheme: light) {
+		:global(:root:not([data-theme])) .po-10 .popk .pic { background: url('/images/cards/confetti-dark.svg') center / cover no-repeat, radial-gradient(120% 95% at 72% 0%, #3d1519 0%, #2a1c20 45%, #1d2026 100%); }
+		:global(:root:not([data-theme])) .po-10 .popk .pic .polt { display: none; }
+		:global(:root:not([data-theme])) .po-10 .popk .pic .podk { display: block; }
+	}
+	.po-10 .popk .txt { display: grid; align-content: space-between; gap: 14px; padding: 18px 20px 20px; }
 	.po-10 .popk h3 { margin: 0; font: inherit; }
-	.po-10 .popk > svg { width: 22px; height: 22px; margin-top: 18px; color: var(--brand); stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-	.po-10 .popk:nth-child(odd) > svg { color: #fff; }
-	.po-10 .popk .ball { position: absolute; left: 24px; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #c9c9c9 60%, #777); box-shadow: 0 2px 4px rgba(0,0,0,.45); opacity: 0; transform: translateX(-70px); transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+	.po-10 .popk .txt svg { width: 22px; height: 22px; color: var(--brand); stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
 	.po-10 .popk:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.16); }
-	.po-10 .popk:hover .ball { opacity: 1; transform: none; }
-	@media (max-width: 720px) { .po-10 .popock { grid-template-columns: 1fr 1fr; gap: 10px; } .po-10 .popk { min-height: 200px; padding: 26px 16px 16px; border-radius: 18px; font-size: 16px; } .po-10 .popk:nth-child(odd) { background: var(--card); border-color: var(--card-line); color: var(--ink); } .po-10 .popk:nth-child(odd)::before { background: var(--brand); } .po-10 .popk:nth-child(odd) > svg { color: var(--brand); } .po-10 .popk:nth-child(1), .po-10 .popk:nth-child(4) { background: var(--brand); border-color: var(--brand); color: #fff; } .po-10 .popk:nth-child(1)::before, .po-10 .popk:nth-child(4)::before { background: #2a1b1d; } .po-10 .popk:nth-child(1) > svg, .po-10 .popk:nth-child(4) > svg { color: #fff; } }
+	.po-10 .popk:hover .pic img { transform: scale(1.05); }
+	.po-10 .popk:hover .txt svg { transform: translateX(4px); }
+	@media (max-width: 720px) { .po-10 .popock { grid-template-columns: 1fr 1fr; gap: 10px; } .po-10 .popk { border-radius: 18px; font-size: 15px; } .po-10 .popk .txt { padding: 12px 14px 14px; gap: 10px; } .po-10 .popk .txt svg { width: 18px; height: 18px; } }
 	.po-10 .powheel { position: fixed; right: 28px; bottom: 28px; width: 132px; height: 132px; z-index: 5; filter: drop-shadow(0 16px 30px rgba(0,0,0,.35)); }
 	.po-10 .powheel .disc { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(var(--brand) 0 10deg, #141216 10deg 20deg); border: 6px solid #2a1b1d; transform: rotate(calc(var(--prog, 0) * 720deg)); transition: transform .25s linear; }
 	.po-10 .powheel .disc::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3a2a2d, #141216 70%); box-shadow: 0 0 0 3px #c9a25a; }
