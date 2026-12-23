@@ -37,6 +37,29 @@
 			<stop offset="0" stop-color="#E8202A" stop-opacity="1" />
 			<stop offset="1" stop-color="#E8202A" stop-opacity="0" />
 		</radialGradient>
+		<!-- Star fills for the hero test variants (/hero/1 … /hero/10) -->
+		<radialGradient id="juice-white" gradientUnits="userSpaceOnUse" cx="140" cy="100" r="260">
+			<stop offset="0" stop-color="#ffffff" />
+			<stop offset=".7" stop-color="#f6f3ee" />
+			<stop offset="1" stop-color="#e6e0d6" />
+		</radialGradient>
+		<linearGradient id="juice-neon" x1="0" y1="35" x2="0" y2="294" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#ff7a81" />
+			<stop offset=".5" stop-color="#ff2a35" />
+			<stop offset="1" stop-color="#a00c14" />
+		</linearGradient>
+		<linearGradient id="juice-gloss" x1="0" y1="35" x2="0" y2="294" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#ff9aa0" />
+			<stop offset=".22" stop-color="#ff3a44" />
+			<stop offset=".6" stop-color="#d31821" />
+			<stop offset="1" stop-color="#7a0a10" />
+		</linearGradient>
+		<linearGradient id="juice-glass" x1="34" y1="35" x2="476" y2="294" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#fff" stop-opacity=".55" />
+			<stop offset=".5" stop-color="#fff" stop-opacity=".18" />
+			<stop offset="1" stop-color="#fff" stop-opacity=".45" />
+		</linearGradient>
+		<filter id="soft-shadow" x="-30%" y="-400%" width="160%" height="900%"><feGaussianBlur stdDeviation="14" /></filter>
 		<radialGradient id="flash-grad">
 			<stop offset="0" stop-color="#fff" />
 			<stop offset=".3" stop-color="#ffd3d5" />
@@ -194,7 +217,7 @@
 		<!-- A tennis ball, the two facing seam curves in --gem-pip -->
 		<symbol id="g-tennis" viewBox="0 0 40 40"><g transform="translate(3.7 3.7) scale(0.79)"><circle cx="20" cy="20" r="16" fill="currentColor"/><path d="M9.3 9.3C18 14 18 26 9.3 30.7M30.7 9.3C22 14 22 26 30.7 30.7" fill="none" stroke="var(--gem-pip, #e8202a)" stroke-width="2.6" stroke-linecap="round"/></g></symbol>
 		<!-- A stack of four casino chips seen from the side, the edge marks in --gem-pip -->
-		<symbol id="g-stack" viewBox="0 0 40 40"><g transform="translate(3.1 1.46) scale(0.82)"><g fill="currentColor"><ellipse cx="20" cy="32" rx="15" ry="4.5"/><rect x="5" y="26" width="30" height="6"/><ellipse cx="20" cy="26" rx="15" ry="4.5"/><rect x="5" y="19" width="30" height="7"/><ellipse cx="20" cy="19" rx="15" ry="4.5"/><rect x="5" y="12" width="30" height="7"/><ellipse cx="20" cy="12" rx="15" ry="4.5"/></g><ellipse cx="20" cy="12" rx="9.5" ry="2.8" fill="none" stroke="var(--gem-pip, #e8202a)" stroke-width="2" stroke-dasharray="3.2 2.8"/><path d="M9 16.5v3M20 17.5v3M31 16.5v3M9 23.5v3M20 24.5v3M31 23.5v3" fill="none" stroke="var(--gem-pip, #e8202a)" stroke-width="2" stroke-linecap="round"/></g></symbol>
+		<symbol id="g-stack" viewBox="0 0 40 40"><g transform="translate(3.1 1.46) scale(0.82)"><g fill="currentColor"><ellipse cx="20" cy="32" rx="15" ry="4.5"/><rect x="5" y="26" width="30" height="6"/><ellipse cx="20" cy="26" rx="15" ry="4.5"/><rect x="5" y="19" width="30" height="7"/><ellipse cx="20" cy="19" rx="15" ry="4.5"/><rect x="5" y="12" width="30" height="7"/><ellipse cx="20" cy="12" rx="15" ry="4.5"/></g><ellipse cx="20" cy="12" rx="9.5" ry="2.8" fill="none" stroke="var(--gem-pip, #e8202a)" stroke-width="2" stroke-dasharray="3.2 2.8"/><path d="M5 12a15 4.5 0 0 0 30 0M5 19a15 4.5 0 0 0 30 0M5 26a15 4.5 0 0 0 30 0" fill="none" stroke="var(--gem-pip, #e8202a)" stroke-width="1.7" stroke-linecap="round"/></g></symbol>
 		<!-- A slot cabinet with three reels and a lever, the reels and the pay line in --gem-pip -->
 		<symbol id="g-slot" viewBox="0 0 40 40"><g transform="translate(2.94 3.46) scale(0.8)"><rect x="4" y="7" width="27" height="28" rx="4.5" fill="currentColor"/><g fill="var(--gem-pip, #e8202a)"><rect x="8" y="12" width="5.8" height="10" rx="1.6"/><rect x="14.6" y="12" width="5.8" height="10" rx="1.6"/><rect x="21.2" y="12" width="5.8" height="10" rx="1.6"/><rect x="10" y="26.5" width="15" height="3.2" rx="1.6"/></g><path d="M34 21V11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="34" cy="8.5" r="3.4" fill="currentColor"/></g></symbol>
 		<symbol id="g-pair" viewBox="0 0 40 40"><rect x="13" y="6" width="17" height="24" rx="3" fill="currentColor" opacity=".55" transform="rotate(12 21.5 18)"/><rect x="8" y="9" width="17" height="24" rx="3" fill="currentColor" transform="rotate(-8 16.5 21)"/><path d="M16.5 15c-1.6 2.6-4.6 4-4.6 6.7a2.5 2.5 0 0 0 4.3 1.6c0 1.3-.5 2.2-1.6 3.1h3.8c-1.1-.9-1.6-1.8-1.6-3.1a2.5 2.5 0 0 0 4.3-1.6c0-2.7-3-4.1-4.6-6.7z" fill="var(--gem-pip, #e8202a)" stroke="none" transform="rotate(-8 16.5 21)"/></symbol>

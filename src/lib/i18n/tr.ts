@@ -102,6 +102,7 @@ export const tr: Dict = {
 		sub: 'Tam kaynak kod sahipliği. Modüler mimari. Bağımsız olarak veya uzman desteğiyle işletin.',
 		primary: 'Hizmetleri keşfedin',
 		secondary: 'Görüşme planlayın',
+		slogan: 'Launch your brand into orbit.',
 		areasTitle: 'Platform alanları',
 		areas: ['Platform Çekirdeği', 'Cüzdan ve Ödemeler', 'Etkileşim', 'Bahis ve Oyun', 'Uyumluluk', 'Arayüzler']
 	},

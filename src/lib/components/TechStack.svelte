@@ -1,19 +1,9 @@
 <script lang="ts">
 	import { useI18n } from '../i18n';
+	import { LOGOS } from '../logos';
 
 	const i18n = useI18n();
 
-	// Partner / tooling logos (files in static/logos). They are shown white-on-dark or black-on-light by the `logo-mono` filter.
-	const LOGOS = [
-		['Intercom', 'intercom'],
-		['RabbitMQ', 'rabbitmq'],
-		['Grafana Loki', 'grafana-loki'],
-		['MongoDB', 'mongodb'],
-		['Smartico', 'smartico'],
-		['Elasticsearch', 'elasticsearch'],
-		['Prometheus', 'prometheus'],
-		['Customer.io', 'customerio']
-	];
 </script>
 
 {#snippet tiles(copy: boolean)}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services card · the left half</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#e8202a;--field:#d41a23;--page:#fff;--fg:#141a16;--muted:#5b6168;--line:#e6e4df;--cardbg:#fff;--tint:#fbe9ea;--velvet1:#b3141c;--velvet2:#7c0c12;--shadow:0 14px 40px -16px rgba(20,26,22,.3),0 2px 6px rgba(20,26,22,.06)}
+[data-theme=dark]{--page:#0f1114;--fg:#f3f4f6;--muted:#b4b9c4;--line:#2b323c;--cardbg:#1b2026;--tint:#3a1d20;--shadow:0 18px 44px -14px rgba(0,0,0,.7)}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Figtree,Inter,sans-serif;letter-spacing:-.015em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 32px 100px}
+.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}.top h1{font-size:34px;font-weight:800;line-height:1.05}.top p{color:var(--muted);max-width:64ch;margin:10px 0 0}
+.tg{border:1px solid var(--line);background:var(--cardbg);color:var(--fg);border-radius:999px;padding:9px 16px;font:600 14px Inter;cursor:pointer}
+.v{margin-top:56px}.v h2{font-size:24px;font-weight:800}.v h2 small{display:block;font:700 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}.v>p{color:var(--muted);max-width:70ch;margin:8px 0 18px}
+.card{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:36px 42px;border-radius:26px;background:var(--cardbg);border:1px solid var(--line);box-shadow:var(--shadow);min-height:420px}
+.txt{display:grid;gap:14px}.txt h3{font-size:34px;line-height:1.03;font-weight:800}.txt p{margin:0;color:var(--muted)}
+.inc{font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font:500 15px/1.3 Inter}.list span{display:flex;gap:9px;align-items:center}
+.list i{width:19px;height:19px;border-radius:50%;background:var(--field);flex:none;position:relative}.list i::after{content:"";position:absolute;left:6px;top:4px;width:5px;height:8px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.btn{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:var(--field);color:#fff;border-radius:999px;padding:12px 22px;font:600 15px Inter;text-decoration:none}
+.pip{position:absolute;left:18px;top:14px;display:grid;justify-items:center;font:800 22px/0.95 Figtree;color:var(--brand)}.pip b{font-size:15px}.pip.r{left:auto;top:auto;right:18px;bottom:14px;transform:rotate(180deg)}
+.half{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden}
+.velvet{background:radial-gradient(circle at 50% 0,rgba(255,255,255,.16),transparent 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 9px,transparent 9px 18px),repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 9px,transparent 9px 18px),linear-gradient(160deg,var(--velvet1),var(--velvet2))}
+.lb{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #eee;border-radius:10px;padding:5px 11px;font:600 12.5px Inter;white-space:nowrap;color:#141a16}
+.ln{position:absolute;left:50%;top:50%;height:0;border-top:1.6px dashed var(--brand);opacity:.6;transform-origin:0 0}
+.hub{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:var(--brand);display:grid;place-items:center;color:#fff}
+.hub svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 1 · glow */
+.o1 .half{background:radial-gradient(circle at 50% 50%,#fde3e4 0,#fff 68%)}[data-theme=dark] .o1 .half{background:radial-gradient(circle at 50% 50%,#4a1f23,#232930 70%)}
+.o1 .hub{box-shadow:0 0 0 46px rgba(232,32,42,.14),0 0 0 92px rgba(232,32,42,.06)}
+[data-theme=dark] .o1 .lb{background:#2d333d;border-color:#3a414c;color:#f3f4f6}
+/* 2 · court card: a big suit in velvet, the icon inside */
+.o2 .half{background:var(--tint)}
+.o2 .suit{position:absolute;left:50%;top:50%;width:62%;height:84%;transform:translate(-50%,-50%);color:var(--brand)}
+.o2 .suit svg{width:100%;height:100%;fill:url(#velvetg)}
+.o2 .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff}.o2 .ic svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.o2 .lb{background:#fff}
+/* 3 · casino object */
+.o3 .half{background:var(--tint);display:grid;place-items:center}
+.o3 .obj{width:58%;color:var(--brand);filter:drop-shadow(0 18px 24px rgba(232,32,42,.25))}.o3 .obj svg{width:100%;height:auto;--gem-pip:#fff}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:16px}.row div{border:1px solid var(--line);border-radius:16px;background:var(--tint);aspect-ratio:1;display:grid;place-items:center;padding:18px;color:var(--brand)}.row svg{width:100%;height:100%;--gem-pip:#fff}.row small{display:block;text-align:center;font:600 12px Inter;color:var(--muted);margin-top:6px}
+/* 4 · roulette */
+.o4 .half{background:var(--tint)}
+.o4 .wheel{position:absolute;left:50%;top:50%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,var(--brand) 0 15deg,#fff 15deg 30deg,var(--brand) 30deg 45deg,#fff 45deg 60deg,var(--brand) 60deg 75deg,#fff 75deg 90deg,var(--brand) 90deg 105deg,#fff 105deg 120deg,var(--brand) 120deg 135deg,#fff 135deg 150deg,var(--brand) 150deg 165deg,#fff 165deg 180deg,var(--brand) 180deg 195deg,#fff 195deg 210deg,var(--brand) 210deg 225deg,#fff 225deg 240deg,var(--brand) 240deg 255deg,#fff 255deg 270deg,var(--brand) 270deg 285deg,#fff 285deg 300deg,var(--brand) 300deg 315deg,#fff 315deg 330deg,var(--brand) 330deg 345deg,#fff 345deg 360deg);box-shadow:0 0 0 6px #fff,0 0 0 8px var(--brand),0 20px 40px -18px rgba(0,0,0,.35)}
+.o4 .wheel::after{content:"";position:absolute;inset:18%;border-radius:50%;background:var(--velvet1);box-shadow:inset 0 0 0 5px rgba(255,255,255,.5)}
+.o4 .hub{background:#fff;color:var(--brand);width:72px;height:72px;margin:-36px;z-index:1}.o4 .hub svg{stroke:var(--brand)}
+.o4 .lb{border-color:var(--brand);color:var(--brand);font-weight:700}
+/* 5 · chips on the table */
+.o5 .chip{position:absolute;width:100px;height:100px;margin:-50px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:700 12.5px/1.15 Inter;color:var(--brand);padding:12px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);background:repeating-conic-gradient(#fff 0 30deg,var(--brand) 30deg 60deg)}
+.o5 .chip b{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#fff;font-weight:700}
+.o5 .hub{background:#fff;color:var(--brand);width:96px;height:96px;margin:-48px;box-shadow:0 0 0 8px rgba(255,255,255,.25)}.o5 .hub svg{stroke:var(--brand);width:44px;height:44px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<defs>
+		<path id="stellar-mark" d="M170 35C172.41 37.41 172.87 39.19 173.9 42.43L175.02 45.88L176.22 49.67Q176.85 51.64 177.48 53.61A4305 4305 0 0 1 180.83 64.07Q182.46 69.2 184.11 74.33A8250 8250 0 0 1 188.02 86.57A3257 3257 0 0 0 194.89 107.86L196.29 112.18Q197.31 115.29 198.33 118.4A1917 1917 0 0 1 200.18 124.08L201.25 127.33C202 130 202 130 202 133L476 112L188 154C185.33 147.51 182.93 141 180.8 134.31A4297 4297 0 0 1 177.31 123.44Q175.98 119.27 174.64 115.11Q173.81 112.54 172.99 109.96C172.03 106.18 172.03 106.18 170 103L169.4 104.85A36407 36407 0 0 1 163.22 123.83L160.91 130.92Q159.26 136 157.6 141.09L156.55 144.3L155.58 147.28L154.73 149.9C154 152 154 152 153 154L149.03 153.98Q141.68 153.96 134.32 153.95A3628 3628 0 0 1 127.98 153.93Q123.4 153.91 118.82 153.9L115.99 153.89C109.94 153.89 104.01 154.28 98 155L108.31 162.45Q114.61 167 120.92 171.55L123.31 173.27L127.81 176.51A800 800 0 0 1 142 187C139.55 196.75 136.39 206.26 133.27 215.81Q131.91 219.97 130.56 224.14L128.84 229.44L128.02 231.96C126.12 237.77 126.12 237.77 125 240A1446 1446 0 0 0 156.66 217.23L158.85 215.62A105 105 0 0 0 163.16 212.18C165.06 210.62 166.86 209.2 169 208C173.82 208.48 177.87 212.95 181.5 216Q183.65 217.78 185.81 219.56L187.96 221.33C190.8 223.66 193.7 225.9 196.63 228.13C201.59 231.91 206.51 235.75 211.41 239.61A1897 1897 0 0 0 223.84 249.3Q227.31 252 230.77 254.71A300 300 0 0 0 238.45 260.54C244.91 265.42 247.86 269.22 250 277Q250.66 279.21 251.34 281.41A753 753 0 0 1 255 294C250.74 292.55 247.75 290.43 244.25 287.62C239.23 283.67 234.11 279.91 228.88 276.25C221.9 271.37 215.02 266.36 208.18 261.3A1516 1516 0 0 0 189.24 247.5C185.99 245.17 182.76 242.84 179.61 240.38L176.69 238.13L174.26 236.2C172.08 234.82 172.08 234.82 169.66 234.98C165.86 236.44 162.99 238.74 159.81 241.25A2608 2608 0 0 1 155.51 244.55L153.26 246.28C149.6 249.07 145.86 251.75 142.13 254.44L139.86 256.07L135.28 259.36C131.52 262.07 127.76 264.78 124 267.5L119.53 270.73Q114.87 274.09 110.22 277.46C102.52 283.03 94.82 288.6 87 294C85.67 290.02 86.66 288.29 87.98 284.32L88.65 282.28C89.4 280.03 90.15 277.79 90.91 275.55Q91.69 273.18 92.47 270.81Q94.55 264.55 96.65 258.29C98.85 251.7 101.04 245.11 103.23 238.51L104.83 233.71C109.1 220.87 113.17 207.98 117 195L115.45 193.88L94.43 178.7L92.21 177.1L87.75 173.88Q82.15 169.83 76.54 165.79A2370 2370 0 0 1 50.59 146.84C45.64 143.18 40.65 139.63 35.52 136.23L34 135L34 133L138 133L141 122A420 420 0 0 1 143.37 114.58L144.03 112.58Q145.09 109.38 146.15 106.18L147.65 101.63Q149.61 95.68 151.58 89.73Q154.71 80.24 157.84 70.74Q158.92 67.47 160 64.2L161.37 60.07L162.03 58.06A775 775 0 0 0 167.41 40.94C168.89 36.11 168.89 36.11 170 35" />
+		<clipPath id="mark-clip"><use href="#stellar-mark" /></clipPath>
+		<!-- The logo disc: the star inside a round field (colours come from the disc tokens in app.css) -->
+		<symbol id="stellar-disc" viewBox="20 0 440 330">
+			<circle cx="190" cy="165" r="150" style="fill:var(--color-disc-bg)" />
+			<use href="#stellar-mark" style="fill:var(--color-disc-fg)" transform="translate(190 165) scale(.8) translate(-174 -165)" />
+		</symbol>
+
+		<!-- Five wedges used to cut the star into pieces for the hero animation -->
+		<clipPath id="w1"><polygon points="170,165 -359,-563 170,-735 699,-563" /></clipPath>
+		<clipPath id="w2"><polygon points="170,165 699,-563 1026,-113 1026,443" /></clipPath>
+		<clipPath id="w3"><polygon points="170,165 1026,443 699,893 170,1065" /></clipPath>
+		<clipPath id="w4"><polygon points="170,165 170,1065 -359,893 -686,443" /></clipPath>
+		<clipPath id="w5"><polygon points="170,165 -686,443 -686,-113 -359,-563" /></clipPath>
+
+		<radialGradient id="juice" gradientUnits="userSpaceOnUse" cx="140" cy="120" r="190">
+			<stop offset="0" stop-color="#ff7a7e" />
+			<stop offset=".45" stop-color="#E8202A" />
+			<stop offset="1" stop-color="#7a0a12" />
+		</radialGradient>
+		<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#fff" stop-opacity=".6" />
+			<stop offset="1" stop-color="#fff" stop-opacity="0" />
+		</linearGradient>
+		<linearGradient id="reflect" gradientUnits="userSpaceOnUse" x1="0" y1="294" x2="0" y2="110">
+			<stop offset="0" stop-color="#E8202A" stop-opacity=".45" />
+			<stop offset="1" stop-color="#E8202A" stop-opacity="0" />
+		</linearGradient>
+		<radialGradient id="horizon" cx=".55" cy="1" r=".75">
+			<stop offset="0" stop-color="#E8202A" stop-opacity="1" />
+			<stop offset="1" stop-color="#E8202A" stop-opacity="0" />
+		</radialGradient>
+		<radialGradient id="flash-grad">
+			<stop offset="0" stop-color="#fff" />
+			<stop offset=".3" stop-color="#ffd3d5" />
+			<stop offset="1" stop-color="#E8202A" stop-opacity="0" />
+		</radialGradient>
+
+		<!-- Icons (add the rest from the design here as sections need them) -->
+		<symbol id="i-wallet" viewBox="0 0 24 24">
+			<rect x="3" y="6" width="18" height="13" rx="2" />
+			<path d="M3 10h18" />
+			<circle cx="16.5" cy="14.5" r="1.2" />
+		</symbol>
+		<symbol id="i-chat" viewBox="0 0 24 24">
+			<path d="M4 5h16v10H9l-5 4z" />
+			<path d="M8 9h8M8 12h5" />
+		</symbol>
+		<symbol id="i-igame" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="9.5" />
+			<circle cx="12" cy="12" r="6" />
+			<path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" />
+			<path d="M9.6 9.3h4.8l-2.6 5.6" />
+		</symbol>
+		<symbol id="i-shield" viewBox="0 0 24 24">
+			<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+			<path d="M9 12l2 2 4-4" />
+		</symbol>
+		<symbol id="i-screen" viewBox="0 0 24 24">
+			<rect x="3" y="4" width="18" height="12" rx="2" />
+			<path d="M8 20h8M12 16v4" />
+		</symbol>
+		<symbol id="i-plug" viewBox="0 0 24 24">
+			<path d="M9 3v5M15 3v5" />
+			<path d="M6 8h12v4a6 6 0 0 1-12 0z" />
+			<path d="M12 18v3" />
+		</symbol>
+		<symbol id="i-dice" viewBox="0 0 24 24">
+			<rect x="4" y="4" width="16" height="16" rx="3" />
+			<path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" />
+		</symbol>
+		<symbol id="i-cards" viewBox="0 0 24 24">
+			<rect x="7" y="4" width="11" height="15" rx="2" transform="rotate(8 12.5 11.5)" />
+			<rect x="5" y="6" width="11" height="15" rx="2" transform="rotate(-8 10.5 13.5)" />
+		</symbol>
+		<symbol id="i-chipc" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="8" />
+			<circle cx="12" cy="12" r="3.5" />
+			<path d="M12 4v3M12 17v3M4 12h3M17 12h3" />
+		</symbol>
+		<!-- A casino chip: round edge, dashed ring of edge marks, round centre -->
+		<symbol id="i-pokerchip" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="9.5" />
+			<circle cx="12" cy="12" r="6.6" style="stroke-dasharray:2.6 2.6" />
+			<circle cx="12" cy="12" r="3.2" />
+		</symbol>
+		<symbol id="i-people" viewBox="0 0 24 24">
+			<circle cx="12" cy="8" r="3" />
+			<circle cx="5.5" cy="10" r="2" />
+			<circle cx="18.5" cy="10" r="2" />
+			<path d="M7 19c0-2.8 2.2-5 5-5s5 2.2 5 5" />
+			<path d="M2 18c0-2 1.5-3.5 3.5-3.5M22 18c0-2-1.5-3.5-3.5-3.5" />
+		</symbol>
+		<symbol id="i-gift" viewBox="0 0 24 24">
+			<rect x="4" y="9" width="16" height="11" rx="2" />
+			<path d="M4 13h16M12 9v11M12 9c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1-6 1z" />
+		</symbol>
+		<symbol id="i-bell" viewBox="0 0 24 24">
+			<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" />
+			<path d="M10 20a2 2 0 0 0 4 0" />
+		</symbol>
+		<symbol id="i-wave" viewBox="0 0 24 24">
+			<path d="M2 14c3-6 6-6 9 0s6 6 9 0" />
+			<path d="M2 18c3-6 6-6 9 0s6 6 9 0" opacity=".5" />
+		</symbol>
+		<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20V10M20 20V4" /></symbol>
+		<symbol id="i-chart" viewBox="0 0 24 24">
+			<path d="M3 18l5-6 4 3 5-7 4 4" />
+			<path d="M3 21h18" />
+		</symbol>
+		<symbol id="i-card" viewBox="0 0 24 24">
+			<rect x="3" y="6" width="18" height="12" rx="2" />
+			<path d="M3 10h18M7 15h4" />
+		</symbol>
+		<symbol id="i-globe" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="9" />
+			<path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+		</symbol>
+		<symbol id="i-help" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="9" />
+			<path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01" />
+		</symbol>
+		<symbol id="i-mail" viewBox="0 0 24 24">
+			<rect x="3" y="5" width="18" height="14" rx="2" />
+			<path d="M3 7l9 6 9-6" />
+		</symbol>
+		<symbol id="i-phone" viewBox="0 0 24 24">
+			<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+		</symbol>
+		<symbol id="i-pin" viewBox="0 0 24 24">
+			<path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11z" />
+			<circle cx="12" cy="10" r="2.5" />
+		</symbol>
+		<symbol id="i-in" viewBox="0 0 24 24">
+			<rect x="3" y="9" width="4" height="12" />
+			<circle cx="5" cy="5" r="2" />
+			<path d="M10 21v-7a3 3 0 0 1 6 0v7M10 9v12M16 21v-7" />
+		</symbol>
+		<symbol id="i-fb" viewBox="0 0 24 24">
+			<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" />
+		</symbol>
+		<symbol id="i-wa" viewBox="0 0 24 24">
+			<path d="M4 20l1.5-4A8 8 0 1 1 8.5 19z" />
+			<path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z" />
+		</symbol>
+		<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+		<symbol id="i-compass" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="9" />
+			<path d="M15.5 8.5l-2 5-5 2 2-5z" />
+		</symbol>
+		<symbol id="i-chip" viewBox="0 0 24 24">
+			<rect x="7" y="7" width="10" height="10" rx="2" />
+			<path d="M10 2v5M14 2v5M10 17v5M14 17v5M2 10h5M2 14h5M17 10h5M17 14h5" />
+		</symbol>
+		<symbol id="i-core" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="3" />
+			<path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
+		</symbol>
+		<symbol id="i-key" viewBox="0 0 24 24">
+			<circle cx="8" cy="12" r="4" />
+			<path d="M12 12h9M18 12v3M15 12v2" />
+		</symbol>
+		<symbol id="i-book" viewBox="0 0 24 24">
+			<path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z" />
+			<path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z" />
+		</symbol>
+		<symbol id="i-arrow" viewBox="0 0 24 24">
+			<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+		</symbol>
+		<!-- Why This Structure Matters: the four suits of the card hand -->
+		<symbol id="s-spade" viewBox="0 0 24 24"><path d="M12 1.5C9.5 6 3 8.6 3 13.4a4.3 4.3 0 0 0 8 2.2c-.2 2.4-1.2 4.3-3.4 6.4h8.8c-2.2-2.1-3.2-4-3.4-6.4a4.3 4.3 0 0 0 8-2.2C21 8.6 14.5 6 12 1.5z" fill="currentColor" stroke="none" /></symbol>
+		<symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21.5S2.5 15.5 2.5 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9.5 2.3c0 6.7-9.5 12.7-9.5 12.7z" fill="currentColor" stroke="none" /></symbol>
+		<symbol id="s-club" viewBox="0 0 24 24"><path d="M12 1.8a4.2 4.2 0 0 0-3.4 6.7 4.2 4.2 0 1 0 2.4 7.3c-.2 2.4-1.2 4.2-3.4 6.2h8.8c-2.2-2-3.2-3.8-3.4-6.2a4.2 4.2 0 1 0 2.4-7.3A4.2 4.2 0 0 0 12 1.8z" fill="currentColor" stroke="none" /></symbol>
+		<symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 1.5 20.5 12 12 22.5 3.5 12z" fill="currentColor" stroke="none" /></symbol>
+		<!-- Resources: the symbols on the post tiles -->
+		<symbol id="g-seven" viewBox="0 0 40 40"><path d="M8 8h24l-14 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+		<symbol id="g-diamond" viewBox="0 0 40 40"><path d="M20 4l14 12-14 20L6 16z" fill="currentColor"/><path d="M6 16h28M13 16l7 20M27 16l-7 20M20 4l-7 12M20 4l7 12" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none"/></symbol>
+		<symbol id="g-model" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 7v9M8.7 26.5l7.8-4.5M31.3 26.5l-7.8-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+		<symbol id="g-bet" viewBox="0 0 40 40"><circle cx="11" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 14v2M11 24v2M5 20h2M15 20h2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 20h8m-3-3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="29" y="11" width="8" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16h2M32 20h2M32 24h2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+		<symbol id="g-anatomy" viewBox="0 0 40 40"><path d="M20 7l12 6-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 20l12 6 12-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 27l12 6 12-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+		<symbol id="g-bell" viewBox="0 0 40 40"><path d="M20 5c7 0 11 5 11 12v7l4 6H5l4-6v-7c0-7 4-12 11-12z" fill="currentColor"/><circle cx="20" cy="34" r="3.5" fill="currentColor"/></symbol>
+		<symbol id="g-bar" viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="7" rx="2" fill="currentColor"/><rect x="4" y="17" width="32" height="7" rx="2" fill="currentColor"/><rect x="4" y="26" width="32" height="7" rx="2" fill="currentColor"/></symbol>
+		<!-- A pair of fanned playing cards with a spade (the spade takes --gem-pip, brand red on a white symbol, white on a red one) -->
+		<!-- The five lobby symbols below are scaled so each paints about the same area as the pair of cards (optical size, not box size) and is centred on 19.5/19.5; the outer <g> does the scaling -->
+		<!-- Two dice, a five in front and a three tumbling behind (pips take --gem-pip like the spade above) -->
+		<symbol id="g-dice" viewBox="0 0 40 40"><g transform="translate(3.1 3.67) scale(0.816)"><g transform="rotate(16 28 13)"><rect x="19" y="4" width="18" height="18" rx="4.5" fill="currentColor" opacity=".6"/><g fill="var(--gem-pip, #e8202a)" opacity=".9"><circle cx="23.5" cy="8.5" r="1.9"/><circle cx="28" cy="13" r="1.9"/><circle cx="32.5" cy="17.5" r="1.9"/></g></g><g transform="rotate(-10 15 23)"><rect x="3" y="11" width="24" height="24" rx="6" fill="currentColor"/><g fill="var(--gem-pip, #e8202a)"><circle cx="9" cy="17" r="2.4"/><circle cx="21" cy="17" r="2.4"/><circle cx="15" cy="23" r="2.4"/><circle cx="9" cy="29" r="2.4"/><circle cx="21" cy="29" r="2.4"/></g></g></g></symbol>
+		<!-- A tennis ball, the two facing seam curves in --gem-pip -->
+		<symbol id="g-tennis" viewBox="0 0 40 40"><g transform="translate(3.7 3.7) scale(0.79)"><circle cx="20" cy="20" r="16" fill="currentColor"/><path d="M9.3 9.3C18 14 18 26 9.3 30.7M30.7 9.3C22 14 22 26 30.7 30.7" fill="none" stroke="var(--gem-pip, #e8202a)" stroke-width="2.6" stroke-linecap="round"/></g></symbol>
+		<!-- A stack of four casino chips seen from the side, the edge marks in --gem-pip -->
+		<symbol id="g-stack" viewBox="0 0 40 40"><g transform="translate(3.1 1.46) scale(0.82)"><g fill="currentColor"><ellipse cx="20" cy="32" rx="15" ry="4.5"/><rect x="5" y="26" width="30" height="6"/><ellipse cx="20" cy="26" rx="15" ry="4.5"/><rect x="5" y="19" width="30" height="7"/><ellipse cx="20" cy="19" rx="15" ry="4.5"/><rect x="5" y="12" width="30" height="7"/><ellipse cx="20" cy="12" rx="15" ry="4.5"/></g><ellipse cx="20" cy="12" rx="9.5" ry="2.8" fill="none" stroke="var(--gem-pip, #e8202a)" stroke-width="2" stroke-dasharray="3.2 2.8"/><path d="M9 16.5v3M20 17.5v3M31 16.5v3M9 23.5v3M20 24.5v3M31 23.5v3" fill="none" stroke="var(--gem-pip, #e8202a)" stroke-width="2" stroke-linecap="round"/></g></symbol>
+		<!-- A slot cabinet with three reels and a lever, the reels and the pay line in --gem-pip -->
+		<symbol id="g-slot" viewBox="0 0 40 40"><g transform="translate(2.94 3.46) scale(0.8)"><rect x="4" y="7" width="27" height="28" rx="4.5" fill="currentColor"/><g fill="var(--gem-pip, #e8202a)"><rect x="8" y="12" width="5.8" height="10" rx="1.6"/><rect x="14.6" y="12" width="5.8" height="10" rx="1.6"/><rect x="21.2" y="12" width="5.8" height="10" rx="1.6"/><rect x="10" y="26.5" width="15" height="3.2" rx="1.6"/></g><path d="M34 21V11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="34" cy="8.5" r="3.4" fill="currentColor"/></g></symbol>
+		<symbol id="g-pair" viewBox="0 0 40 40"><rect x="13" y="6" width="17" height="24" rx="3" fill="currentColor" opacity=".55" transform="rotate(12 21.5 18)"/><rect x="8" y="9" width="17" height="24" rx="3" fill="currentColor" transform="rotate(-8 16.5 21)"/><path d="M16.5 15c-1.6 2.6-4.6 4-4.6 6.7a2.5 2.5 0 0 0 4.3 1.6c0 1.3-.5 2.2-1.6 3.1h3.8c-1.1-.9-1.6-1.8-1.6-3.1a2.5 2.5 0 0 0 4.3-1.6c0-2.7-3-4.1-4.6-6.7z" fill="var(--gem-pip, #e8202a)" stroke="none" transform="rotate(-8 16.5 21)"/></symbol>
+		<symbol id="g-cherry" viewBox="0 0 40 40"><path d="M22 6c-6 4-10 10-10 18M22 6c4 3 8 8 10 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="27" r="7" fill="currentColor"/><circle cx="29" cy="24" r="6" fill="currentColor"/></symbol>
+	</defs>
+</svg>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="velvetg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2181f"/><stop offset="1" stop-color="#7c0c12"/></linearGradient></defs></svg>
+<div class="wrap">
+ <div class="top"><div><h1>Services card · the left half</h1><p>Same white card as the one you chose, with five different left halves. The text side does not change. Shown on "Betting and Gaming Operations"; option 3 also shows all six objects.</p></div><button class="tg" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme?'':'dark'">Light / Dark</button></div>
+ <section class="v o1"><h2><small>1</small>Glow diagram</h2><p>The site's current hub diagram, the labels around the icon, but on a soft red glow instead of grey. Red dashed lines, red hub with the group icon.</p><div class="card" data-half="1"></div></section>
+ <section class="v o2"><h2><small>2</small>Court card</h2><p>A big velvet suit fills the half, the group icon sits inside it in white, and the four labels hang off the suit's corners. Each group gets its own suit.</p><div class="card" data-half="2"></div></section>
+ <section class="v o3"><h2><small>3</small>Casino object</h2><p>One big red casino object per group instead of a diagram: a pair of cards for the platform core, a chip stack for payments, a bell for engagement, dice for betting, a shield for compliance, a screen for interfaces. No labels on this side; the includes list already names them.</p><div class="card" data-half="3"></div>
+  <div class="row"><div><svg><use href="#g-pair"/></svg></div><div><svg><use href="#g-stack"/></svg></div><div><svg><use href="#g-bell"/></svg></div><div><svg><use href="#g-dice"/></svg></div><div><svg><use href="#i-shield" style="fill:none;stroke:currentColor;stroke-width:1.2"/></svg></div><div><svg><use href="#i-screen" style="fill:none;stroke:currentColor;stroke-width:1.2"/></svg></div></div></section>
+ <section class="v o4"><h2><small>4</small>Roulette wheel</h2><p>The labels sit around a red and white roulette wheel, the icon in the centre on a white disc. The most literal casino picture.</p><div class="card" data-half="4"></div></section>
+ <section class="v o5"><h2><small>5</small>Chips on the table</h2><p>Velvet table, the icon on a large white chip in the middle and each include on its own smaller chip around it. Playful; works best for groups with four items.</p><div class="card" data-half="5"></div></section>
+</div>
+<script>
+const g={name:'Betting and Gaming Operations',text:'Sportsbook and casino logic.',inc:['Tickets','Sports Bets','Casino Control','Winners'],icon:'i-igame'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const labels=(R=37,rx=0.98)=>g.inc.map((it,k)=>{const a=-Math.PI/2+k*2*Math.PI/g.inc.length;return `<div class="lb" style="left:${50+Math.cos(a)*R*rx}%;top:${50+Math.sin(a)*R}%">${esc(it)}</div>`}).join('');
+const lines=()=>g.inc.map((it,k)=>{const a=-Math.PI/2+k*2*Math.PI/g.inc.length;const len=Math.hypot(Math.cos(a)*37*0.98*4,Math.sin(a)*37*3);return `<div class="ln" style="width:${len}%;transform:rotate(${a}rad)"></div>`}).join('');
+const hub=`<div class="hub"><svg><use href="#${g.icon}"/></svg></div>`;
+const halves={
+ 1:`<div class="half">${lines()}${labels()}${hub}</div>`,
+ 2:`<div class="half"><div class="suit"><svg viewBox="0 0 24 24"><use href="#s-diamond"/></svg></div><div class="ic"><svg><use href="#${g.icon}"/></svg></div>${labels(40,0.98)}</div>`,
+ 3:`<div class="half"><div class="obj"><svg viewBox="0 0 40 40"><use href="#g-dice"/></svg></div></div>`,
+ 4:`<div class="half"><div class="wheel"></div>${labels(42,0.96)}${hub}</div>`,
+ 5:`<div class="half velvet">${g.inc.map((it,k)=>{const a=-Math.PI/2+k*2*Math.PI/g.inc.length;return `<div class="chip" style="left:${50+Math.cos(a)*34*1.0}%;top:${50+Math.sin(a)*34}%"><b>${esc(it)}</b></div>`}).join('')}${hub}</div>`
+};
+document.querySelectorAll('[data-half]').forEach(c=>{c.innerHTML=`<span class="pip"><b>J</b>♦</span>${halves[c.dataset.half]}<div class="txt"><h3>${g.name}</h3><p>${g.text}</p><span class="inc">Includes</span><div class="list">${g.inc.map(x=>`<span><i></i>${esc(x)}</span>`).join('')}</div><a class="btn" href="#">Explore model →</a></div><span class="pip r"><b>J</b>♦</span>`});
+</script></body></html>

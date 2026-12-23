@@ -100,6 +100,7 @@ export const en = {
 		sub: 'Full source code ownership. Modular architecture. Operate independently or with expert support.',
 		primary: 'Explore our services',
 		secondary: 'Book a consultation',
+		slogan: 'Launch your brand into orbit.',
 		areasTitle: 'Platform areas',
 		areas: ['Platform Core', 'Wallet & Payments', 'Engagement', 'Betting & Gaming', 'Compliance', 'Interfaces']
 	},

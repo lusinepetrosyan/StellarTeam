@@ -47,8 +47,9 @@
 	</div>
 
 	<!-- The hand of cards (on phones: a 2 x 2 grid) -->
+	<!-- isolate: the hovered card raises its z-index, and without its own stacking context it would also rise above the fixed nav -->
 	<div
-		class="relative mx-auto mt-[var(--u)] h-[calc(var(--u)*31)] max-w-[1180px] max-[720px]:mt-[4cqw] max-[720px]:grid max-[720px]:h-auto max-[720px]:grid-cols-2 max-[720px]:gap-[3cqw] max-[720px]:px-[5cqw]"
+		class="relative isolate mx-auto mt-[var(--u)] h-[calc(var(--u)*31)] max-w-[1180px] max-[720px]:mt-[4cqw] max-[720px]:grid max-[720px]:h-auto max-[720px]:grid-cols-2 max-[720px]:gap-[3cqw] max-[720px]:px-[5cqw]"
 	>
 		{#each CARDS as c, k (c.title)}
 			<!-- Outer box: where the card sits in the fan (and the dealing animation). It never moves on hover, so the pointer

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Services · playing-card stack — scroll variants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --brand:#e8202a; --field:#d41a23;
+    --page:#fff; --fg:#141a16; --muted:#5b6168; --card:#f5f4f2; --box:#fff; --line:#e6e4df; --chip:#fff; --shadow:0 12px 34px -14px rgba(20,26,22,.28), 0 2px 6px rgba(20,26,22,.06);
+    --velvet1:#b3141c; --velvet2:#7c0c12;
+  }
+  [data-theme=dark]{ --page:#0f1114; --fg:#f3f4f6; --muted:#b4b9c4; --card:#22272f; --box:#2a303a; --line:#333945; --chip:#2d333d; --shadow:0 16px 40px -14px rgba(0,0,0,.7); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Figtree,Inter,sans-serif;letter-spacing:-.015em;margin:0}
+  .wrap{max-width:1280px;margin:0 auto;padding:40px 32px 80px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:12px}
+  .top h1{font-size:34px;line-height:1.05;font-weight:800}
+  .top p{color:var(--muted);max-width:62ch;margin:10px 0 0}
+  .tg{border:1px solid var(--line);background:var(--box);color:var(--fg);border-radius:999px;padding:9px 16px;font:600 14px Inter;cursor:pointer}
+  .v{margin-top:56px}
+  .v h2{font-size:26px;font-weight:800}
+  .v h2 small{font:700 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:8px}
+  .v > p{color:var(--muted);max-width:70ch;margin:8px 0 18px}
+  .hint{font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+  /* the scroller stands in for the page: scroll inside it */
+  .scroller{height:640px;overflow-y:auto;border:1px solid var(--line);border-radius:18px;background:var(--page);position:relative;scrollbar-gutter:stable}
+  .lead{max-width:1180px;margin:0 auto;padding:70px 24px 28px;text-align:center}
+  .lead .k{font:800 42px/1 Figtree;color:var(--brand)}
+  .lead h3{font-size:32px;line-height:1.05;margin-top:2px;font-weight:700}
+  .lead p{color:var(--muted);max-width:52ch;margin:12px auto 0}
+  .stack{display:grid;gap:24px;max-width:1180px;margin:0 auto;padding:0 24px}
+  .after{max-width:1180px;margin:0 auto;padding:120px 24px 260px;text-align:center}
+  .after .k{font:800 42px/1 Figtree;color:var(--brand)}
+  .after h3{font-size:30px;margin-top:2px}
+
+  /* the card */
+  .card{position:sticky;top:calc(24px + var(--i) * var(--step, 12px));z-index:calc(var(--i) + 1);height:400px;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:36px 42px;border-radius:26px;background:var(--card);box-shadow:var(--shadow);
+    --enter:1;--cov:0;--depth:0;--side:1;--tilt:1.6deg;transform-origin:50% 100%;will-change:transform}
+  .card:nth-child(2n){--side:-1;--tilt:-1.6deg}
+  .card:nth-child(2n) .txt{order:2}
+  .txt{display:grid;gap:14px;min-width:0}
+  .txt h3{font-size:30px;line-height:1.03;font-weight:800}
+  .txt p{margin:0;color:var(--muted);max-width:36ch}
+  .inc{font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font:500 14px/1.3 Inter}
+  .list span{display:flex;gap:9px;align-items:center}
+  .list i{width:18px;height:18px;border-radius:50%;background:var(--field);flex:none;position:relative}
+  .list i::after{content:"";position:absolute;left:5px;top:4px;width:5px;height:8px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+  .btn{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:var(--field);color:#fff;border-radius:999px;padding:11px 20px;font:600 14px Inter;text-decoration:none}
+  .dia{position:relative;aspect-ratio:4/3;border-radius:20px;background:var(--box);overflow:hidden}
+  .dia .hub{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 46px rgba(232,32,42,.16)}
+  .dia .hub::after{content:"";position:absolute;inset:18px;border:2.5px solid #fff;border-radius:6px}
+  .dia .lb{position:absolute;transform:translate(-50%,-50%);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font:600 12px Inter;white-space:nowrap}
+  .dia .ln{position:absolute;left:50%;top:50%;height:0;border-top:1.6px dashed var(--brand);opacity:.55;transform-origin:0 0}
+  /* playing-card corner index: the suit, top-left and (turned) bottom-right */
+  .pip{position:absolute;font:800 22px/1 Figtree;color:var(--brand);left:18px;top:14px;display:grid;justify-items:center;line-height:.95}
+  .pip b{font-size:15px}
+  .pip.r{left:auto;top:auto;right:18px;bottom:14px;transform:rotate(180deg)}
+  .pip.blk{color:var(--fg)}
+
+  /* 1 · Dealt hand: a card arrives tilted from the bottom right and straightens as it lands; the ones underneath fan a touch */
+  .deal .card{transform:translateX(calc((1 - var(--enter)) * 90px)) rotate(calc((1 - var(--enter)) * -7deg + var(--tilt) * var(--cov))) scale(calc(1 - .03 * var(--depth)))}
+
+  /* 2 · Flip to the back: a covered card turns over, so the deck above shows red velvet backs */
+  .flip .stack{perspective:1800px}
+  .flip .card{background:none;box-shadow:none;padding:0;display:block;transform-style:preserve-3d;transform:rotateY(calc(var(--cov) * 180deg)) scale(calc(1 - .03 * var(--depth)))}
+  .flip .face,.flip .back{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
+  .flip .face{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:36px 42px;background:var(--card)}
+  .flip .card:nth-child(2n) .face .txt{order:2}
+  .flip .back{transform:rotateY(180deg);background:
+      radial-gradient(circle at 50% 0,rgba(255,255,255,.18),transparent 55%),
+      repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 9px,transparent 9px 18px),
+      repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 9px,transparent 9px 18px),
+      linear-gradient(160deg,var(--velvet1),var(--velvet2))}
+  .flip .back::before{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.55);border-radius:16px}
+  .flip .back::after{content:"★";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 72px/1 Figtree;color:rgba(255,255,255,.9)}
+  .flip .back .pip{color:#fff}
+
+  /* 3 · Fanned deck: covered cards slide out alternately left and right, like a hand spread on the table */
+  .fan .card{transform-origin:50% 130%;transform:translateX(calc(var(--side) * var(--depth) * 26px)) rotate(calc(var(--side) * var(--depth) * 2.4deg)) scale(calc(1 - .02 * var(--depth)))}
+
+  /* 4 · Index tabs: every covered card keeps a labelled strip, so the deck reads as six named tabs */
+  .tabs .card{--step:46px;transform:scale(calc(1 - .012 * var(--depth)))}
+  .tabs .tab{position:absolute;left:0;right:0;top:0;height:46px;background:var(--card);box-shadow:0 1px 0 var(--line);display:flex;align-items:center;gap:12px;padding:0 42px;font:800 15px Figtree;opacity:clamp(0, calc((var(--cov) - .12) * 4), 1);border-radius:26px 26px 0 0}
+  .tabs .tab b{color:var(--brand);font:800 18px/1 Figtree}
+  .tabs .tab s{text-decoration:none;color:var(--muted);font:600 12px Inter;letter-spacing:.1em;margin-left:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Services stack · playing-card scroll variants</h1>
+      <p>Four ways the service panels can stack while you scroll, each with a card-table flavour. Scroll <em>inside</em> each box. The words are the live site's; the corner suits are the only addition.</p>
+    </div>
+    <button class="tg" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme?'':'dark'">Light / Dark</button>
+  </div>
+
+  <section class="v"><h2><small>1</small>Dealt hand</h2>
+    <p>The next card comes in from the bottom right, tilted like a card being dealt, and straightens as it lands on the pile. Cards underneath lean a little left and right, so the peeking edges read as a fanned hand rather than a stack of boxes.</p>
+    <p class="hint">Scroll inside</p>
+    <div class="scroller deal" data-stack></div>
+  </section>
+
+  <section class="v"><h2><small>2</small>Flip to the back</h2>
+    <p>As a card is covered it turns over, so everything above the card on show is red velvet backs with the star. Strongest casino feel; the shrink keeps the backs visible as a deck.</p>
+    <p class="hint">Scroll inside</p>
+    <div class="scroller flip" data-stack></div>
+  </section>
+
+  <section class="v"><h2><small>3</small>Fanned deck</h2>
+    <p>Covered cards slide out alternately to the left and right and tilt a few degrees, like a hand spread on the table. The one on show is always straight.</p>
+    <p class="hint">Scroll inside</p>
+    <div class="scroller fan" data-stack></div>
+  </section>
+
+  <section class="v"><h2><small>4</small>Index tabs</h2>
+    <p>Each covered card keeps a labelled strip with its suit and name, so the pile is six named tabs you can read at a glance. Calmest of the four; it also answers the "unfinished" feeling, because the stack explains itself.</p>
+    <p class="hint">Scroll inside</p>
+    <div class="scroller tabs" data-stack></div>
+  </section>
+</div>
+
+<script>
+const T = { kicker:'Service Groups', title:'Explore the system by functional area.', sub:'Each area represents a group of services that define how your platform operates.', includes:'Includes', cta:'Explore model' };
+const G = [
+  { name:'Platform Core', text:'Authentication, configuration, localisation, and system logic.', inc:['Authentication','Configuration','Localisation','System logic'] },
+  { name:'Wallet, Payments, and Transactions', text:'Balance logic, cashier operations, and payment processing.', inc:['Accounting','Cashier','Payment Integrations','Payment GC'] },
+  { name:'Engagement, Retention, and Communication', text:'Player communication, CRM, and retention tools.', inc:['Messaging','Notifications','Bonus','CRM','Telegram','Intercom'] },
+  { name:'Betting and Gaming Operations', text:'Sportsbook and casino logic.', inc:['Tickets','Sports Bets','Casino Control','Winners'] },
+  { name:'Compliance, Reporting, and Oversight', text:'Verification, reporting, and operational monitoring.', inc:['Reporting','Report Calculator','KYC (Sumsub)'] },
+  { name:'Interfaces and Experience Layer', text:'The visible and operational interfaces.', inc:['Website','Admin Panel'] }
+];
+const SUITS = ['♠','♥','♣','♦','♠','♥'];
+const RANKS = ['A','K','Q','J','10','9'];
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function diagram(g){
+  const n = g.inc.length, R = 38; // percent radius
+  let s = '<div class="dia">';
+  g.inc.forEach((it,k)=>{
+    const a = -Math.PI/2 + k*2*Math.PI/n;
+    const x = 50 + Math.cos(a)*R*1.15, y = 50 + Math.sin(a)*R;
+    const len = Math.hypot(Math.cos(a)*R*1.15*4, Math.sin(a)*R*3);
+    s += `<div class="ln" style="width:${len}%;transform:rotate(${a}rad)"></div>`;
+    s += `<div class="lb" style="left:${x}%;top:${y}%">${esc(it)}</div>`;
+  });
+  return s + '<div class="hub"></div></div>';
+}
+function face(g,i){
+  const red = SUITS[i]==='♥'||SUITS[i]==='♦';
+  return `<span class="pip ${red?'':'blk'}"><b>${RANKS[i]}</b>${SUITS[i]}</span>
+    <div class="txt"><h3>${esc(g.name)}</h3><p>${esc(g.text)}</p><span class="inc">${T.includes}</span>
+      <div class="list">${g.inc.map(x=>`<span><i></i>${esc(x)}</span>`).join('')}</div>
+      <a class="btn" href="#">${T.cta} →</a></div>
+    ${diagram(g)}
+    <span class="pip r ${red?'':'blk'}"><b>${RANKS[i]}</b>${SUITS[i]}</span>`;
+}
+document.querySelectorAll('[data-stack]').forEach(sc=>{
+  const flip = sc.classList.contains('flip'), tabs = sc.classList.contains('tabs');
+  sc.innerHTML = `<div class="lead"><div class="k">${T.kicker}</div><h3>${T.title}</h3><p>${T.sub}</p></div>
+    <div class="stack">${G.map((g,i)=>`<article class="card" style="--i:${i}">${
+      flip ? `<div class="face">${face(g,i)}</div><div class="back"><span class="pip"><b>${RANKS[i]}</b>${SUITS[i]}</span><span class="pip r"><b>${RANKS[i]}</b>${SUITS[i]}</span></div>`
+           : face(g,i) + (tabs ? `<div class="tab"><b>${SUITS[i]}</b>${esc(g.name)}<s>0${i+1} / 06</s></div>` : '')
+    }</article>`).join('')}</div>
+    <div class="after"><div class="k">Additional Services</div><h3>Add what you need,<br>when you need it.</h3></div>`;
+  const cards = [...sc.querySelectorAll('.card')];
+  const step = tabs ? 46 : 12;
+  function update(){
+    const sr = sc.getBoundingClientRect(), H = sr.height;
+    const r = cards.map(c=>{ const b=c.getBoundingClientRect(); return {top:b.top-sr.top, bottom:b.bottom-sr.top, h:b.height}; });
+    let depth = 0;
+    for (let i = cards.length-1; i >= 0; i--){
+      const stuck = 24 + i*step;
+      const enter = Math.min(1, Math.max(0, 1 - (r[i].top - stuck) / Math.max(1, H - stuck)));
+      const nx = r[i+1];
+      const cov = nx ? Math.min(1, Math.max(0, (r[i].bottom - nx.top) / r[i].h)) : 0;
+      depth = depth*cov + cov;
+      cards[i].style.setProperty('--enter', enter.toFixed(3));
+      cards[i].style.setProperty('--cov', cov.toFixed(3));
+      cards[i].style.setProperty('--depth', depth.toFixed(3));
+    }
+  }
+  let raf = 0;
+  sc.addEventListener('scroll', ()=>{ if(!raf) raf = requestAnimationFrame(()=>{raf=0;update();}); }, {passive:true});
+  update();
+});
+</script>
+</body>
+</html>

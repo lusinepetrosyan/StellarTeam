@@ -428,3 +428,24 @@
 	animation-duration: 0.5s;
 	animation-timing-function: ease-in-out;
 }
+
+/* ---- TEST ONLY: hero test variants (/hero/n). The nav sits transparent on the colour field until the page is scrolled. ---- */
+html[data-hero-field='red'] nav[data-scrolled='false'],
+html[data-hero-field='dark'] nav[data-scrolled='false'] {
+	background: transparent;
+	border-color: transparent;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+html[data-hero-field='red'] nav[data-scrolled='false'] {
+	--color-fg: #fff;
+	--color-brand: #fff;
+	--color-disc-fg: #fff;
+	--color-line: rgb(255 255 255 / 0.35);
+	--color-tile: transparent;
+	--color-ink: #fff;
+}
+html[data-hero-field='red'] nav[data-scrolled='false'] a[href$='/contact'] {
+	background: #fff;
+	color: #141a16;
+}
