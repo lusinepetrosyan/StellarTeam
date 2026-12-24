@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot host</title>
+<meta name="claude:search" content="Animated hero page for Stellar Team, an iGaming team. A large red robot face looks at the cursor through an LED screen that changes expression.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#f3f2ef;--ink:#14110f;--body:Outfit}
+h1{font:900 clamp(46px,8.6vw,150px)/.9 Outfit,sans-serif;letter-spacing:-.045em;display:flex;justify-content:space-between;padding:clamp(8px,3vh,36px) clamp(16px,3.4vw,52px) 0;gap:20px}
+h1 span:last-child{text-align:right}
+.bot{position:absolute;left:50%;bottom:-3%;height:min(80%,72vw);translate:-50% 0;z-index:-1;aspect-ratio:1/1}
+.bot svg{width:100%;height:100%;overflow:visible}.bot canvas{position:absolute;left:18.5%;top:42%;width:63%;height:23.4%;cursor:pointer}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 clamp(16px,3.4vw,52px) clamp(20px,4vh,44px)}
+.foot p{max-width:15em;font-size:20px;line-height:1.3}
+.side{display:grid;gap:12px;justify-items:end}.btn{background:#14110f;color:#fff}.btn.alt{background:#fff;color:#14110f;box-shadow:none}
+.ground{position:absolute;inset:auto 0 0;height:19%;background:#e2001a;z-index:-2}.foot p{color:#fff}
+@media(max-width:820px){.bot{height:58vw;bottom:16%}.ground{height:32%}}
+@media(max-width:560px){h1{display:block;font-size:14.5vw}h1 span{display:block;text-align:left!important}.bot{height:auto;width:98vw;bottom:auto;top:calc(88px + 50vw)}.ground{height:37%}.foot{display:block}.foot p{max-width:24em;margin-bottom:16px}.side{justify-items:start;display:flex;flex-wrap:wrap}}
+</style></head><body><main class="hero"><nav></nav>
+<h1><span>Hello,<br>player.</span><span>Stellar<br>Team.</span></h1>
+<div class="ground"></div>
+<div class="bot"><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset=".45" stop-color="#e2001a"/><stop offset="1" stop-color="#8f0012"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fafafa"/><stop offset="1" stop-color="#a9a7a4"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="h"><path id="hp" d="M88 300C88 168 176 110 300 110s212 58 212 190v58c0 96-60 150-150 160H238c-90-10-150-64-150-160z"/></clipPath></defs>
+<g id="ant"><path d="M300 120V52" stroke="#14110f" stroke-width="12"/><g id="st" transform="translate(300 34)"></g></g>
+<path d="M150 600c6-60 44-86 90-92h120c46 6 84 32 90 92z" fill="#14110f"/><path d="M215 505h170v26H215zM205 543h190v20H205z" fill="#4a4542"/>
+<g><rect x="34" y="244" width="70" height="146" rx="30" fill="#cfccc8"/><rect x="496" y="244" width="70" height="146" rx="30" fill="#b3b0ad"/><rect x="50" y="268" width="26" height="98" rx="13" fill="#14110f"/><rect x="524" y="268" width="26" height="98" rx="13" fill="#14110f"/></g>
+<use href="#hp" fill="url(#a)"/>
+<g clip-path="url(#h)"><path d="M430 90c60 60 74 220 20 440h90V90z" fill="#7a0010" opacity=".45"/><path d="M286 100h28v130h-28z" fill="#fff"/><path d="M120 250C128 172 190 134 270 130c-70 22-116 62-122 128z" fill="url(#g)"/><path d="M88 440h424" stroke="#7a0010" stroke-width="5"/></g>
+<rect x="96" y="238" width="408" height="168" rx="76" fill="url(#b)"/><rect x="107" y="249" width="386" height="146" rx="66" fill="#0c0a0a"/>
+<g fill="#14110f"><rect x="226" y="456" width="148" height="10" rx="5"/><rect x="242" y="476" width="116" height="10" rx="5"/></g>
+<g fill="#5c000c"><circle cx="150" cy="462" r="8"/><circle cx="450" cy="462" r="8"/></g>
+<path d="M130 300c6-24 24-36 52-38h180l-40 24H176c-22 0-34 8-46 14z" fill="#fff" opacity=".1"/>
+</svg><canvas role="img" aria-label="LED face. Click to change expression"></canvas></div>
+<div class="foot"><p>The people and machines behind your next favourite casino game.</p>
+<div class="side"><a class="btn" href="#" data-f="star">Work with us</a><button class="btn alt" data-f="win" id="face">Change my mood</button></div></div>
+</main><script src="base.js"></script><script>{
+document.getElementById('st').innerHTML=`<path d="M${starPts(30,14).map(p=>p.join(' ')).join('L')}Z" fill="#e2001a" stroke="#e2001a" stroke-width="6" stroke-linejoin="round"/>`;
+const c=document.querySelector('.bot canvas'),x=c.getContext('2d'),W=54,H=20;let mood='look',until=0;
+const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d',{willReadFrequently:true});
+const moods=['star','win','happy','heart','text'];let mi=0;
+const set=(f,s=2.6)=>{mood=f;until=performance.now()+s*1000};
+document.querySelectorAll('[data-f=star]').forEach(b=>{b.onpointerenter=()=>set('star',1e4);b.onpointerleave=()=>mood='look'});
+document.getElementById('face').onclick=c.onclick=()=>{set(moods[mi++%moods.length],mi%5?2.8:5)};
+const star=(X,Y,R)=>{q.beginPath();starPts(R,R*.45,X,Y).forEach(p=>q.lineTo(...p));q.fill()};
+loop(t=>{const{w,h}=fit(c,2);if(performance.now()>until)mood='look';
+ q.clearRect(0,0,W,H);q.fillStyle='#fff';const r=c.getBoundingClientRect(),
+ dx=m.px<0?Math.sin(t*.8)*5:Math.max(-8,Math.min(8,(m.px-r.x-r.width/2)/55)),dy=m.px<0?0:Math.max(-3,Math.min(3,(m.py-r.y-r.height/2)/70));
+ const E=[W/2-11,W/2+11];
+ if(mood=='look'){const bl=(t%3.7)<.14?.12:1;E.forEach(X=>{q.beginPath();q.ellipse(X+dx,H/2+dy,4.2,6*bl+.5,0,0,7);q.fill()})}
+ if(mood=='star')E.forEach(X=>star(X,H/2+.8,8.5+Math.sin(t*8)));
+ if(mood=='happy'){q.strokeStyle='#fff';q.lineWidth=2.8;E.forEach(X=>{q.beginPath();q.arc(X,H/2+4,6,Math.PI,0);q.stroke()})}
+ if(mood=='heart')E.forEach(X=>{const s=1+.12*Math.sin(t*9);q.beginPath();q.arc(X-3*s,7,3.6*s,0,7);q.arc(X+3*s,7,3.6*s,0,7);q.fill();q.beginPath();q.moveTo(X-6.4*s,8.6);q.lineTo(X,16.5*s);q.lineTo(X+6.4*s,8.6);q.fill()});
+ if(mood=='win'){q.font='900 18px Outfit,sans-serif';q.textAlign='center';q.textBaseline='middle';const k=Math.sin(t*10)*1.2;['7','7','7'].forEach((s,i)=>q.fillText(s,W/2+(i-1)*13,H/2+1.5+(i%2?k:-k)))}
+ if(mood=='text'){q.font='900 17px Outfit,sans-serif';q.textBaseline='middle';const s='STELLAR TEAM',L=q.measureText(s).width+W;q.fillText(s,W-(t*26)%L,H/2+1.5)}
+ const a=q.getImageData(0,0,W,H).data,s=Math.min(c.width/W,c.height/H);x.clearRect(0,0,c.width,c.height);
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const v=a[(j*W+i)*4+3]/255;if((i<3||i>W-4)&&(j<3||j>H-4)&&!v)continue;x.fillStyle=v>.35?(mood=='star'||mood=='win'?'#ffe9ea':'#fff'):'#2b2422';if(v>.35)x.globalAlpha=.4+v*.6;x.beginPath();x.arc((i+.5)*s,(j+.5)*s,s*(v>.35?.44:.2),0,7);x.fill();x.globalAlpha=1}
+});
+}</script></body></html>

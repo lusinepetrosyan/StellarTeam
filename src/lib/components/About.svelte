@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { useI18n } from '../i18n';
+	import { reveal } from '../reveal';
 
 	const i18n = useI18n();
 	const t = $derived(i18n.t.about);
@@ -27,7 +28,7 @@
 			{t.sub}
 		</p>
 
-		<div class="mt-[calc(var(--u)*2)] grid w-full max-w-[1180px] grid-cols-3 gap-[calc(var(--u)*1.4)] text-left max-[720px]:mt-[5cqw] max-[720px]:grid-cols-1 max-[720px]:gap-[3cqw]">
+		<div {@attach reveal('deal')} class="mt-[calc(var(--u)*2)] grid w-full max-w-[1180px] grid-cols-3 gap-[calc(var(--u)*1.4)] text-left max-[720px]:mt-[5cqw] max-[720px]:grid-cols-1 max-[720px]:gap-[3cqw]">
 			{#each points as point (point.title)}
 				<div class={card}>
 					<span

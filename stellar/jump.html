@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyperjump</title>
+<meta name="claude:search" content="Animated hero page for Stellar Team, an iGaming team. A cockpit view through a teal tunnel of gates; hold the button to charge a jump to a new destination.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#00323a;--ink:#eafff8;--body:Oxanium;--r:6px}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.dash{position:absolute;inset:auto 0 0;height:31%;width:100%;z-index:-1}
+.copy{text-align:center;margin:auto;padding:0 16px 25vh}
+h1{font:800 clamp(38px,6.4vw,104px)/.95 Oxanium,sans-serif;letter-spacing:-.045em;margin-bottom:16px}
+.copy p{font-size:20px;max-width:28em;margin:auto}
+.panel{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,40px);display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:end;padding:0 clamp(16px,5vw,80px)}
+.panel>:first-child{font-size:18px;line-height:1.35}.panel>:last-child{justify-self:end}
+#jump{position:relative;width:clamp(128px,13vw,176px);aspect-ratio:1;border-radius:50%;border:0;background:conic-gradient(#eafff8 calc(var(--p,0)*1%),#0b5058 0);touch-action:none;user-select:none;-webkit-user-select:none}
+#jump span{position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 40% 25%,#ff9d83,#ff5538 55%,#c92d14);display:grid;place-content:center;font-weight:800;font-size:20px;line-height:1.1;color:#2b0700;box-shadow:inset 0 -8px 0 #a3200b}
+#jump:active span{inset:12px;box-shadow:inset 0 -3px 0 #a3200b}
+.btn{background:#eafff8;color:#00323a}
+@media(max-width:820px){.panel{grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px}.panel>:first-child{display:none}.panel>:last-child{justify-self:center}.dash{height:36%}.copy{padding-bottom:36vh}}
+</style></head><body><main class="hero"><nav></nav><canvas aria-hidden="true"></canvas>
+<svg class="dash" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40L330 96 430 60H1010L1110 96 1440 40V280H0z" fill="#001d22"/><path d="M0 40L330 96 430 60H1010L1110 96 1440 40" fill="none" stroke="#1b7d84" stroke-width="5"/><path d="M0 74L322 128 430 92H1010L1118 128 1440 74V280H0z" fill="#00272e"/><g fill="#0b5058"><path d="M470 74h70l-6 8h-70zM900 74h70l6 8h-70z"/></g></svg>
+<div class="copy"><h1 id="h">Ready, Stellar Team</h1><p id="s" aria-live="polite">Your seat in the next generation of iGaming. Hold the button to jump.</p></div>
+<div class="panel"><div id="where">Next stop<br><b>Slots</b></div><button id="jump"><span>Hold<br>to jump</span></button><a class="btn" href="#">Join the crew</a></div>
+</main><script src="base.js"></script><script>{
+const stops=[['Slots','Worlds that spin','Characters, stories and features built around the reel.'],['Crash games','Hold your nerve','Fast rounds, clean interfaces and one big decision.'],['Live casino','Tables with a pulse','Real hosts, robotic precision and broadcast graphics.'],['Home','Ready, Stellar Team','Your seat in the next generation of iGaming. Hold the button to jump.']];
+const c=document.querySelector('canvas'),x=c.getContext('2d'),b=document.getElementById('jump'),$=i=>document.getElementById(i);
+let i=0,hold=0,p=0,sp=.35,flash=0,z=0,roll=0;const N=22,stars=Array.from({length:240},()=>[Math.random()*6.283,.35+Math.random()*2.2,Math.random()*N,Math.random()]);
+const on=()=>hold=1,off=()=>hold=0;b.onpointerdown=on;addEventListener('pointerup',off);addEventListener('pointercancel',off);b.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();on()}};b.onkeyup=off;b.oncontextmenu=e=>e.preventDefault();if(RM)b.onclick=arrive;
+function arrive(){const s=stops[i];i=(i+1)%4;$('h').textContent=s[1];$('s').textContent=s[2];$('where').querySelector('b').textContent=stops[i][0];flash=1;hold=0;p=0}
+const mixc=(a,b,t)=>`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*t))})`;
+loop((t,dt)=>{const{d,w,h}=fit(c,2);p=hold?Math.min(100,p+dt*62):Math.max(0,p-dt*90);b.style.setProperty('--p',p);if(p>=100)arrive();
+ sp+=((hold?1+p*.11:.9)-sp)*(1-Math.exp(-dt*4));z+=sp*dt;flash*=Math.exp(-dt*2.6);roll+=dt*(.05+sp*.018);
+ x.setTransform(d,0,0,d,0,0);x.fillStyle='#8ff0dc';x.fillRect(0,0,w,h);
+ const sh=hold?p*.05:0,cx=w/2-m.x*w*.05+(Math.random()-.5)*sh,cy=h*.38-m.y*h*.05+(Math.random()-.5)*sh,R=Math.max(w,h)*.5;
+ // Gates: painted far to near, each is a flat plate with an octagonal opening
+ const f=z%1,k0=Math.floor(z);
+ for(let n=N;n>=0;n--){const q=n+1-f;if(q<.16)continue;const id=k0+n,s=R*1.15/q,far=Math.min(1,q/13),bend=q*q*.0016,X=cx+Math.sin(t*.3)*w*bend*.5,Y=cy+Math.cos(t*.23)*h*bend*.3,a=roll*.5+id*.09+Math.PI/8;
+  x.fillStyle=id%6==0?mixc([255,92,60],[143,240,220],far**1.3):mixc(id%2?[0,56,64]:[0,42,50],[143,240,220],far**1.1);
+  x.beginPath();x.rect(0,0,w,h);for(let e=8;e>=0;e--){const A=a+e*Math.PI/4;x.lineTo(X+Math.cos(A)*s,Y+Math.sin(A)*s)}x.closePath();
+  // spokes: small notches give the gates a machined edge
+  x.fill('evenodd');x.strokeStyle=mixc(id%6==0?[255,200,180]:[32,140,146],[143,240,220],far);x.lineWidth=Math.max(.6,5/q);x.beginPath();for(let e=0;e<=8;e++){const A=a+e*Math.PI/4;x.lineTo(X+Math.cos(A)*s,Y+Math.sin(A)*s)}x.stroke();
+  x.fillStyle=mixc([32,140,146],[143,240,220],far);for(let e=0;e<8;e++){const A=a+(e+.5)*Math.PI/4,r=s*1.02;x.save();x.translate(X+Math.cos(A)*r,Y+Math.sin(A)*r);x.rotate(A);x.fillRect(0,-s*.1,s*.07,s*.2);x.restore()}}
+ x.lineCap='round';for(const s of stars){let q=(s[2]-z*1.6)%N;if(q<0)q+=N;q+=.15;const r=R*.32*s[1]/q,q2=q+.05+sp*.09,r2=R*.32*s[1]/q2,C=Math.cos(s[0]),S=Math.sin(s[0]);if(r>R*2)continue;x.strokeStyle=s[3]>.85?'#ff8a6b':'#eafff8';x.globalAlpha=Math.min(1,2.6/q);x.lineWidth=Math.min(4,3/q+.4);x.beginPath();x.moveTo(cx+C*r,cy+S*r);x.lineTo(cx+C*r2,cy+S*r2);x.stroke()}
+ x.globalAlpha=1;
+ // Calm, darker zone behind the headline
+ const g=x.createRadialGradient(w/2,h*.4,0,w/2,h*.4,Math.max(w*.42,h*.36));g.addColorStop(0,`rgba(0,38,45,${.7-Math.min(.5,sp*.03)})`);g.addColorStop(.55,`rgba(0,38,45,.46)`);g.addColorStop(1,'rgba(0,38,45,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+ const g2=x.createLinearGradient(0,0,0,110);g2.addColorStop(0,'rgba(0,30,36,.85)');g2.addColorStop(1,'rgba(0,30,36,0)');x.fillStyle=g2;x.fillRect(0,0,w,110);
+ if(flash>.02){x.fillStyle=`rgba(234,255,248,${flash})`;x.fillRect(0,0,w,h)}
+ $('h').style.transform=`scale(${1+(hold?p*.0012:0)})`});
+}</script></body></html>

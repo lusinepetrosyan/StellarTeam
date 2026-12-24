@@ -3,7 +3,7 @@ import type { Dict } from './en';
 // Turkish text. Everything is in Turkish (formal "siz"); only brand and product names stay as they are: Stellar Team, iGaming, Sumsub, Telegram, Intercom, Payment GC.
 export const tr: Dict = {
 	meta: {
-		title: 'Stellar Team – Modüler iGaming Platformu',
+		title: 'iGaming Platform Sağlayıcısı | Kaynak Kodunuza Sahip Olun',
 		description: 'Stellar Team, tam kaynak kod sahipliği sunan modüler bir iGaming sistemi sağlar. Bağımsız olarak veya uzman desteğiyle işletin.'
 	},
 	models: {
@@ -98,6 +98,7 @@ export const tr: Dict = {
 	},
 	hero: {
 		starLabel: 'Ufuk çizgisinde beş parçadan birleşen Stellar yıldızı',
+		title: 'iGaming Platform Sağlayıcısı',
 		headline: ['Platformunuzu', 'Anlayın. Sonra', 'Nasıl İşleteceğinize', 'Karar Verin.'],
 		sub: 'Tam kaynak kod sahipliği. Modüler mimari. Bağımsız olarak veya uzman desteğiyle işletin.',
 		primary: 'Hizmetleri keşfedin',
@@ -160,6 +161,11 @@ export const tr: Dict = {
 				text: 'Ödeme, müşteri doğrulama, iletişim ve analiz araçları açık entegrasyonlar üzerinden bağlanır. Sizin altyapınız, sizin seçimleriniz, sağlayıcıya bağımlılık yok.'
 			}
 		]
+	},
+	jump: {
+		next: 'Sıradaki durak',
+		hold: ['Basılı', 'tutun'],
+		home: 'Başlangıç' // the other texts come from hero and extra.slides
 	},
 	operate: {
 		kicker: 'Nasıl İşletirsiniz',

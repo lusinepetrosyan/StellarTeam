@@ -2,8 +2,8 @@
 	import { onMount } from 'svelte';
 	import About from '#lib/components/About.svelte';
 	import AdditionalServices from '#lib/components/AdditionalServices.svelte';
-	import Hero from '#lib/components/Hero.svelte';
 	import HowYouOperate from '#lib/components/HowYouOperate.svelte';
+	import HyperJump from '#lib/components/HyperJump.svelte'; // the hero; the earlier one is Hero.svelte (still used by /hero/n)
 	import Resources from '#lib/components/Resources.svelte';
 	import ReachOut from '#lib/components/ReachOut.svelte';
 	import TechStack from '#lib/components/TechStack.svelte';
@@ -19,7 +19,7 @@
 	});
 </script>
 
-<Hero />
+<HyperJump />
 <About />
 <Services {tone} />
 <AdditionalServices {tone} />

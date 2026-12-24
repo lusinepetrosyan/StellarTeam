@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Particle signal</title>
+<meta name="claude:search" content="Animated hero page for Stellar Team, an iGaming team. Thousands of white and red points on black reshape into a star, a spade, a robot and a seven.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Geist:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#050505;--ink:#fff;--body:Geist;--r:4px}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.copy{margin:auto 0;padding:20px clamp(16px,3.4vw,52px);width:min(47%,680px)}
+h1{font:400 clamp(30px,3.7vw,62px)/1.16 Michroma,sans-serif;letter-spacing:-.03em;margin-bottom:24px}
+.copy p{font-size:19px;color:#c9c9c9;max-width:27em;margin-bottom:30px}
+.btn{background:#ff1f2d;color:#fff}
+.shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #444;margin:0 clamp(16px,3.4vw,52px)}
+.shapes button{background:none;border:0;border-top:3px solid transparent;margin-top:-2px;text-align:left;padding:18px 12px 24px 0;font-weight:700;font-size:18px;color:#a5a5a5}
+.shapes button span{display:block;font-weight:400;font-size:15px}
+.shapes button[aria-pressed=true]{color:#fff;border-color:#ff1f2d}.shapes button:hover{color:#fff}
+@media(max-width:820px){.copy{width:auto;margin:auto 0 0;padding-top:44vh}.shapes{grid-template-columns:repeat(2,minmax(0,1fr))}.shapes button{padding:12px 10px 12px 0}}
+</style></head><body><main class="hero"><nav></nav><canvas aria-hidden="true"></canvas>
+<div class="copy"><h1>One team. Every form of play.</h1><p>Stellar Team turns ideas into slots, card games and playful machines, then keeps them running.</p><div class="row"><a class="btn" href="#">Start a project</a><a class="btn alt" href="#">Watch the reel</a></div></div>
+<div class="shapes"></div>
+</main><script src="base.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const names=[['Star','Who we are'],['Spade','Card and table games'],['Machine','Automation and AI'],['Seven','Slots']];
+const box=document.querySelector('.shapes');box.innerHTML=names.map(([a,b],i)=>`<button data-i="${i}" aria-pressed="${!i}">${a}<span>${b}</span></button>`).join('');
+const N=innerWidth<820?12000:26000,S=300,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d',{willReadFrequently:true});
+const draw=[()=>{g.beginPath();starPts(140,62,150,158).forEach(p=>g.lineTo(...p));g.closePath();g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.roundRect(88,130,124,44,22);g.fill();g.globalCompositeOperation='source-over';for(const x of[124,176]){g.beginPath();g.arc(x,152,13,0,7);g.fill()}},
+()=>{g.beginPath();g.moveTo(150,14);g.bezierCurveTo(170,70,276,120,276,186);g.bezierCurveTo(276,244,196,254,164,210);g.lineTo(190,286);g.lineTo(110,286);g.lineTo(136,210);g.bezierCurveTo(104,254,24,244,24,186);g.bezierCurveTo(24,120,130,70,150,14);g.fill()},
+()=>{g.beginPath();g.roundRect(48,74,204,160,46);g.fill();g.fillRect(145,30,10,50);g.beginPath();g.arc(150,26,15,0,7);g.fill();g.beginPath();g.roundRect(16,122,22,66,11);g.roundRect(262,122,22,66,11);g.fill();g.fillRect(104,246,92,14);g.fillRect(84,268,132,16);g.globalCompositeOperation='destination-out';g.beginPath();g.roundRect(72,108,156,64,32);g.fill();for(let i=0;i<5;i++)g.fillRect(104+i*20,194,12,18);g.globalCompositeOperation='source-over';for(const x of[112,188]){g.beginPath();g.arc(x,140,17,0,7);g.fill()}},
+()=>{g.beginPath();[[44,24],[258,24],[258,82],[168,280],[92,280],[180,92],[96,92],[96,118],[44,118]].forEach(p=>g.lineTo(...p));g.fill()}];
+const sets=draw.map(f=>{g.clearRect(0,0,S,S);f();const a=g.getImageData(0,0,S,S).data,pts=[];for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(a[(y*S+x)*4+3]>128){const e=x<3||y<3||x>S-4||y>S-4||!a[(y*S+x-3)*4+3]||!a[(y*S+x+3)*4+3]||!a[((y-3)*S+x)*4+3]||!a[((y+3)*S+x)*4+3];pts.push([x,y]);if(e)for(let k=0;k<7;k++)pts.push([x,y])}
+ const o=new Float32Array(N*3);for(let i=0;i<N;i++){const p=pts[Math.random()*pts.length|0],side=Math.random();o[i*3]=(p[0]+Math.random()-150)/75;o[i*3+1]=-(p[1]+Math.random()-150)/75;o[i*3+2]=(side<.25?-.2:side<.85?.2:(Math.random()-.5)*.4)}return o});
+const c=document.querySelector('canvas'),R=new THREE.WebGLRenderer({canvas:c,antialias:false,alpha:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,50);cam.position.z=8;
+const G=new THREE.BufferGeometry(),seed=new Float32Array(N*3).map(()=>Math.random());
+G.setAttribute('position',new THREE.BufferAttribute(sets[0].slice(),3));G.setAttribute('to',new THREE.BufferAttribute(sets[0].slice(),3));G.setAttribute('seed',new THREE.BufferAttribute(seed,3));
+const U={k:{value:0},t:{value:0},s:{value:1},mp:{value:new THREE.Vector2(9,9)},burst:{value:1}};
+const M=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthTest:false,vertexShader:`attribute vec3 to,seed;uniform float k,t,s,burst;uniform vec2 mp;varying float r,a;
+void main(){float q=smoothstep(0.,1.,clamp(k*1.6-seed.x*.6,0.,1.));vec3 p=mix(position,to,q);float f=sin(q*3.1416);vec3 d=seed-.5;
+p+=normalize(d)*(f*1.5+burst*(3.+6.*seed.y));p+=.018*vec3(sin(t*1.3+seed.x*40.),cos(t*1.1+seed.y*40.),sin(t+seed.z*40.));
+if(seed.z>.93)p+=d*vec3(3.4,3.4,2.)*(1.+.12*sin(t*.6+seed.x*9.));
+vec4 w=modelMatrix*vec4(p,1.);vec2 v=w.xy-mp;float l=length(v);w.xy+=normalize(v+.001)*.75*exp(-l*l*3.2);
+vec4 e=viewMatrix*w;gl_Position=projectionMatrix*e;gl_PointSize=s*(.7+seed.y*1.25)*(8./-e.z);r=step(.84,seed.x)+exp(-l*l*3.);a=seed.z>.93?.6:.95;}`,
+fragmentShader:`varying float r,a;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(mix(vec3(1.),vec3(1.,.1,.16),min(r,1.)),a);}`});
+const P=new THREE.Points(G,M);P.frustumCulled=false;sc.add(P);
+let cur=0,next=0,auto=performance.now();
+function go(i){if(i==next)return;const a=G.attributes.position,b=G.attributes.to;a.array.set(b.array);b.array.set(sets[i]);a.needsUpdate=b.needsUpdate=true;U.k.value=RM?1:0;next=i;[...box.children].forEach((e,j)=>e.setAttribute('aria-pressed',i==j))}
+box.onclick=e=>{const b=e.target.closest('button');if(b){auto=performance.now()+12000;go(+b.dataset.i)}};
+loop((t,dt)=>{const{d,w,h}=fit(c,2);if(c._new){R.setSize(w*d,h*d,false);c._new=false;cam.aspect=w/h;cam.updateProjectionMatrix();U.s.value=d*(w<820?1.7:Math.max(1.8,h/420))}
+ const v=Math.tan(.314)*8*2,vw=v*w/h,mob=w<=820;P.position.set(mob?0:vw*.24,mob?v*.21:v*.05,0);P.scale.setScalar(mob?Math.min(vw/5.2,.62):Math.min(1.02,vw/8.6));
+ U.t.value=t;U.k.value=Math.min(1,U.k.value+dt/1.7);U.burst.value=RM?0:U.burst.value*Math.exp(-dt*2.6);
+ U.mp.value.set(m.tx*vw/2,-m.ty*v/2);if(m.px<0)U.mp.value.set(99,99);
+ P.rotation.y=Math.sin(t*.5)*.42+m.x*.25;P.rotation.x=m.y*.15;
+ if(!RM&&performance.now()-auto>5200){auto=performance.now();go((next+1)%4)}
+ R.render(sc,cam)});
+}</script></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stellar Team heroes</title>
+<meta name="claude:search" content="Ten animated hero page designs for Stellar Team, an iGaming team. A viewer flips through full-screen live landing pages with a thumbnail dock: a robotic star, LED robot host, slot reels, particles, tiny planet, playing cards, elastic type, hyperjump, chip drop and liquid chrome. A website concept gallery.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#101012;color:#fff;font:500 15px/1.35 Onest,system-ui,sans-serif}
+iframe{flex:1;border:0;width:100%;display:block;background:#101012}
+.dock{display:flex;align-items:center;gap:16px;padding:10px 14px}
+.info{width:270px;flex:none}.info b{display:block;font-size:17px}.info span{color:#c4c4c8;display:block}
+.list{flex:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px}
+.list button{flex:1 0 74px;height:56px;border:0;border-radius:8px;padding:0;background:#333 center/cover;cursor:pointer;opacity:.62;transition:opacity .2s}
+.list button:hover{opacity:1}.list button[aria-current=true]{opacity:1;outline:3px solid #fff}
+.nav{display:flex;gap:8px}.nav button{width:46px;height:46px;border-radius:50%;border:0;background:#2b2b30;cursor:pointer;padding:13px}.nav button:hover{background:#e30613}.nav svg{display:block;width:20px;height:20px}
+button:focus-visible{outline:3px solid #ff5a64;outline-offset:2px}
+@media(max-width:900px){.dock{flex-wrap:wrap;gap:6px 12px}.info{width:auto;flex:1}.list{order:3;flex:1 0 100%}.list button{flex:0 0 66px;height:42px}}
+</style></head><body>
+<iframe id="view" title="Hero page"></iframe>
+<div class="dock"><div class="info" aria-live="polite"><b id="name"></b><span id="note"></span></div><div class="list" id="list"></div>
+<div class="nav"><button id="prev" aria-label="Previous design"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M13 3L6 10l7 7"/></svg></button><button id="next" aria-label="Next design"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M7 3l7 7-7 7"/></svg></button></div></div>
+<script>{
+const P=[['core','Red core','Hold the button to open the star'],['host','Robot host','Click the face to change its mood'],['reels','Seven reels','Pull the lever'],['signal','Particle signal','Choose a shape'],['planet','Tiny planet','Drag to travel'],['cards','Winning hand','Hover or tap a card'],['type','Elastic type','Move across the letters'],['jump','Hyperjump','Hold the red button'],['drop','Drop in','Click to drop chips'],['chrome','Liquid chrome','Move the cursor']];
+const $=i=>document.getElementById(i);let cur=-1;
+$('list').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-label="${i+1}. ${p[1]}" style="background-image:url(thumb-${p[0]}.jpg)"></button>`).join('');
+function show(i,push=true){i=(i+10)%10;if(i==cur)return;cur=i;const p=P[i];$('view').contentWindow.location.replace(p[0]+'.html');$('view').title=p[1];$('name').textContent=`${i+1}. ${p[1]}`;$('note').textContent=p[2];
+ [...$('list').children].forEach((b,j)=>b.setAttribute('aria-current',i==j));const b=$('list').children[i];$('list').scrollTo({left:b.offsetLeft-$('list').offsetLeft-120});if(push)history.replaceState(null,'','#'+p[0])}
+const read=()=>Math.max(0,P.findIndex(p=>'#'+p[0]==location.hash));
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)});addEventListener('hashchange',()=>show(read(),false));show(read(),false);
+}</script></body></html>

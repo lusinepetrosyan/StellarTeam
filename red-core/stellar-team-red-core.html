@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stellar Team</title>
+<meta name="claude:search" content="Animated hero page for Stellar Team, an iGaming team. A black metal robotic star with a living eye floats on a solid red field and opens when held.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&family=Onest:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 var(--body,system-ui),system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.hero{position:relative;min-height:100vh;min-height:100dvh;overflow:clip;display:flex;flex-direction:column;isolation:isolate}
+a{color:inherit}h1,p{margin:0}h1{font-weight:inherit;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+nav{position:relative;z-index:20;display:flex;align-items:center;gap:28px;padding:18px clamp(16px,3.4vw,52px)}
+nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav .logo{gap:10px;font-weight:800;font-size:18px;margin-right:auto;white-space:nowrap}
+nav .logo svg{width:34px;height:34px}
+nav .links{display:flex;gap:28px}
+nav .links a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+nav .go,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:var(--r,999px);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s,color .2s}
+.btn:hover,nav .go:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+nav .menu{display:none;width:48px;height:48px;border:0;background:none;padding:12px}
+nav .menu i{display:block;height:3px;background:currentColor;margin:5px 0}
+.tag{font-size:14px;opacity:.85}
+canvas{display:block}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:99;background:#111;color:#fff;padding:12px 20px;border-radius:12px;font:600 15px system-ui;width:max-content;max-width:90vw}
+@media(max-width:820px){nav .menu{display:block}nav .go{display:none}
+nav .links{display:none;position:absolute;inset:100% 16px auto;flex-direction:column;gap:0;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:16px}
+nav.open .links{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--bg:#e30613;--ink:#fff;--body:Onest}
+.big{position:absolute;inset:0;z-index:-2;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 21.5vw/.86 Unbounded,sans-serif;letter-spacing:-.06em;color:#fff;user-select:none;padding-bottom:11vh}
+.big.out{z-index:1;color:transparent;-webkit-text-stroke:clamp(1.5px,.2vw,3px) #fff;pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y;cursor:grab}
+.foot{margin-top:auto;pointer-events:none;display:flex;justify-content:space-between;align-items:end;gap:32px;padding:0 clamp(16px,3.4vw,52px) clamp(20px,4vh,44px)}
+.foot>*{pointer-events:auto}
+.foot p{font-size:clamp(18px,1.6vw,23px);line-height:1.35;max-width:25em;margin-bottom:20px}
+.btn{background:#0b0809;color:#fff}.hold{background:#fff;color:#0b0809;position:relative;overflow:hidden;user-select:none;touch-action:none}
+@media(max-width:820px){.big{font-size:22vw;padding-bottom:26vh}.foot{display:block}.foot .hold{margin-top:12px}}
+</style></head><body><main class="hero"><nav></nav>
+<h1 class="big">Stellar</h1><canvas aria-label="A robotic star that watches your cursor" role="img"></canvas><div class="big out" aria-hidden="true">Stellar</div>
+<div class="foot" style="z-index:2"><div><p>We are Stellar Team. We design, build and launch iGaming products that players remember.</p><div class="row"><a class="btn" href="#">Meet the team</a></div></div>
+<button class="btn hold">Hold to open the core</button></div>
+</main><script>
+// Shared by all ten pages: navigation, brand mark, animation loop.
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const starPts = (R, r, cx = 0, cy = 0) => Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r : R;
+  return [cx + Math.cos(a) * d, cy + Math.sin(a) * d];
+});
+const MARK = `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round" d="M${starPts(44, 24, 50, 53).map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}Z"/><rect x="27" y="43" width="46" height="17" rx="8.5" fill="var(--bg)"/><circle cx="41" cy="51.500" r="5" fill="currentColor"/><circle cx="59" cy="51.500" r="5" fill="currentColor"/></svg>`;
+const nav = document.querySelector('nav');
+nav.innerHTML = `<a class="logo" href="#">${MARK}Stellar Team</a>
+<button class="menu" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<div class="links">${['Team', 'Games', 'Studio', 'Careers'].map(t => `<a href="#">${t}</a>`).join('')}</div>
+<a class="go" href="#">Contact us</a>`;
+nav.querySelector('.menu').onclick = e => e.currentTarget.setAttribute('aria-expanded', nav.classList.toggle('open'));
+let toastT;
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[href="#"]')) return;
+  e.preventDefault();
+  let t = document.querySelector('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+  t.textContent = 'This link is ready for your next page'; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800);
+});
+// Pointer in -1..1, eased in m.x / m.y
+const m = { x: 0, y: 0, tx: 0, ty: 0, px: -999, py: -999 };
+addEventListener('pointermove', e => { m.px = e.clientX; m.py = e.clientY; m.tx = e.clientX / innerWidth * 2 - 1; m.ty = e.clientY / innerHeight * 2 - 1; });
+function loop(fn) {
+  let last = 0;
+  const step = now => { const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; m.x += (m.tx - m.x) * .07; m.y += (m.ty - m.y) * .07; fn(RM ? 2 : now / 1000, dt); };
+  if (!RM) { const f = n => { step(n); requestAnimationFrame(f); }; requestAnimationFrame(f); return; }
+  // Reduced motion: draw still frames, only after something changes
+  const d = () => requestAnimationFrame(step); d(); setTimeout(d, 400);
+  for (const x of ['pointermove', 'pointerdown', 'pointerup', 'click', 'resize']) addEventListener(x, d);
+}
+function fit(c, max = 2) {
+  const d = Math.min(devicePixelRatio || 1, max), w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c._new = true; }
+  return { d, w, h };
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const c=document.querySelector('canvas'),R=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.z=9;
+// Studio light rig, rendered into a reflection map
+const E=new THREE.Scene(),panel=(col,k,x,y,z,w,h)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k),side:2}));p.position.set(x,y,z);p.lookAt(0,0,0);E.add(p)};
+E.background=new THREE.Color('#060506');panel('#fff',7,-5,5,4,5,2);panel('#ff1018',3,6,-1,2,2,6);panel('#ff1018',4,0,-7,1,8,1.6);panel('#fff',4,5,6,-1,2,6);panel('#fff',2,-7,-1,1,1,7);
+const env=new THREE.PMREMGenerator(R).fromScene(E,.02).texture;S.environment=env;
+const metal=new THREE.MeshStandardMaterial({color:'#141418',metalness:.95,roughness:.24,envMapIntensity:.75,flatShading:true,side:2}),
+ steel=new THREE.MeshStandardMaterial({color:'#d8d8de',metalness:1,roughness:.16}),
+ dark=new THREE.MeshStandardMaterial({color:'#08080a',metalness:.6,roughness:.35});
+const star=new THREE.Group();S.add(star);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),mix=(a,b,t)=>a.clone().lerp(b,t);
+function solid(tris,pull){const g=new THREE.BufferGeometry(),a=[],mid=V(0,0,0);tris.flat().forEach(v=>mid.add(v));mid.divideScalar(tris.length*3);
+ tris.flat().forEach(v=>{const q=v.clone().sub(mid).multiplyScalar(.965);a.push(q.x,q.y,q.z)});g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));g.computeVertexNormals();
+ const o=new THREE.Mesh(g,metal);o.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,8),new THREE.LineBasicMaterial({color:'#ff5a5f',transparent:true,opacity:.55})));o.home=mid;o.dir=V(mid.x,mid.y,0).normalize();o.pull=pull;star.add(o);return o}
+const parts=[],F=V(0,0,.85),B=V(0,0,-.85);
+for(let i=0;i<5;i++){const a=Math.PI/2+i*Math.PI*2/5,T=V(Math.cos(a)*2.35,Math.sin(a)*2.35,0);
+ for(const s of[-1,1]){const b=a+s*Math.PI/5,I=V(Math.cos(b)*1.08,Math.sin(b)*1.08,0),t=.5,f=mix(F,T,t),k=mix(B,T,t),n=mix(I,T,t);
+  parts.push(solid([[f,n,T],[k,T,n],[f,T,k],[f,k,n]],1.5));
+  // body plate starts away from the centre so the eye shows
+  const F2=mix(F,T,.2),B2=mix(B,T,.2);
+  parts.push(solid([[F2,I,n],[F2,n,f],[B2,n,I],[B2,k,n],[F2,f,k],[F2,k,B2],[f,n,k],[F2,B2,I]],.7))}
+ const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1.9,16),steel);p.position.set(Math.cos(a)*1,Math.sin(a)*1,0);p.rotation.z=a-Math.PI/2;star.add(p);
+ const j=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.5,20),dark);j.position.set(Math.cos(a)*.95,Math.sin(a)*.95,0);j.rotation.z=a-Math.PI/2;star.add(j)}
+// The eye
+const eye=new THREE.Group();star.add(eye);eye.position.z=.28;
+eye.add(new THREE.Mesh(new THREE.SphereGeometry(.56,48,32),dark));
+const ring=(r,t,mat,z)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,16,64),mat);o.position.z=z;eye.add(o);return o};
+ring(.5,.07,steel,.3);const lit=new THREE.MeshBasicMaterial({color:'#ff2a2f',toneMapped:false});ring(.31,.035,lit,.49);
+const pupil=new THREE.Mesh(new THREE.CircleGeometry(.17,40),new THREE.MeshBasicMaterial({color:'#fff',toneMapped:false}));pupil.position.z=.572;eye.add(pupil);
+const L=new THREE.DirectionalLight('#fff',2);L.position.set(-3,5,6);S.add(L);
+let open=0,held=0;const b=document.querySelector('.hold');
+const on=()=>held=1,off=()=>held=0;for(const x of[b,c])x.addEventListener('pointerdown',on);addEventListener('pointerup',off);addEventListener('pointercancel',off);
+b.onkeydown=e=>{if(e.key==' '||e.key=='Enter')on()};b.onkeyup=off;
+const born=performance.now();
+loop((t,dt)=>{const{d,w,h}=fit(c,2);if(c._new){R.setPixelRatio(1);R.setSize(w*d,h*d,false);c._new=false;cam.aspect=w/h;cam.position.z=w<h?15:10;cam.updateProjectionMatrix()}
+ const age=(performance.now()-born)/1000,intro=RM?0:Math.max(0,1-age/1.8)**3;
+ open+=((held?1:.05+.04*Math.sin(t*1.6))-open)*(1-Math.exp(-dt*(held?5:8)));
+ const o=open+intro*2.4;
+ for(const p of parts){p.position.copy(p.home).addScaledVector(p.dir,o*p.pull);p.rotation.z=o*.25*(p.pull>1?1:-.6)}
+ star.position.y=w<h?1.1:.5+Math.sin(t*.9)*.06;
+ star.rotation.set(m.y*.4+Math.sin(t*.7)*.08,m.x*.65+Math.sin(t*.5)*.16,-.12+Math.sin(t*.4)*.07+intro*3);
+ eye.rotation.set(m.y*.45,m.x*.6,0);const bl=Math.sin(t*1.1)>.985?.1:1;pupil.scale.set(1+open*.5,(1+open*.5)*bl,1);
+ R.render(S,cam)});
+}</script></body></html>

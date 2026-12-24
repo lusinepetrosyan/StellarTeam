@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winning hand</title>
+<meta name="claude:search" content="Animated hero page for Stellar Team, an iGaming team. Five robot team members appear as large playing cards on pink; hovering lifts and tilts a card with a foil shine.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#ffb3d1;--ink:#2a0010;--body:"Instrument Sans"}
+h1{font:400 clamp(42px,8.4vw,146px)/.92 "Dela Gothic One",sans-serif;text-align:center;letter-spacing:-.03em;color:#d4002b;padding:0 16px}
+.fan{flex:1;position:relative;min-height:380px;perspective:1400px;margin-top:-1.2vw}
+.card{--w:clamp(150px,min(21vw,43vh),350px);position:absolute;left:50%;top:clamp(20px,4vh,50px);width:var(--w);aspect-ratio:5/7;margin-left:calc(var(--w)/-2);padding:0;border:0;background:none;transform-origin:50% 130%;transform:translateX(calc(var(--o)*var(--w)*.5)) rotate(calc(var(--o)*8deg));transition:transform .45s cubic-bezier(.2,1.2,.4,1);animation:deal .8s calc(var(--n)*90ms + .1s) cubic-bezier(.2,.9,.3,1.1) backwards}
+@keyframes deal{from{transform:translate(0,90vh) rotate(60deg)}}
+.card:hover,.card:focus-visible,.card.on{z-index:9;transform:translateX(calc(var(--o)*var(--w)*.5)) translateY(-7%) rotate(calc(var(--o)*3deg)) scale(1.08)}
+.in{position:absolute;inset:0;border-radius:7%/5%;background:#fff;box-shadow:0 0 0 2px #2a0010,0 18px 0 -6px #d4002b55;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s;display:block}
+.in svg{position:absolute;inset:0;width:100%;height:100%}
+.foil{position:absolute;inset:0;opacity:0;transition:opacity .3s;background:linear-gradient(115deg,#fff0 20%,#ffe45ecc 36%,#6ff5ffcc 48%,#ff6ad5cc 60%,#fff0 76%) var(--fx,50%) 50%/260% 100%;mix-blend-mode:overlay}
+.card:hover .foil,.card.on .foil{opacity:1}
+.foot{position:relative;z-index:12;background:#d4002b;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px clamp(16px,3.4vw,52px)}
+.foot p{font-size:20px;line-height:1.35;max-width:32em}.foot b{display:block}
+.btn{background:#fff;color:#d4002b}.btn.alt{color:#fff}
+@media(max-width:820px){h1{font-size:min(15vw,84px);padding-top:10px}.card{--w:min(50vw,240px,31vh);top:46px;transform:translateX(calc(var(--o)*var(--w)*.17)) rotate(calc(var(--o)*7deg))}.card:hover,.card.on{transform:translateX(calc(var(--o)*var(--w)*.17)) translateY(-8%) scale(1.06)}.foot{display:block}.foot p{margin-bottom:16px;min-height:4.1em}}
+</style></head><body><main class="hero"><nav></nav><h1>Stellar hand</h1><div class="fan"></div>
+<div class="foot"><p id="who" aria-live="polite"></p><div class="row"><button class="btn alt" id="deal">Deal again</button><a class="btn" href="#">Meet the team</a></div></div>
+</main><script src="base.js"></script><script>{
+const suit={s:'M0-50C8-26 46-8 46 18c0 24-26 28-40 10l10 26h-32l10-26c-14 18-40 14-40-10C-46-8-8-26 0-50z',h:'M0 48C-60 4-48-42-22-42-8-42 0-28 0-22 0-28 8-42 22-42 48-42 60 4 0 48z',d:'M0-52L38 0 0 52-38 0z',c:'M-8 24c-14 12-40 6-40-16 0-20 20-26 28-20-10-18 0-38 20-38s30 20 20 38c8-6 28 0 28 20 0 22-26 28-40 16l10 30h-36z'};
+const K='#2a0010',D='#d4002b',P='#ffb3d1';
+const eyes={round:`<circle cx="-34" r="17"/><circle cx="34" r="17"/>`,line:`<rect x="-54" y="-7" width="40" height="14" rx="7"/><rect x="14" y="-7" width="40" height="14" rx="7"/>`,one:`<circle r="25"/><circle r="10" fill="${K}"/>`,smile:`<path d="M-54 9a20 20 0 0140 0M14 9a20 20 0 0140 0" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>`,plus:`<path d="M-40-18h12v12h12v12h-12v12h-12v-12h-12v-12h12zM28-18h12v12h12v12h-12v12h-12v-12h-12v-12h12z"/>`};
+const hats={crown:c=>`<path d="M-78-92l-10-74 44 34 44-58 44 58 44-34-10 74z" fill="${c}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`,ant:c=>`<path d="M0-90v-60" stroke="${K}" stroke-width="9"/><circle cy="-164" r="20" fill="${c}" stroke="${K}" stroke-width="7"/>`,cap:c=>`<path d="M-96-88a96 82 0 01192 0h50v20h-242z" fill="${c}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`,phones:c=>`<path d="M-118 0a118 122 0 01236 0" fill="none" stroke="${K}" stroke-width="16"/><rect x="-142" y="-36" width="42" height="78" rx="18" fill="${c}" stroke="${K}" stroke-width="7"/><rect x="100" y="-36" width="42" height="78" rx="18" fill="${c}" stroke="${K}" stroke-width="7"/>`,star:c=>`<path d="M${starPts(56,27,0,-134).map(p=>p.join(' ')).join('L')}Z" fill="${c}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`};
+const team=[['10','s','Product lead','Keeps every release on time and every player in mind.',K,P,'phones','line',30],['J','h','Game artist','Draws the worlds, characters and symbols you remember.',D,'#fff','cap','round',84],['A','s','Stellar Team','One hand, five specialists, all under one roof.',K,D,'star','one',50],['Q','d','Maths designer','Balances the odds so each game feels fair and alive.',D,P,'crown','smile',64],['K','c','Lead engineer','Builds the machine room that never sleeps.',K,'#fff','ant','plus',20]];
+const fan=document.querySelector('.fan'),who=document.getElementById('who');
+fan.innerHTML=team.map(([r,s,role,,c,head,hat,eye,rad],i)=>{const corner=`<text text-anchor="middle" font-family="Dela Gothic One" font-size="${r.length>1?48:66}" fill="${c}">${r}</text><path d="${suit[s]}" transform="translate(0 50) scale(.52)" fill="${c}"/>`;
+return `<button class="card" style="--o:${i-2};--n:${i}" aria-label="${role}"><span class="in"><svg viewBox="0 0 500 700"><rect x="92" y="60" width="316" height="580" rx="26" fill="${i%2?D:P}"/><g transform="translate(250 350) scale(3.1)" opacity=".16"><path d="${suit[s]}" fill="${K}"/></g>
+<clipPath id="k${i}"><rect x="92" y="60" width="316" height="580" rx="26"/></clipPath><g clip-path="url(#k${i})"><path d="M96 640c0-110 60-152 154-152s154 42 154 152z" fill="${c}"/><path d="M250 488c94 0 154 42 154 152h-70c0-80-30-140-84-152z" fill="#000" opacity=".25"/><rect x="212" y="430" width="76" height="76" fill="#8d7480"/><path d="M212 452h76M212 474h76" stroke="${K}" stroke-width="7"/><path d="${suit[s]}" transform="translate(250 580) scale(.62)" fill="#fff"/></g>
+<g transform="translate(250 350)">${hats[hat](i%2?P:D)}<rect x="-112" y="-92" width="224" height="192" rx="${rad}" fill="${head==P&&!(i%2)?'#fff':head}" stroke="${K}" stroke-width="8"/><path d="M60-88h${52-rad/2}q${rad/2} 0 ${rad/2} ${rad/2}V${96-rad/2}q0 ${rad/2} -${rad/2} ${rad/2}H60z" fill="${K}" opacity=".13"/><rect x="-86" y="-52" width="172" height="78" rx="${Math.min(39,rad)}" fill="${K}"/><g class="eye" transform="translate(0 -13)"><g fill="#fff">${eyes[eye]}</g></g><path d="M-38 58h76M-24 74h48" stroke="${K}" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(47 82)">${corner}</g><g transform="translate(453 618) rotate(180)">${corner}</g></svg><span class="foil"></span></span></button>`}).join('');
+const cards=[...fan.children],say=i=>{const b=document.createElement('b');b.textContent=team[i][2];who.replaceChildren(b,team[i][3])};say(2);
+cards.forEach((k,i)=>{k.onpointermove=e=>{const r=k.getBoundingClientRect(),x=(e.clientX-r.x)/r.width-.5,y=(e.clientY-r.y)/r.height-.5;k.style.setProperty('--ry',x*26+'deg');k.style.setProperty('--rx',-y*20+'deg');k.style.setProperty('--fx',(50+x*90)+'%')};k.onpointerleave=()=>{k.style.setProperty('--rx','0deg');k.style.setProperty('--ry','0deg')};
+ const on=()=>{cards.forEach(c=>c.classList.toggle('on',c==k));say(i)};k.onpointerenter=on;k.onfocus=on;k.onclick=on});
+document.getElementById('deal').onclick=()=>cards.forEach(k=>{k.classList.remove('on');k.style.animation='none';k.offsetWidth;k.style.animation=''});
+const ey=[...document.querySelectorAll('.eye')];loop(t=>ey.forEach((e,i)=>e.setAttribute('transform',`translate(${m.x*9} ${-13+m.y*6}) scale(1 ${(t+i*.9)%4.3<.12?.1:1})`)));
+}</script></body></html>

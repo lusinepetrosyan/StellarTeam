@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { useI18n } from '../i18n';
+	import { reveal } from '../reveal';
 
 	const i18n = useI18n();
 	const t = $derived(i18n.t.operate);
@@ -23,7 +24,7 @@
 	<div
 		class="grid justify-items-center gap-[calc(var(--u)*3)] bg-field pt-[calc(var(--u)*5)] pr-[max(calc(var(--u)*5),env(safe-area-inset-right))] pb-[calc(var(--u)*6)] pl-[max(calc(var(--u)*5),env(safe-area-inset-left))] text-center text-field-fg max-[720px]:gap-[6cqw] max-[720px]:pt-[10cqw] max-[720px]:pb-[12cqw]"
 	>
-		<div class="grid w-full max-w-[1180px] grid-cols-2 gap-[calc(var(--u)*2)] text-left max-[720px]:grid-cols-1 max-[720px]:gap-[4cqw]">
+		<div {@attach reveal('rise')} class="grid w-full max-w-[1180px] grid-cols-2 gap-[calc(var(--u)*2)] text-left max-[720px]:grid-cols-1 max-[720px]:gap-[4cqw]">
 			{#each t.models as m, k (k)}
 				<article
 					class="grid min-w-0 content-start gap-[calc(var(--u)*1.5)] rounded-[calc(var(--u)*2)] bg-tile pt-[calc(var(--u)*2.8)] pr-[calc(var(--u)*3)] pb-[calc(var(--u)*3)] pl-[calc(var(--u)*3)] text-ink shadow-[0_2px_4px_rgb(0_0_0/.06),0_18px_40px_rgb(0_0_0/.14)] max-[720px]:gap-[3cqw] max-[720px]:rounded-[5cqw] max-[720px]:p-[6cqw]"

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elastic type</title>
+<meta name="claude:search" content="Animated hero page for Stellar Team, an iGaming team. The words Stellar, Team and Plays fill the whole screen in orange and black; letters stretch under the cursor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#ff4a1c;--ink:#0d0d0d;--body:Archivo;--r:0px}
+nav{padding-block:12px}
+h1{flex:1;display:flex;flex-direction:column;gap:6px;padding:0 6px;min-height:420px;position:relative}
+.line{display:flex;gap:6px;flex:1 1 0;min-height:0;overflow:hidden}
+.cell{flex:1 1 0;position:relative;overflow:hidden;background:#0d0d0d;color:#ff4a1c}
+.cell.b{background:#fff;color:#0d0d0d}.cell.c{background:#ff4a1c;color:#0d0d0d}
+.cell svg{position:absolute;inset:5% 5%;width:90%;height:90%;overflow:visible}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px clamp(16px,3.4vw,52px)}
+.foot p{font-size:20px;line-height:1.3;font-weight:700;max-width:36em}.btn{background:#0d0d0d;color:#fff}
+.tape{background:#0d0d0d;color:#fff;overflow:hidden;white-space:nowrap;font:400 24px/1 Anton,sans-serif;padding:14px 0}
+.tape div{display:inline-block;animation:run 26s linear infinite}@keyframes run{to{transform:translateX(-50%)}}.tape span{margin-right:44px}
+@media(max-width:820px){.foot{grid-template-columns:1fr}}
+</style></head><body><main class="hero"><nav></nav>
+<h1 aria-label="Stellar Team plays"></h1>
+<div class="foot"><p>We stretch what a casino game can be. Concept, maths, art and code from one team.</p><div class="row"><a class="btn" href="#">See the work</a><a class="btn alt" href="#">Say hello</a></div></div>
+<div class="tape" aria-hidden="true"><div></div></div>
+</main><script src="base.js"></script><script>{
+const tape=['Slots','Crash games','Live casino','Table games','Game maths','Art and motion','Platform'].map(s=>`<span>${s}</span>`).join('');document.querySelector('.tape div').innerHTML=tape+tape+tape+tape;
+const h=document.querySelector('h1'),rows=['STELLAR','TEAM*','PLAYS'],kind=['abcabab','bacba','cbacb'];
+h.innerHTML=rows.map((r,i)=>`<div class="line" aria-hidden="true">${[...r].map((l,j)=>`<div class="cell ${kind[i][j]}"><svg preserveAspectRatio="none" viewBox="0 0 100 100">${l=='*'?`<path fill="currentColor" d="M${starPts(50,22,50,52).map(p=>p.join(' ')).join('L')}Z"/>`:`<text font-family="Anton,Impact,sans-serif" font-size="100" fill="currentColor">${l}</text>`}</svg></div>`).join('')}</div>`).join('');
+const size=()=>h.querySelectorAll('text').forEach(t=>{const w=t.getComputedTextLength();const c=document.createElement('canvas').getContext('2d');c.font='100px Anton,Impact,sans-serif';const q=c.measureText(t.textContent);t.parentNode.setAttribute('viewBox',`${-q.actualBoundingBoxLeft} ${-q.actualBoundingBoxAscent} ${q.actualBoundingBoxLeft+q.actualBoundingBoxRight} ${q.actualBoundingBoxAscent+q.actualBoundingBoxDescent}`)});
+size();document.fonts.load('100px Anton').then(size);document.fonts.ready.then(size);
+const L=[...h.children].map(e=>({e,v:1,c:[...e.children].map(e=>({e,v:1}))}));let seen=0;addEventListener('pointermove',()=>seen=performance.now());
+loop((t,dt)=>{const r=h.getBoundingClientRect(),idle=!seen||performance.now()-seen>3500;
+ const X=idle?(.5+.48*Math.sin(t*.75)):(m.px-r.x)/r.width,Y=idle?(.5+.48*Math.sin(t*.52+1)):(m.py-r.y)/r.height,k=RM?1:1-Math.exp(-dt*7);
+ L.forEach((l,i)=>{const dy=Y-(i+.5)/3,g=.55+1.9*Math.exp(-dy*dy*9);l.v+=(g-l.v)*k;l.e.style.flexGrow=l.v.toFixed(3);
+  l.c.forEach((c,j)=>{const n=l.c.length,dx=X-(j+.5)/n,w=.42+2.7*Math.exp(-dx*dx*26)*(.45+.55*Math.exp(-dy*dy*8))+(RM?0:.12*Math.sin(t*1.4+j*1.7+i*2));c.v+=(w-c.v)*k;c.e.style.flexGrow=c.v.toFixed(3)})})});
+}</script></body></html>

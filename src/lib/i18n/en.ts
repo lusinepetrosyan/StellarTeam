@@ -1,7 +1,7 @@
 // English text of the whole site. The Turkish file (tr.ts) must have exactly the same shape.
 export const en = {
 	meta: {
-		title: 'Stellar Team – Modular iGaming Platform',
+		title: 'iGaming Platform Provider | Own Your Source Code',
 		description: 'Stellar Team provides a modular iGaming system with full source code ownership. Run it independently or with expert support.'
 	},
 	models: {
@@ -96,6 +96,7 @@ export const en = {
 	},
 	hero: {
 		starLabel: 'Stellar star assembling from five pieces on the horizon',
+		title: 'iGaming Platform Provider', // the main heading of the home page, important for Google
 		headline: ['Understand Your', 'Platform. Then', 'Decide How to Run It.'],
 		sub: 'Full source code ownership. Modular architecture. Operate independently or with expert support.',
 		primary: 'Explore our services',
@@ -158,6 +159,12 @@ export const en = {
 				text: 'Payments, KYC, communication and analytics tools connect through open integrations. Your stack, your choices, no lock-in.'
 			}
 		]
+	},
+	// HyperJump.svelte
+	jump: {
+		next: 'Next stop',
+		hold: ['Hold', 'to jump'],
+		home: 'Home' // the other texts come from hero and extra.slides
 	},
 	operate: {
 		kicker: 'How You Operate',

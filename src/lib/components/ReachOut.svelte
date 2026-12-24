@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { useI18n } from '../i18n';
+	import { reveal } from '../reveal';
 
 	const i18n = useI18n();
 	const t = $derived(i18n.t.reach);
@@ -7,6 +8,7 @@
 
 <!-- The closing call to action: a red field with a large blurred copy of the star behind the text -->
 <section
+	{@attach reveal('rise')}
 	id="reach"
 	class="@container relative grid grid-cols-[1fr_minmax(0,calc(var(--u)*46))] justify-items-start gap-[calc(var(--u)*1.6)] overflow-hidden bg-brand-field pt-[calc(var(--u)*6)] pr-[max(calc(var(--u)*5),env(safe-area-inset-right),var(--hg))] pb-[calc(var(--u)*6)] pl-[max(calc(var(--u)*5),env(safe-area-inset-left),var(--hg))] text-left text-white [--u:min(1cqw,16px)] max-[720px]:grid-cols-1 max-[720px]:gap-[3cqw] max-[720px]:pt-[16cqw] max-[720px]:pb-[18cqw] [&>*:not(svg)]:col-start-2 [&>*:not(svg)]:max-w-[calc(var(--u)*46)] max-[720px]:[&>*:not(svg)]:col-start-1 max-[720px]:[&>*:not(svg)]:max-w-[92cqw]"
 >
@@ -27,7 +29,7 @@
 	</p>
 	<a
 		href={i18n.contact}
-		class="group relative mt-[calc(var(--u)*0.6)] inline-flex min-h-11 w-max items-center gap-[calc(var(--u)*0.7)] rounded-[calc(var(--u)*1)] bg-white px-[calc(var(--u)*2.4)] py-[calc(var(--u)*1.1)] text-[length:max(15px,calc(var(--u)*1.3))] font-bold text-brand-field no-underline shadow-[0_0_0_calc(var(--u)*0.5)_rgb(255_255_255/.22),0_14px_40px_rgb(0_0_0/.28)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_0_calc(var(--u)*0.8)_rgb(255_255_255/.3),0_20px_50px_rgb(0_0_0/.32)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white max-[720px]:gap-[2.4cqw] max-[720px]:rounded-[2.2cqw] max-[720px]:px-[8cqw] max-[720px]:py-[4cqw] max-[720px]:text-[length:max(16px,4.2cqw)] max-[720px]:shadow-[0_0_0_1.2cqw_rgb(255_255_255/.22),0_14px_40px_rgb(0_0_0/.28)]"
+		class="group relative mt-[calc(var(--u)*0.6)] inline-flex min-h-11 w-max items-center gap-[calc(var(--u)*0.7)] rounded-full bg-white px-[calc(var(--u)*2.4)] py-[calc(var(--u)*1.1)] text-[length:max(15px,calc(var(--u)*1.3))] font-bold text-brand-field no-underline shadow-[0_0_0_calc(var(--u)*0.5)_rgb(255_255_255/.22),0_14px_40px_rgb(0_0_0/.28)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_0_calc(var(--u)*0.8)_rgb(255_255_255/.3),0_20px_50px_rgb(0_0_0/.32)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white max-[720px]:gap-[2.4cqw] max-[720px]:px-[8cqw] max-[720px]:py-[4cqw] max-[720px]:text-[length:max(16px,4.2cqw)] max-[720px]:shadow-[0_0_0_1.2cqw_rgb(255_255_255/.22),0_14px_40px_rgb(0_0_0/.28)]"
 	>
 		{t.cta}
 		<svg class="size-[max(16px,calc(var(--u)*1.3))] transition-transform duration-200 group-hover:translate-x-[0.4cqw]" aria-hidden="true"><use href="#i-arrow" /></svg>
